@@ -26,7 +26,7 @@ METADATA = [
 def _training_bins(
     parts: list[dict[str, Any]], names: list[str]
 ) -> dict[str, np.ndarray | dict[str, int]]:
-    """Freeze numeric deciles or category vocabulary on training only.
+    """Freeze training-only bins using row-order-independent user-item hashes.
 
     Args:
         parts: Verified training candidate partitions in canonical order.
@@ -36,17 +36,21 @@ def _training_bins(
         Per-feature numeric edges or frequent categories for contingency tables.
     """
     frames = []
-    offset = 0
-    for frame in iter_sample_frames(parts, names):
-        frames.append(frame.iloc[(-offset % 11) :: 11])
-        offset += len(frame)
+    keys = ["user_id", "item_id"]
+    for frame in iter_sample_frames(parts, keys + names):
+        hashes = pd.util.hash_pandas_object(
+            frame[keys].astype("string[python]"), index=False
+        )
+        frames.append(frame.loc[hashes.mod(11).eq(0), names])
     sample = pd.concat(frames)
     bins: dict[str, np.ndarray | dict[str, int]] = {}
     for name in names:
         column = sample[name]
         if not pd.api.types.is_numeric_dtype(column):
-            tokens = column.value_counts().nlargest(32).index.tolist()
-            bins[name] = {str(value): index for index, value in enumerate(tokens)}
+            ranking = sorted(
+                (-count, str(value)) for value, count in column.value_counts().items()
+            )
+            bins[name] = {value: index for index, (_, value) in enumerate(ranking[:32])}
             continue
         values = column.to_numpy(dtype=np.float64, na_value=np.nan)
         finite = values[np.isfinite(values)]
@@ -299,7 +303,7 @@ def main() -> None:
             ],
             "minimum_covered_per_class": 20,
             "bin_fit_anchor": train["anchor"],
-            "training_bin_stride": 11,
+            "training_bin_key_hash_modulus": 11,
             "sources": [file_record(samples), file_record(selection)],
         },
     )

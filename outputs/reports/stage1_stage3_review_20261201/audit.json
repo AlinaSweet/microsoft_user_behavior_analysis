@@ -123,5 +123,20 @@
     ],
     "dashboard_scopes": 45
   },
-  "archive": 2
+  "archive": 2,
+  "source_reproduction": {
+    "raw_csv_validated": true,
+    "exact_test_predictions": {
+      "traditional": 1117324,
+      "deep": 1117324,
+      "ensemble": 1117324
+    },
+    "feature_stability_csv": {
+      "identical_rows": 3726,
+      "sha256": "34e75984f1c2941178471aba5436e3a79c757351c04f7464a8b8aa7022b06520"
+    },
+    "numerically_equal_business_and_dashboard_json_files": 47,
+    "dashboard_absolute_tolerance": 1e-12,
+    "dashboard_relative_tolerance": 1e-10
+  }
 }

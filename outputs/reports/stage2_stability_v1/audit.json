@@ -20,7 +20,7 @@
     }
   ],
   "statistics": 3726,
-  "unsupported_mi": 644,
+  "unsupported_mi": 659,
   "unsupported_pearson": 604,
   "categorical_features": [
     "user_lifecycle_state",
@@ -29,7 +29,7 @@
   ],
   "minimum_covered_per_class": 20,
   "bin_fit_anchor": "2025-11-25",
-  "training_bin_stride": 11,
+  "training_bin_key_hash_modulus": 11,
   "sources": [
     {
       "path": "outputs/reports/feature_validation_20261114/samples.json",
