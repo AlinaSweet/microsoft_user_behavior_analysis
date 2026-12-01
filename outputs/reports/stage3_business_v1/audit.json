@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "evidence": "organic historical ranking replay",
+  "cutoff": "2025-12-09",
+  "label_days": [
+    "2025-12-09",
+    "2025-12-10",
+    "2025-12-11",
+    "2025-12-12",
+    "2025-12-13",
+    "2025-12-14",
+    "2025-12-15"
+  ],
+  "history_rule": "cart key count, favorite key count, recency, item ID",
+  "replay": {
+    "users": 9367,
+    "candidate_rows": 1117324,
+    "organic_buyers_in_candidates": 2423,
+    "both_hit": 149,
+    "changed_product_users": 7469,
+    "control_hits": 435,
+    "stacking_hits": 400,
+    "control_hit_rate": 0.04643962848297214,
+    "stacking_hit_rate": 0.04270310665100886,
+    "matched_delta": -0.003736521831963275,
+    "paired_interval": [
+      -0.00843386356357425,
+      0.0009608198996476993
+    ],
+    "assigned_rehearsal": [
+      {
+        "policy": "history_rule",
+        "users": 4690,
+        "natural_hits": 226,
+        "natural_hit_rate": 0.04818763326226013
+      },
+      {
+        "policy": "stacking",
+        "users": 4677,
+        "natural_hits": 178,
+        "natural_hit_rate": 0.038058584562753905
+      }
+    ]
+  },
+  "planning": {
+    "assumed_control_rate": 0.05,
+    "minimum_detectable_gain": 0.005,
+    "two_sided_alpha": 0.05,
+    "power": 0.8,
+    "required_per_arm": 31234,
+    "required_total": 62468,
+    "initial_accrual_days": 14,
+    "initial_enrollment_at_traffic": 10000,
+    "weekly_unique_eligible_users_assumed": 5000,
+    "minimum_accrual_days_at_traffic": 88,
+    "planned_full_week_accrual_days": 91,
+    "follow_up_days": 7,
+    "scenarios": [
+      {
+        "name": "conservative",
+        "incremental_conversion": -0.001,
+        "margin_per_buyer": 15,
+        "incremental_cost_per_user": 0.02,
+        "incremental_buyers_per_10000": -10.0,
+        "net_per_10000": -350.0,
+        "break_even_incremental_rate": 0.0013333333333333333
+      },
+      {
+        "name": "planning",
+        "incremental_conversion": 0.003,
+        "margin_per_buyer": 25,
+        "incremental_cost_per_user": 0.03,
+        "incremental_buyers_per_10000": 30.0,
+        "net_per_10000": 450.0,
+        "break_even_incremental_rate": 0.0012
+      },
+      {
+        "name": "upside",
+        "incremental_conversion": 0.006,
+        "margin_per_buyer": 40,
+        "incremental_cost_per_user": 0.05,
+        "incremental_buyers_per_10000": 60.0,
+        "net_per_10000": 1900.0,
+        "break_even_incremental_rate": 0.00125
+      }
+    ]
+  },
+  "sources": {
+    "sampling_catalog": {
+      "path": "data/catalog/stage3_samples_v1.json",
+      "bytes": 5829,
+      "sha256": "af7005661fb0750101653ba7f525b2cf0c75f32c7745fa16029699f5c51ade17"
+    },
+    "traditional_catalog": {
+      "path": "data/catalog/stage3_traditional_v1.json",
+      "bytes": 1526,
+      "sha256": "4c5883c81dc0699157966958e85047da449bc3acb9beb072c6ffb172aa362cb0"
+    },
+    "deep_catalog": {
+      "path": "data/catalog/stage3_deep_v1.json",
+      "bytes": 2306,
+      "sha256": "38f7c59ac3f0b02aa2759ef93035e1007339f6bf8fd003a34fe15b3af5b6f926"
+    },
+    "ensemble_catalog": {
+      "path": "data/catalog/stage3_ensemble_v1.json",
+      "bytes": 2959,
+      "sha256": "d0e5fdbff08398537a60e67eea2e7f6af6b7db7614ff6c0e34353f10524ac005"
+    },
+    "feature_catalog": {
+      "path": "data/catalog/features_raw_v2.json",
+      "bytes": 34816,
+      "sha256": "1354ae40ee0cc857ac05fbc72959e673f4bc4f1f07a9651666938422f63fdd38"
+    },
+    "base_catalog": {
+      "path": "data/catalog/base_raw_v2.json",
+      "bytes": 62188,
+      "sha256": "5eac655c098321ed7a1f0b5a090b8f75a1915b909ae6fb10c33c376f02ad4d85"
+    }
+  }
+}

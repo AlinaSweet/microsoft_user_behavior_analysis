@@ -1,6 +1,6 @@
 # 项目任务与验收台账
 
-依据用户提供的[原始大纲](requirements/project_brief.pdf)，共17项。状态更新于2026-11-25。
+依据用户提供的[原始大纲](requirements/project_brief.pdf)，共17项。状态更新于 2026-12-01。
 已确认的数据缺失使用代理口径，逐项边界见[第二阶段验收表](../outputs/reports/stage2/requirements_matrix.md)。
 
 | 编号 | 任务 | 当前状态 | 当前证据 |
@@ -11,19 +11,19 @@
 | s1_04 | 压缩、Parquet与基础中间表 | 完成 | [预处理规则](preprocessing_rules.md)、[原始测量](../outputs/reports/stage1_step4/README.md) |
 | s2_01 | SQLite与SQL基础分析 | 完成 | [方法](sqlite_analysis.md)、[11项结果](../outputs/reports/stage2_step1_20261024/README.md) |
 | s2_02 | 全维度特征体系 | 完成 | [特征体系](feature_system.md)、445源定义、四截点预拼接层 |
-| s2_03 | 特征预处理与有效性验证 | 主体完成；跨截点稳定性专项待补 | [分组筛选](feature_validation.md)、[编码与稀疏预嵌入](stage2_preprocessing.md)、[全量重放](../outputs/reports/stage2/audit.json) |
+| s2_03 | 特征预处理与有效性验证 | 已完成，含冻结特征跨截点和分用户群稳定性 | [分组筛选](feature_validation.md)、[编码与稀疏预嵌入](stage2_preprocessing.md)、[全量重放](../outputs/reports/stage2/audit.json)、[稳定性专项](../outputs/reports/stage2_stability_v1/README.md) |
 | s2_04 | 多维度探索性分析 | 核心完成；在线入口与展示细项已补齐 | [联动看板](eda_dashboard1.md)、[图表和洞察](../outputs/reports/stage2/README.md) |
 | s3_01 | 样本与数据划分 | 已完成并复核。7 天对级样本、时间回测、7:2:1 分组分层和不平衡对照一致 | [方法](stage3_sampling.md) · [3.1 复核](../outputs/reports/stage3_traditional_v1/stage31_review.json) · [数据清单](../data/catalog/stage3_samples_v1.json) |
 | s3_02 | 传统模型与调优 | 已完成。逻辑回归、XGBoost、LightGBM 基线与 36 次 Optuna 试验。按时间验证 AUC 选型并在完整测试集对比 | [方法](stage3_traditional.md) · [验收](../outputs/reports/stage3_traditional_v1/README.md) · [模型清单](../data/catalog/stage3_traditional_v1.json) |
 | s3_03 | 深度模型与优化 | 已完成，比较六组序列模型及传统基线 | [方法](stage3_advanced.md) · [深度模型报告](../outputs/reports/stage3_deep_v1/README.md) |
 | s3_04 | 融合与解释 | 已完成，用户隔离的 Stacking、系数、SHAP 和分组错误诊断 | [方法](stage3_advanced.md) · [融合与解释报告](../outputs/reports/stage3_ensemble_v1/README.md) |
-| s3_05 | 业务模拟 | 待执行 | 模拟A/B、收益假设与敏感性 |
+| s3_05 | 业务模拟 | 已完成，等预算历史回放、用户分流、周期与收益敏感性 | [方法](stage3_business.md) · [业务报告](../outputs/reports/stage3_business_v1/README.md) · [模型看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/) |
 | s4_01 | 工程化封装 | 待阶段性收口 | 可复用训练/推理、API文档和示例 |
 | s4_02 | 总报告与汇报材料 | 待执行 | 项目总报告、汇报PPT、技术分享PPT |
 | s4_03 | 复盘总结 | 待执行 | 问题、解决、局限和优化 |
 | s4_04 | 提交与展示 | 待最终交付 | main同步、发布与展示记录 |
 
-2026-11-15严格逐项复核：本轮数值与157项测试均通过；13项技术验收细项中，跨截点特征稳定性专项仍属部分完成。看板的指标卡、周末标识、商品类目列和漏斗比率标注待补。详见[完成与复核报告](../outputs/reports/stage1_stage2_review_20261114_01/completion_report.md)，不以核心产物完成替代所有细项通过。
+2026-12-01 的[前三阶段复核](../outputs/reports/stage1_stage3_review_20261201/README.md)汇总 13 个任务的当前证据。2026-11-15 的[历史验收报告](../outputs/reports/stage1_stage2_review_20261114_01/completion_report.md)保留当日运行和未完成事项记录。
 
 ## 验收顺序
 

@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "feature_count": 207,
+  "evaluated_rows": 3209732,
+  "snapshots": [
+    {
+      "anchor": "2025-11-25",
+      "rows": 1030893,
+      "positives": 2735
+    },
+    {
+      "anchor": "2025-12-02",
+      "rows": 1061515,
+      "positives": 2525
+    },
+    {
+      "anchor": "2025-12-09",
+      "rows": 1117324,
+      "positives": 5175
+    }
+  ],
+  "statistics": 3726,
+  "unsupported_mi": 644,
+  "unsupported_pearson": 604,
+  "categorical_features": [
+    "user_lifecycle_state",
+    "user_rf_segment",
+    "user_preferred_category_7d"
+  ],
+  "minimum_covered_per_class": 20,
+  "bin_fit_anchor": "2025-11-25",
+  "training_bin_stride": 11,
+  "sources": [
+    {
+      "path": "outputs/reports/feature_validation_20261114/samples.json",
+      "bytes": 656447,
+      "sha256": "54dc1241a1bc0365598d1c52f272cf8ebb4923d81cbca02966ab157720ccf805"
+    },
+    {
+      "path": "outputs/reports/feature_validation_20261114/selection.json",
+      "bytes": 939767,
+      "sha256": "91750b678b239497c1784d96e190d812f9a553cbf7598e301a430d5fa14259f6"
+    }
+  ]
+}

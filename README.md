@@ -1,10 +1,10 @@
 # 微软商城用户行为分析
 
-**[打开在线EDA看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/)** · 无需安装Python或启动本机服务。
+**[用户行为与特征探索](https://alinasweet.github.io/microsoft_user_behavior_analysis/)** · **[购买预测模型评估](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/)**
 
 围绕用户购买行为，按数据工程、特征工程与探索分析、模型构建、成果交付四个阶段开展项目。
 任务定义见[项目大纲](docs/requirements/project_brief.pdf)，17项任务的状态见[任务台账](docs/project_roadmap.md)。
-本仓库已交付第一阶段成果、第二阶段核心成果，以及第三阶段 3.1 至 3.4 的样本、传统模型、深度模型、融合与解释。跨截点特征稳定性专项与大规模压力验证列在任务台账中。
+本仓库已交付前三阶段成果。第三阶段包含样本、传统模型、深度模型、融合解释与模拟 A/B，第二阶段已补齐跨截点稳定性证据。实际数据规模与尚待验证的条件见[前三阶段复核](outputs/reports/stage1_stage3_review_20261201/README.md)。
 
 克隆后使用 Git 和 Python 3.12。按[复现说明](docs/reproduction.md)安装锁定依赖，再运行
 `python scripts/reproduce.py verify` 检查代码、测试、Excel 导出和在线看板构建。
@@ -91,7 +91,7 @@
 - 方法：[标签、分组筛选与消融](docs/feature_validation.md)、[目标编码与稀疏预嵌入](docs/stage2_preprocessing.md)。
 - 实现：[验证配置](configs/feature_validation.json)、[交付配置](configs/stage2_delivery.json)、[监督验证入口](scripts/run_feature_validation.py)、[预处理入口](scripts/run_stage2_completion.py)。
 - 结果：[第一轮分组实验](outputs/reports/feature_validation_20261114/README.md)、[编码对照与矩阵](outputs/reports/stage2/README.md)、[数据版本](data/catalog/stage2_complete_v1.json)。
-- 状态：主体完成；同一套冻结特征的跨截点、分用户群稳定性专项仍待补。
+- 状态：已完成。新增[跨截点和分群稳定性](outputs/reports/stage2_stability_v1/README.md)，按冻结字段核验覆盖、Pearson 和互信息。
 
 ### 2.4 多维度探索性数据分析
 
@@ -111,13 +111,15 @@
 | 3.2 传统模型构建与调优 | 已完成。逻辑回归、XGBoost、LightGBM 完成基础训练和 36 次 Optuna 试验，按时间验证 AUC 选型后冻结测试 |
 | 3.3 深度模型构建与优化 | 已完成。对比 GRU、LSTM、DIN 和四头注意力六组方案，采用学习率衰减和早停 |
 | 3.4 模型融合与可解释性 | 已完成。用逻辑回归、XGBoost、DIN 做 Stacking，交付系数、SHAP、错误画像及冷启动和长尾分组指标 |
-| 3.5 业务落地模拟 | 模拟A/B、收益假设和敏感性分析待执行 |
+| 3.5 业务落地模拟 | 已完成。等预算全量历史回放、用户级模拟 A/B、样本量、周期与收益情景 |
 
 3.1 的样本口径、数据边界和复现入口见[样本构建方法](docs/stage3_sampling.md)，完整指标见[验收报告](outputs/reports/stage3_sampling_v1/README.md)。
 
 3.2 的训练流程见[传统模型方法](docs/stage3_traditional.md)，3.1 复核和三种模型结果见[传统模型验收](outputs/reports/stage3_traditional_v1/README.md)。
 
 3.3 与 3.4 的流程见[序列建模与融合方法](docs/stage3_advanced.md)，实测结果见[深度模型报告](outputs/reports/stage3_deep_v1/README.md)及[融合与解释报告](outputs/reports/stage3_ensemble_v1/README.md)。
+
+3.5 的[模拟 A/B 报告](outputs/reports/stage3_business_v1/README.md)给出实测排序、正式实验设计和盈利敏感性。模型表现、SHAP 和业务情景见[模型看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/)及[复现方法](docs/stage3_business.md)。
 
 ## 第四阶段：成果沉淀与项目复盘
 
@@ -141,7 +143,7 @@ bash scripts/run_eda_dashboard.sh
 bash scripts/check_quality.sh --force
 ```
 
-[第一二阶段成果与验收报告](outputs/reports/stage1_stage2_review_20261114_01/completion_report.md)按8个任务汇总结论与待补事项；[第二阶段技术验收表](outputs/reports/stage2/requirements_matrix.md)列出细项证据。
+[前三阶段复核](outputs/reports/stage1_stage3_review_20261201/README.md)登记 13 个任务的当前证据和数据边界。[第一、二阶段历史验收](outputs/reports/stage1_stage2_review_20261114_01/completion_report.md)保留 2026-11-15 的测量。
 157项测试和数值重放通过属于2026-11-15验收基线，后续文档整理与实现变更分别登记。
 
 实际数据覆盖2025-11-18至12-18，共10,000名用户、2,876,947个商品、8,916个类目，精确到小时。
@@ -149,4 +151,4 @@ bash scripts/check_quality.sh --force
 大型CSV、Parquet、SQLite、标签、矩阵及模型保留在本地，Git同步代码、配置、文档、小型结果和版本清单。
 历史归并结果与原始测量保留其口径；[归档清单](docs/archive_manifest.json)记录已移出工作树的旧产物。
 
-仓库精简记录见[2026-11-17归档清单](docs/repository_cleanup_20261117.json)。未被数值审计引用的运行日志与旧上传截图已可恢复归档；原始数据、代码、模型结果和冻结证据保留。
+[2026-12-01 清理清单](docs/repository_cleanup_20261201.json)记录重复报告的规范入口。[2026-11-17 清理清单](docs/repository_cleanup_20261117.json)保留早期截图和例行日志的历史恢复位置。

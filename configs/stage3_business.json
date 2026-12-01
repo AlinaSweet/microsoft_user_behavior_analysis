@@ -1,0 +1,21 @@
+{
+  "sampling_catalog": "data/catalog/stage3_samples_v1.json",
+  "traditional_catalog": "data/catalog/stage3_traditional_v1.json",
+  "deep_catalog": "data/catalog/stage3_deep_v1.json",
+  "ensemble_catalog": "data/catalog/stage3_ensemble_v1.json",
+  "feature_catalog": "data/catalog/features_raw_v2.json",
+  "base_catalog": "data/catalog/base_raw_v2.json",
+  "report_dir": "outputs/reports/stage3_business_v1",
+  "seed": 20261201,
+  "accrual_days": 14,
+  "weekly_unique_eligible_users": 5000,
+  "online_baseline_rate": 0.05,
+  "minimum_gain": 0.005,
+  "alpha": 0.05,
+  "power": 0.8,
+  "business_cases": [
+    {"name": "conservative", "incremental_conversion": -0.001, "margin_per_buyer": 15, "incremental_cost_per_user": 0.02},
+    {"name": "planning", "incremental_conversion": 0.003, "margin_per_buyer": 25, "incremental_cost_per_user": 0.03},
+    {"name": "upside", "incremental_conversion": 0.006, "margin_per_buyer": 40, "incremental_cost_per_user": 0.05}
+  ]
+}

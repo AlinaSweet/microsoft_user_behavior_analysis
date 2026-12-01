@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="微软商城用户行为分析的购买预测模型评估、解释与 A/B 模拟。">
+  <title>购买预测模型评估 · 微软商城用户行为分析</title>
+  <link rel="stylesheet" href="model.css">
+  <script src="model.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap" aria-label="项目看板"><a href="../">用户行为与特征探索</a><span aria-current="page">购买预测模型评估</span></nav>
+    <div class="wrap intro">
+      <h1>购买预测模型评估</h1>
+      <p>从历史候选的排序与校准，查看模型对哪些用户和商品表现稳定，以及上线前需要验证什么。</p>
+      <div class="subnav"><a href="#performance">模型表现</a><a href="#segments">分群与推荐</a><a href="#explain">模型解释</a><a href="#experiment">A/B 模拟</a></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <form id="controls" aria-label="筛选历史模型结果">
+      <label>主要模型<select id="model"></select></label>
+      <label>购买观察日期<select id="date"></select></label>
+      <label>用户分层<select id="cohort"></select></label>
+      <label>候选商品类目<select id="category"></select></label>
+      <label class="check"><input id="compare" type="checkbox">叠加模型对照</label>
+    </form>
+    <p class="scope" id="scope" role="status">正在读取已验收的模型结果…</p>
+    <section id="performance">
+      <div class="group-head"><h2>模型表现</h2><button id="export" type="button" disabled>下载当前摘要 CSV</button></div>
+      <div id="metrics" class="cards"></div>
+      <div class="chart-grid">
+        <article><h3>ROC 曲线</h3><div id="roc"></div></article>
+        <article><h3>PR 曲线</h3><div id="pr"></div></article>
+        <article><h3>阈值敏感性</h3><div id="sensitivity"></div><p class="note" id="frozen"></p></article>
+        <article><h3>概率校准</h3><div id="calibration"></div></article>
+        <article><h3>混淆矩阵</h3><div id="confusion"></div></article>
+        <article><h3>七天日度表现</h3><div id="daily"></div><p class="note">同一批截点候选和冻结分数，每天分别用该日同对购买来评估。</p></article>
+      </div>
+      <details><summary>查看全部模型指标</summary><div id="comparison"></div></details>
+    </section>
+    <section id="segments">
+      <h2>分群表现与推荐质量</h2>
+      <div class="chart-grid">
+        <article><h3>候选内 Top-K</h3><div id="top"></div><p class="note" id="top-note"></p></article>
+        <article><h3>误报与漏报画像</h3><div id="errors"></div><div id="error-chart"></div><p class="note">图中数值为误报或漏报组相对全体均值的倍数。活跃度为截点前七天的用户原始记录数。加购和收藏为该候选对的不同四元组数。</p></article>
+        <article><h3>用户组对照</h3><div id="users"></div></article>
+        <article><h3>商品与类目对照</h3><div id="products"></div><h3 class="subheading">冷启动召回率</h3><div id="cold"></div></article>
+      </div>
+      <p class="note">两张对照表读取所选模型的全窗分组结果。有明细的行可点击进入对应范围。</p>
+    </section>
+    <section id="explain">
+      <h2>模型解释</h2>
+      <p class="note" id="shap-note"></p>
+      <article><h3>XGBoost TreeSHAP 蜂群</h3><div id="bees"></div><p class="note">冷色到暖色代表该特征在解释样本内的低值到高值。横轴为对模型 logit 的贡献。</p></article>
+      <div class="chart-grid">
+        <article><h3>核心特征依赖</h3><label>特征<select id="dependence-select"></select></label><div id="dependence"></div></article>
+        <article><h3>匿名样例贡献</h3><label>场景<select id="local-select"></select></label><div id="local-chart"></div><details><summary>查看完整贡献明细</summary><div id="local"></div></details></article>
+        <article><h3>正负向平均贡献</h3><div id="directions"></div></article>
+        <article><h3>DIN 分组 SHAP 与逻辑回归系数</h3><div id="additional"></div></article>
+      </div>
+    </section>
+    <section id="experiment">
+      <h2>业务 A/B 模拟</h2>
+      <div id="experiment-contents"></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="../">返回用户行为与特征探索</a><span>同一历史测试截点下的冻结评估</span></div></footer>
+</body>
+</html>

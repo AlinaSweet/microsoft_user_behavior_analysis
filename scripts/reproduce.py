@@ -139,6 +139,16 @@ def _model_reproduction(root: Path) -> None:
         "--output",
         (REBUILT / "stage2/feature_dictionary.xlsx").as_posix(),
     )
+    _python(
+        root,
+        "scripts/audit_feature_stability.py",
+        "--samples",
+        (REBUILT / "validation/samples.json").as_posix(),
+        "--selection",
+        (REBUILT / "validation/selection.json").as_posix(),
+        "--output",
+        (REBUILT / "stage2_stability").as_posix(),
+    )
     sampling = REBUILT / "sampling_config.json"
     settings = _read(root / "configs/stage3_sampling.json")
     settings.update(
@@ -159,7 +169,20 @@ def _model_reproduction(root: Path) -> None:
     _python(
         root, "scripts/run_traditional_models.py", "--config", traditional.as_posix()
     )
-    _advanced_reproduction(root, settings["catalog"], options["catalog"])
+    sampling_catalog = settings["catalog"]
+    traditional_catalog = options["catalog"]
+    _advanced_reproduction(root, sampling_catalog, traditional_catalog)
+    business = REBUILT / "business_config.json"
+    options = _read(root / "configs/stage3_business.json")
+    options.update(
+        sampling_catalog=sampling_catalog,
+        traditional_catalog=traditional_catalog,
+        deep_catalog=(REBUILT / "stage3_deep_catalog.json").as_posix(),
+        ensemble_catalog=(REBUILT / "stage3_ensemble_catalog.json").as_posix(),
+        report_dir=(REBUILT / "stage3_business").as_posix(),
+    )
+    _write(root / business, options)
+    _python(root, "scripts/run_stage3_business.py", "--config", business.as_posix())
 
 
 def _advanced_reproduction(root: Path, sampling: str, traditional: str) -> None:
@@ -241,7 +264,12 @@ def _full(csv_path: Path, destination: Path) -> None:
     (destination / CATALOG / "base_raw_v2.json").unlink()
     _python(destination, "scripts/run_features.py")
     _model_reproduction(destination)
-    _python(destination, "scripts/build_dashboard_site.py")
+    _python(
+        destination,
+        "scripts/build_dashboard_site.py",
+        "--model-report",
+        (REBUILT / "stage3_business").as_posix(),
+    )
 
 
 def _verify() -> None:

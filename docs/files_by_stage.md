@@ -1,6 +1,6 @@
 # 按阶段逐文件导航
 
-本页覆盖当前Git仓库的全部 **527个文件**，按项目大纲的阶段、部分和作用展开。每个文件只在主要责任任务下登记一次；跨阶段复用关系见[文件与依赖清单](file_inventory.csv)。
+本页覆盖当前Git仓库的全部 **592个文件**，按项目大纲的阶段、部分和作用展开。每个文件只在主要责任任务下登记一次；跨阶段复用关系见[文件与依赖清单](file_inventory.csv)。
 
 原始任务见[项目大纲](requirements/project_brief.pdf)，完成状态见[任务台账](project_roadmap.md)。本页是项目全过程的文件导航。带日期目录是产物版本，阶段编号决定阅读顺序。
 
@@ -16,13 +16,14 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | 第一阶段 | [1.4 数据预处理与中间表构建](#s1_04) | 23 |
 | 第二阶段 | [2.1 SQLite数据库搭建与SQL基础分析](#s2_01) | 38 |
 | 第二阶段 | [2.2 全维度特征体系构建](#s2_02) | 58 |
-| 第二阶段 | [2.3 特征预处理与有效性验证](#s2_03) | 85 |
+| 第二阶段 | [2.3 特征预处理与有效性验证](#s2_03) | 89 |
 | 第二阶段 | [2.4 多维度探索性数据分析](#s2_04) | 93 |
-| 阶段验收 | [第一、二阶段综合验收与结果导航](#acceptance) | 39 |
+| 阶段验收 | [前三阶段综合验收与结果导航](#acceptance) | 40 |
 | 第三阶段 | [3.1 样本构建与数据集划分](#s3_01) | 16 |
 | 第三阶段 | [3.2 传统机器学习模型构建与调优](#s3_02) | 16 |
 | 第三阶段 | [3.3 深度学习模型构建与优化](#s3_03) | 15 |
 | 第三阶段 | [3.4 模型融合与可解释性分析](#s3_04) | 17 |
+| 第三阶段 | [3.5 业务落地模拟与模型看板](#s3_05) | 60 |
 
 ## 第一阶段：数据工程体系搭建与理论储备
 
@@ -421,6 +422,10 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | [outputs/reports/stage2/importance_rank.csv](../outputs/reports/stage2/importance_rank.csv) | 数据明细 | 训练期按特征组排列的互信息和状态。 |
 | [outputs/reports/stage2/preprocessing.json](../outputs/reports/stage2/preprocessing.json) | 结构化记录 | 已拟合转换、输出文件和完整数据指纹。 |
 | [outputs/reports/stage2/selected_correlations.csv](../outputs/reports/stage2/selected_correlations.csv) | 数据明细 | 所选数值特征的完整Spearman相关性。 |
+| [outputs/reports/stage2_stability_v1/README.md](../outputs/reports/stage2_stability_v1/README.md) | 说明文档 | 解释冻结特征随时间和用户组的覆盖与关联变化。 |
+| [outputs/reports/stage2_stability_v1/audit.json](../outputs/reports/stage2_stability_v1/audit.json) | 结构化记录 | 核对跨截点样本量、训练分箱、输入及支持不足统计。 |
+| [outputs/reports/stage2_stability_v1/feature_stability.csv](../outputs/reports/stage2_stability_v1/feature_stability.csv) | 数据明细 | 按成熟截点、用户层和冻结字段记录覆盖、分布、Pearson 与互信息。 |
+| [scripts/audit_feature_stability.py](../scripts/audit_feature_stability.py) | 运行/导出/核验脚本 | 流式复核成熟截点的冻结特征覆盖、Pearson 和互信息。 |
 
 <a id="s2_04"></a>
 
@@ -528,17 +533,17 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 
 <a id="acceptance"></a>
 
-### 第一、二阶段综合验收与结果导航
+### 前三阶段综合验收与结果导航
 
 这些文件跨任务汇总结论或执行独立验收。保留的日志和源指纹属于其数值运行基线，不因为后续文档修订而改写历史。
 
 | 文件（仓库内完整路径） | 类型 | 作用 |
 |---|---|---|
 | [docs/stage1_review.md](../docs/stage1_review.md) | 说明文档 | 引导读取第一阶段四部分的冻结验收证据。 |
-| [outputs/reports/README.md](../outputs/reports/README.md) | 说明文档 | 第一、二阶段综合验收与结果导航的成果导航、结果说明和证据入口。 |
-| [outputs/reports/stage1_stage2_review_20261114_01/README.md](../outputs/reports/stage1_stage2_review_20261114_01/README.md) | 说明文档 | 第一、二阶段综合验收与结果导航的成果导航、结果说明和证据入口。 |
+| [outputs/reports/README.md](../outputs/reports/README.md) | 说明文档 | 前三阶段综合验收与结果导航的成果导航、结果说明和证据入口。 |
+| [outputs/reports/stage1_stage2_review_20261114_01/README.md](../outputs/reports/stage1_stage2_review_20261114_01/README.md) | 说明文档 | 前三阶段综合验收与结果导航的成果导航、结果说明和证据入口。 |
 | [outputs/reports/stage1_stage2_review_20261114_01/completion_report.md](../outputs/reports/stage1_stage2_review_20261114_01/completion_report.md) | 说明文档 | 按阶段汇总全部成果、技术验收、证据与未完成事项。 |
-| [outputs/reports/stage2/README.md](../outputs/reports/stage2/README.md) | 说明文档 | 第一、二阶段综合验收与结果导航的成果导航、结果说明和证据入口。 |
+| [outputs/reports/stage2/README.md](../outputs/reports/stage2/README.md) | 说明文档 | 前三阶段综合验收与结果导航的成果导航、结果说明和证据入口。 |
 | [outputs/reports/stage2/code_review.md](../outputs/reports/stage2/code_review.md) | 说明文档 | 实现的代码复核结论与适用边界。 |
 | [outputs/reports/stage2/requirements_matrix.md](../outputs/reports/stage2/requirements_matrix.md) | 说明文档 | 按第二阶段四部分登记技术验收点、实现、证据和未完成细项。 |
 | [scripts/audit_current_data.py](../scripts/audit_current_data.py) | 运行/导出/核验脚本 | 独立核对当前全部原记录基表、SQLite与快照数据。 |
@@ -564,8 +569,6 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | [outputs/reports/stage1_stage2_review_20261114_01/stage1/quality.log](../outputs/reports/stage1_stage2_review_20261114_01/stage1/quality.log) | 执行日志 | quality步骤的原始运行日志，保留当时输出。 |
 | [outputs/reports/stage1_stage2_review_20261114_01/stage2_audit.json](../outputs/reports/stage1_stage2_review_20261114_01/stage2_audit.json) | 结构化记录 | 第二阶段综合数值及独立数据检查结果。 |
 | [outputs/reports/stage1_stage2_review_20261114_01/stage2_replay/audit.json](../outputs/reports/stage1_stage2_review_20261114_01/stage2_replay/audit.json) | 结构化记录 | 验收结果、检查项及通过状态。 |
-| [outputs/reports/stage1_stage2_review_20261114_01/stage2_replay/encoding_experiments.json](../outputs/reports/stage1_stage2_review_20261114_01/stage2_replay/encoding_experiments.json) | 结构化记录 | 目标编码/预嵌入六个新模型与两个冻结参考的对照。 |
-| [outputs/reports/stage1_stage2_review_20261114_01/stage2_replay/preprocessing.json](../outputs/reports/stage1_stage2_review_20261114_01/stage2_replay/preprocessing.json) | 结构化记录 | 已拟合转换、输出文件和完整数据指纹。 |
 | [outputs/reports/stage2/audit.json](../outputs/reports/stage2/audit.json) | 结构化记录 | 验收结果、检查项及通过状态。 |
 | [outputs/reports/stage2/cloud_delivery.json](../outputs/reports/stage2/cloud_delivery.json) | 结构化记录 | 对应实现提交的远程分支与CI交付记录。 |
 | [outputs/reports/stage2/dependency_audit.json](../outputs/reports/stage2/dependency_audit.json) | 结构化记录 | 当前交付输入依赖及冻结指纹的一致性核对。 |
@@ -573,6 +576,9 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | [outputs/reports/stage2/quality.json](../outputs/reports/stage2/quality.json) | 结构化记录 | 当时运行的规范、测试与类型检查结果。 |
 | [outputs/reports/stage2/run_state.json](../outputs/reports/stage2/run_state.json) | 结构化记录 | 任务步骤、资源、参数与完成状态。 |
 | [outputs/reports/stage2/source_manifest.json](../outputs/reports/stage2/source_manifest.json) | 结构化记录 | 生成该版本使用的源代码及依赖文件指纹快照。 |
+| [docs/repository_cleanup_20261201.json](../docs/repository_cleanup_20261201.json) | 结构化记录 | 登记两个同字节历史副本的规范路径、指纹和恢复位置。 |
+| [outputs/reports/stage1_stage3_review_20261201/README.md](../outputs/reports/stage1_stage3_review_20261201/README.md) | 说明文档 | 逐项复核前三阶段 13 项交付、证据与数据边界。 |
+| [outputs/reports/stage1_stage3_review_20261201/audit.json](../outputs/reports/stage1_stage3_review_20261201/audit.json) | 结构化记录 | 汇总清洗、Parquet、数据库、特征、三键预测和模型看板的实际复核。 |
 
 ## 第三阶段：多模型建模与性能优化
 
@@ -581,8 +587,8 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | 3.1 样本构建与划分 | 对级七天标签及时间回测 | 已生成 7:2:1 分组、两套自然划分和三种不平衡对照 |
 | 3.2 传统模型与调优 | 3.1 时间回测及历史特征 | 三种模型、36 次 Optuna 试验及全量冻结测试 |
 | 3.3 深度模型与优化 | 2.2序列定义与数组 | LSTM/GRU、DIN及优化结果 |
-| 3.4 融合与解释 | 尚无正式成果 | Stacking、SHAP、错误/冷启动/长尾分析 |
-| 3.5 业务模拟 | 2.4提供描述性洞察 | 模拟A/B与收益敏感性 |
+| 3.4 融合与解释 | 已完成时间留出验证 | Stacking、SHAP、错误/冷启动/长尾分析 |
+| 3.5 业务模拟 | 已完成全量回放和用户分流 | A/B 实验、收益情景和模型看板 |
 
 <a id="s3_01"></a>
 
@@ -680,6 +686,75 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | [src/user_behavior_analysis/service/ensemble_explanations.py](../src/user_behavior_analysis/service/ensemble_explanations.py) | 业务逻辑 | 计算 DIN 分组 SHAP，生成两种 SHAP 的汇总图。 |
 | [src/user_behavior_analysis/service/ensemble_traditional.py](../src/user_behavior_analysis/service/ensemble_traditional.py) | 业务逻辑 | 重放传统基线和 3.2 预测，计算 TreeSHAP 与系数。 |
 | [src/user_behavior_analysis/service/stage3_ensemble.py](../src/user_behavior_analysis/service/stage3_ensemble.py) | 业务逻辑 | 编排用户隔离的 Stacking、测试、解释和核验。 |
+
+<a id="s3_05"></a>
+
+### 3.5 业务落地模拟与模型看板
+
+使用 3.2 至 3.4 的冻结分数和 3.1 成熟标签，评估等预算选品、实验功效及分组表现。
+
+| 文件（仓库内完整路径） | 类型 | 作用 |
+|---|---|---|
+| [configs/stage3_business.json](../configs/stage3_business.json) | 配置 | 冻结历史回放数据、分流种子、实验功效和收益情景。 |
+| [docs/stage3_business.md](../docs/stage3_business.md) | 说明文档 | 记录 A/B 设计、看板口径和独立复现方法。 |
+| [outputs/reports/stage3_business_v1/README.md](../outputs/reports/stage3_business_v1/README.md) | 说明文档 | 汇报历史等预算命中、用户分流、实验周期和假设收益。 |
+| [outputs/reports/stage3_business_v1/audit.json](../outputs/reports/stage3_business_v1/audit.json) | 结构化记录 | 保存冻结输入指纹、历史回放、功效与收益场景。 |
+| [outputs/reports/stage3_business_v1/dashboard.json](../outputs/reports/stage3_business_v1/dashboard.json) | 结构化记录 | 公开模型看板的范围索引、分组指标、匿名解释和业务摘要。 |
+| [outputs/reports/stage3_business_v1/views/activity_1__13230.json](../outputs/reports/stage3_business_v1/views/activity_1__13230.json) | 聚合视图 | 保存低活跃 × 类目 13230的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_1__1863.json](../outputs/reports/stage3_business_v1/views/activity_1__1863.json) | 聚合视图 | 保存低活跃 × 类目 1863的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_1__5027.json](../outputs/reports/stage3_business_v1/views/activity_1__5027.json) | 聚合视图 | 保存低活跃 × 类目 5027的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_1__all.json](../outputs/reports/stage3_business_v1/views/activity_1__all.json) | 聚合视图 | 保存低活跃 × 全部类目的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_1__other.json](../outputs/reports/stage3_business_v1/views/activity_1__other.json) | 聚合视图 | 保存低活跃 × 其他类目合计的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_2__13230.json](../outputs/reports/stage3_business_v1/views/activity_2__13230.json) | 聚合视图 | 保存中活跃 × 类目 13230的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_2__1863.json](../outputs/reports/stage3_business_v1/views/activity_2__1863.json) | 聚合视图 | 保存中活跃 × 类目 1863的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_2__5027.json](../outputs/reports/stage3_business_v1/views/activity_2__5027.json) | 聚合视图 | 保存中活跃 × 类目 5027的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_2__all.json](../outputs/reports/stage3_business_v1/views/activity_2__all.json) | 聚合视图 | 保存中活跃 × 全部类目的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_2__other.json](../outputs/reports/stage3_business_v1/views/activity_2__other.json) | 聚合视图 | 保存中活跃 × 其他类目合计的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_3__13230.json](../outputs/reports/stage3_business_v1/views/activity_3__13230.json) | 聚合视图 | 保存高活跃 × 类目 13230的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_3__1863.json](../outputs/reports/stage3_business_v1/views/activity_3__1863.json) | 聚合视图 | 保存高活跃 × 类目 1863的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_3__5027.json](../outputs/reports/stage3_business_v1/views/activity_3__5027.json) | 聚合视图 | 保存高活跃 × 类目 5027的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_3__all.json](../outputs/reports/stage3_business_v1/views/activity_3__all.json) | 聚合视图 | 保存高活跃 × 全部类目的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/activity_3__other.json](../outputs/reports/stage3_business_v1/views/activity_3__other.json) | 聚合视图 | 保存高活跃 × 其他类目合计的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/all__13230.json](../outputs/reports/stage3_business_v1/views/all__13230.json) | 聚合视图 | 保存全部用户 × 类目 13230的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/all__1863.json](../outputs/reports/stage3_business_v1/views/all__1863.json) | 聚合视图 | 保存全部用户 × 类目 1863的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/all__5027.json](../outputs/reports/stage3_business_v1/views/all__5027.json) | 聚合视图 | 保存全部用户 × 类目 5027的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/all__all.json](../outputs/reports/stage3_business_v1/views/all__all.json) | 聚合视图 | 保存全部用户 × 全部类目的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/all__other.json](../outputs/reports/stage3_business_v1/views/all__other.json) | 聚合视图 | 保存全部用户 × 其他类目合计的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/at_risk_proxy__13230.json](../outputs/reports/stage3_business_v1/views/at_risk_proxy__13230.json) | 聚合视图 | 保存风险代理 × 类目 13230的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/at_risk_proxy__1863.json](../outputs/reports/stage3_business_v1/views/at_risk_proxy__1863.json) | 聚合视图 | 保存风险代理 × 类目 1863的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/at_risk_proxy__5027.json](../outputs/reports/stage3_business_v1/views/at_risk_proxy__5027.json) | 聚合视图 | 保存风险代理 × 类目 5027的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/at_risk_proxy__all.json](../outputs/reports/stage3_business_v1/views/at_risk_proxy__all.json) | 聚合视图 | 保存风险代理 × 全部类目的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/at_risk_proxy__other.json](../outputs/reports/stage3_business_v1/views/at_risk_proxy__other.json) | 聚合视图 | 保存风险代理 × 其他类目合计的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/high_value_proxy__13230.json](../outputs/reports/stage3_business_v1/views/high_value_proxy__13230.json) | 聚合视图 | 保存高价值代理 × 类目 13230的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/high_value_proxy__1863.json](../outputs/reports/stage3_business_v1/views/high_value_proxy__1863.json) | 聚合视图 | 保存高价值代理 × 类目 1863的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/high_value_proxy__5027.json](../outputs/reports/stage3_business_v1/views/high_value_proxy__5027.json) | 聚合视图 | 保存高价值代理 × 类目 5027的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/high_value_proxy__all.json](../outputs/reports/stage3_business_v1/views/high_value_proxy__all.json) | 聚合视图 | 保存高价值代理 × 全部类目的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/high_value_proxy__other.json](../outputs/reports/stage3_business_v1/views/high_value_proxy__other.json) | 聚合视图 | 保存高价值代理 × 其他类目合计的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/potential_proxy__13230.json](../outputs/reports/stage3_business_v1/views/potential_proxy__13230.json) | 聚合视图 | 保存潜力代理 × 类目 13230的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/potential_proxy__1863.json](../outputs/reports/stage3_business_v1/views/potential_proxy__1863.json) | 聚合视图 | 保存潜力代理 × 类目 1863的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/potential_proxy__5027.json](../outputs/reports/stage3_business_v1/views/potential_proxy__5027.json) | 聚合视图 | 保存潜力代理 × 类目 5027的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/potential_proxy__all.json](../outputs/reports/stage3_business_v1/views/potential_proxy__all.json) | 聚合视图 | 保存潜力代理 × 全部类目的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/potential_proxy__other.json](../outputs/reports/stage3_business_v1/views/potential_proxy__other.json) | 聚合视图 | 保存潜力代理 × 其他类目合计的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/seen__13230.json](../outputs/reports/stage3_business_v1/views/seen__13230.json) | 聚合视图 | 保存训练已见用户 × 类目 13230的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/seen__1863.json](../outputs/reports/stage3_business_v1/views/seen__1863.json) | 聚合视图 | 保存训练已见用户 × 类目 1863的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/seen__5027.json](../outputs/reports/stage3_business_v1/views/seen__5027.json) | 聚合视图 | 保存训练已见用户 × 类目 5027的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/seen__all.json](../outputs/reports/stage3_business_v1/views/seen__all.json) | 聚合视图 | 保存训练已见用户 × 全部类目的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/seen__other.json](../outputs/reports/stage3_business_v1/views/seen__other.json) | 聚合视图 | 保存训练已见用户 × 其他类目合计的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/unseen__13230.json](../outputs/reports/stage3_business_v1/views/unseen__13230.json) | 聚合视图 | 保存训练未见用户 × 类目 13230的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/unseen__1863.json](../outputs/reports/stage3_business_v1/views/unseen__1863.json) | 聚合视图 | 保存训练未见用户 × 类目 1863的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/unseen__5027.json](../outputs/reports/stage3_business_v1/views/unseen__5027.json) | 聚合视图 | 保存训练未见用户 × 类目 5027的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/unseen__all.json](../outputs/reports/stage3_business_v1/views/unseen__all.json) | 聚合视图 | 保存训练未见用户 × 全部类目的七个模型和八个时间口径。 |
+| [outputs/reports/stage3_business_v1/views/unseen__other.json](../outputs/reports/stage3_business_v1/views/unseen__other.json) | 聚合视图 | 保存训练未见用户 × 其他类目合计的七个模型和八个时间口径。 |
+| [scripts/run_stage3_business.py](../scripts/run_stage3_business.py) | 运行/导出/核验脚本 | 从已登记时间样本运行 A/B 模拟和模型看板汇总。 |
+| [src/user_behavior_analysis/assets/model/index.html](../src/user_behavior_analysis/assets/model/index.html) | 展示资源 | 提供模型评估、阈值、分群、SHAP 和 A/B 模拟入口。 |
+| [src/user_behavior_analysis/assets/model/model.css](../src/user_behavior_analysis/assets/model/model.css) | 展示资源 | 维护模型看板的交互控件、图表和响应式布局。 |
+| [src/user_behavior_analysis/assets/model/model.js](../src/user_behavior_analysis/assets/model/model.js) | 展示资源 | 实现筛选、对照、下钻、图表及 CSV 导出。 |
+| [src/user_behavior_analysis/dao/decision_repository.py](../src/user_behavior_analysis/dao/decision_repository.py) | 数据访问 | 绑定指纹及三键并生成与七日标签一致的日度结果。 |
+| [src/user_behavior_analysis/service/business_simulation.py](../src/user_behavior_analysis/service/business_simulation.py) | 业务逻辑 | 实现等预算历史选品、用户分流、配对区间及收益敏感性。 |
+| [src/user_behavior_analysis/service/model_dashboard_explanations.py](../src/user_behavior_analysis/service/model_dashboard_explanations.py) | 业务逻辑 | 生成 TreeSHAP 蜂群、依赖、方向统计与去标识局部解释。 |
+| [src/user_behavior_analysis/service/model_dashboard_metrics.py](../src/user_behavior_analysis/service/model_dashboard_metrics.py) | 业务逻辑 | 生成精确分类、校准、Top-K、日度和分群诊断。 |
+| [src/user_behavior_analysis/service/stage3_business.py](../src/user_behavior_analysis/service/stage3_business.py) | 业务逻辑 | 编排 3.5 全量回放、实验规划与经指纹记录的公开供数。 |
+| [tests/unit/test_business_simulation.py](../tests/unit/test_business_simulation.py) | 单元测试 | 验证等预算排序、功效计算、分数并列和单类别边界。 |
 
 ## 第四阶段：成果沉淀与项目复盘
 

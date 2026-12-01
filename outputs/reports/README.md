@@ -18,8 +18,18 @@
 |---|---|---|
 | 2.1 SQLite与SQL | [数据库与11项SQL](stage2_step1_20261024/README.md) | 建库、完整导出清单与可同步摘要 |
 | 2.2 全维度特征 | [源特征生成](feature_system_20261029/README.md)、[预拼接验收](prejoined_wide_20261107/README.md)、[正式字典](stage2/feature_dictionary.xlsx) | 439标量、6逻辑序列、四截点宽表与逐值审计 |
-| 2.3 预处理与有效性 | [分组筛选和第一轮LR](feature_validation_20261114/README.md)、[编码对照及冻结矩阵](stage2/README.md) | 对级标签、训练期筛选、259列矩阵、指标及完整重放 |
+| 2.3 预处理与有效性 | [分组筛选和第一轮LR](feature_validation_20261114/README.md)、[编码对照及冻结矩阵](stage2/README.md) | 对级标签、训练期筛选、259列矩阵、指标及完整重放；[跨截点稳定性](stage2_stability_v1/README.md) |
 | 2.4 多维EDA | [在线看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/)、[发布视图清单](dashboard_publication_20261117/manifest.json)、[核心静态图](stage2/figures/)、[补充统计表](stage2/tables/)、[EDA验收](stage2/eda_audit.json) | 行为、时间、漏斗、分群、商品和类目探索 |
+
+## 第三阶段：多模型建模与性能优化
+
+| 部分 | 成果入口 |
+|---|---|
+| 3.1 样本和划分 | [时间回测、分组分层和采样](stage3_sampling_v1/README.md) |
+| 3.2 传统模型 | [模型与 Optuna 调优](stage3_traditional_v1/README.md) |
+| 3.3 深度模型 | [六组序列模型](stage3_deep_v1/README.md) |
+| 3.4 融合与解释 | [Stacking、系数和 SHAP](stage3_ensemble_v1/README.md) |
+| 3.5 业务模拟 | [回放、模拟 A/B 和收益](stage3_business_v1/README.md) · [在线看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/) |
 
 ## 阶段综合验收
 
@@ -30,7 +40,7 @@
 | [独立验收记录](stage1_stage2_review_20261114_01/README.md) | 2026-11-15实现基线的指纹、标签、数据库、矩阵/预测和EDA核对 |
 | [第二阶段验收表](stage2/requirements_matrix.md) | 按四个部分登记实现、证据及尚未完成的细项 |
 
-第三阶段正式多模型和第四阶段最终交付尚无完整成果，状态见[任务台账](../../docs/project_roadmap.md)。
+[前三阶段复核](stage1_stage3_review_20261201/README.md)覆盖上述 13 个任务。第四阶段状态见[任务台账](../../docs/project_roadmap.md)。
 带日期的文件夹表示产物版本；阅读顺序以本页阶段编号为准。
 执行日志、源指纹和历史测量保持其生成时点含义，文档修订不改变已有数值结果。
 旧产物恢复位置见[归档清单](../../docs/archive_manifest.json)。

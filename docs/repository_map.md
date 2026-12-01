@@ -92,3 +92,5 @@ flowchart TD
 | service/stage2_dictionary.py、stage2_figures.py、stage2_reporting.py | 当前字典、分组图与统一结果报告 |
 
 旧版EDA生成器仍可复现基线；默认阅读入口已统一，旧报告从[归档](archive_manifest.json)或历史提交恢复。
+
+模型评估看板的界面位于 `src/user_behavior_analysis/assets/model/`。已冻结的公开范围和报告位于 [3.5 目录](../outputs/reports/stage3_business_v1/README.md)，入口 `scripts/build_dashboard_site.py` 将两个看板写入 Git 忽略的 `_site`。

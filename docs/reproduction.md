@@ -28,10 +28,10 @@ py -3.12 -m venv .venv
 
 `requirements.txt` 固定运行依赖，`requirements-dev.txt` 在其基础上固定检查工具。两个文件覆盖各平台实际需要的传递依赖。安装时 `--no-deps` 限定使用锁定清单，`verify` 会检查依赖是否齐全。
 
-仅重建在线 EDA 时可以直接用 Python 3.12 运行 `python scripts/reproduce.py pages`。
+仅重建两张在线看板时可以直接用 Python 3.12 运行 `python scripts/reproduce.py pages`。
 输出位于 `_site`，可用 `python -m http.server --bind 127.0.0.1 --directory _site 8000` 预览。
 
-## 从原始 CSV 重建第一、二阶段及 3.1–3.4
+## 从原始 CSV 重建前三阶段
 
 团队提供 [数据清单](../data/catalog/user_behavior_raw.json) 对应的原始 CSV 后，可以重建全量结果。命令校验字节数和 SHA-256，再在独立的新目录克隆当前提交并复制原始 CSV。完整运行需要足够磁盘保存 SQLite、Parquet 和模型中间结果，建议预留至少 30 GB。
 
@@ -43,7 +43,7 @@ py -3.12 -m venv .venv
 python scripts/reproduce.py full --csv "原始 user_behavior.csv 的路径" --destination ".cache/reproduced"
 ```
 
-命令依次重建清洗、数据库、SQL、EDA、特征、标签、矩阵及其验收。后续从本次生成的 3.1 时间样本开始，执行 3.2 传统模型、3.3 序列模型和 3.4 融合解释。新版本的验收和字典位于新克隆的 `outputs/reproduction`。大型数据和模型位于新克隆的 `data`。冻结的旧报告可按其记录的提交追溯，运行性能和二进制产物的字节指纹随平台与运行环境变化。
+命令依次重建清洗、数据库、SQL、EDA、特征、标签、矩阵及其验收。后续从本次生成的 3.1 时间样本开始，执行 3.2 传统模型、3.3 序列模型、3.4 融合解释和 3.5 业务模拟。第二阶段还会计算冻结特征跨截点稳定性。新版本的验收和字典位于新克隆的 `outputs/reproduction`。大型数据和模型位于新克隆的 `data`。冻结的旧报告可按其记录的提交追溯，运行性能和二进制产物的字节指纹随平台与运行环境变化。
 
 ## 分阶段运行和复核
 
@@ -61,9 +61,12 @@ python scripts/reproduce.py full --csv "原始 user_behavior.csv 的路径" --de
 | 3.1 样本划分与不平衡对照 | scripts/run_stage3_sampling.py，参数见[样本构建](stage3_sampling.md) |
 | 3.2 传统模型与参数调优 | scripts/run_traditional_models.py，参数见[传统模型](stage3_traditional.md) |
 | 3.3 序列模型及 3.4 融合解释 | scripts/run_stage3_advanced.py，参数见[序列建模与融合](stage3_advanced.md) |
+| 3.5 历史政策回放、A/B 样本量及模型看板 | scripts/run_stage3_business.py，参数见[模拟与看板](stage3_business.md) |
+| 2.3 冻结特征稳定性 | scripts/audit_feature_stability.py，见[稳定性专项](../outputs/reports/stage2_stability_v1/README.md) |
 | 当前新增预处理/实验/报告/重放 | PYTHONPATH=src .venv/bin/python scripts/run_stage2_completion.py --phase all |
 | 本地交互EDA | bash scripts/run_eda_dashboard.sh |
 | GitHub在线EDA | https://alinasweet.github.io/microsoft_user_behavior_analysis/ |
+| 在线模型评估 | https://alinasweet.github.io/microsoft_user_behavior_analysis/model/ |
 | 生成静态发布目录 | python scripts/reproduce.py pages |
 | 全部代码检查 | python scripts/reproduce.py verify |
 

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01",
+  "before_cleanup_commit": "b14c9988a9562c4240ec1a677e8a1403e29cadee",
+  "file_count": 2,
+  "bytes": 212433,
+  "reason": "Historical review contained two exact copies of active stage 2 artifacts.",
+  "files": [
+    {
+      "path": "outputs/reports/stage1_stage2_review_20261114_01/stage2_replay/encoding_experiments.json",
+      "canonical": "outputs/reports/stage2/encoding_experiments.json",
+      "bytes": 109718,
+      "sha256": "f5681b839a71c1b30383c50d7c619cb10334f65240d75357ca9c6bae0a100ee2"
+    },
+    {
+      "path": "outputs/reports/stage1_stage2_review_20261114_01/stage2_replay/preprocessing.json",
+      "canonical": "outputs/reports/stage2/preprocessing.json",
+      "bytes": 102715,
+      "sha256": "851f068eaa35f7bf31753faa1fbe24b4ee553d85c2ec1b13a2cd98993890dbb3"
+    }
+  ],
+  "recovery": "Read the byte-identical canonical path or restore the original path from the pinned Git commit."
+}

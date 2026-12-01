@@ -8,6 +8,80 @@ from typing import Any
 
 MANIFEST = "outputs/reports/dashboard_publication_20261117/manifest.json"
 ASSETS = "src/user_behavior_analysis/assets/eda"
+MODEL_ASSETS = "src/user_behavior_analysis/assets/model"
+MODEL_REPORT = "outputs/reports/stage3_business_v1"
+
+
+def _verify_model_view(
+    models: set[str], dates: set[str], data: dict[str, Any], rows: int
+) -> None:
+    """Reconcile documented model/date coverage and confusion counts.
+
+    Args:
+        models: Expected frozen model names.
+        dates: Expected observation window names.
+        data: One public, aggregate scope payload.
+        rows: Registered common candidate count.
+    """
+    if models != set(data):
+        raise ValueError("Published model scope has missing or unknown scores")
+    for periods in data.values():
+        if dates != set(periods):
+            raise ValueError("Published model scope has inconsistent date windows")
+        for period in periods.values():
+            counts = period["confusion"]
+            if (
+                len(counts) != 4
+                or any(
+                    not isinstance(item, int) or isinstance(item, bool) or item < 0
+                    for item in counts
+                )
+                or sum(counts) != rows
+                or period["rows"] != rows
+                or sum(counts[2:]) != period["positives"]
+            ):
+                raise ValueError("Published model counts do not reconcile")
+
+
+def _model_publication(
+    root: Path, report: str
+) -> tuple[dict[str, Any], dict[str, bytes]]:
+    """Validate every aggregate before including model reports in Pages.
+
+    Args:
+        root: Project root containing the versioned model dashboard.
+        report: Repository-relative directory carrying the manifest and scopes.
+
+    Returns:
+        Public selector metadata and an allowlist of checked aggregate bytes.
+    """
+    folder = _contained(root, report)
+    manifest_bytes = (folder / "dashboard.json").read_bytes()
+    manifest = json.loads(manifest_bytes)
+    data = {"dashboard.json": manifest_bytes}
+    dates = {"week", *manifest["dates"]}
+    models = set(manifest["models"])
+    if len(dates) != 8 or not models or "all__all" not in manifest["scopes"]:
+        raise ValueError("Model dashboard is missing its public default")
+    for name, scope in manifest["scopes"].items():
+        cohort, category = name.split("__")
+        if cohort not in manifest["cohorts"] or category not in manifest["categories"]:
+            raise ValueError("Unknown model dashboard filter")
+        relative = "views/" + name + ".json"
+        if scope["file"] != relative:
+            raise ValueError("Unexpected model dashboard path")
+        raw = _contained(folder, relative).read_bytes()
+        if len(raw) > 1024 * 1024 or hashlib.sha256(raw).hexdigest() != scope["sha256"]:
+            raise ValueError(
+                "Published model snapshot fingerprint changed or is oversized"
+            )
+        _verify_model_view(models, dates, json.loads(raw), scope["rows"])
+        data[relative] = raw
+    if manifest["scopes"]["all__all"]["rows"] != manifest["replay"]["candidate_rows"]:
+        raise ValueError(
+            "Business replay and model dashboard used different candidates"
+        )
+    return manifest, data
 
 
 def _contained(root: Path, relative: str) -> Path:
@@ -29,11 +103,40 @@ def _contained(root: Path, relative: str) -> Path:
     return path
 
 
-def build_site(root: Path) -> dict[str, Any]:
+def _write_model_publication(
+    root: Path, model_dir: Path, publication: tuple[dict[str, Any], dict[str, bytes]]
+) -> dict[str, Any]:
+    """Write the already checked dashboard and return its public entry point.
+
+    Args:
+        root: Repository containing the versioned model interface assets.
+        model_dir: New subdirectory of the public site.
+        publication: Verified manifest and allowed aggregate files.
+
+    Returns:
+        Route and source metadata for the cross-dashboard navigation.
+    """
+    metadata, files = publication
+    (model_dir / "views").mkdir(parents=True)
+    for filename in ("index.html", "model.css", "model.js"):
+        (model_dir / filename).write_bytes(
+            (root / MODEL_ASSETS / filename).read_bytes()
+        )
+    for filename, content in files.items():
+        (model_dir / filename).write_bytes(content)
+    return {
+        "path": "model/",
+        "scopes": len(metadata["scopes"]),
+        "cutoff": metadata["cutoff"],
+    }
+
+
+def build_site(root: Path, model_report: str = MODEL_REPORT) -> dict[str, Any]:
     """Publish only allowlisted assets and hash-checked aggregate snapshots.
 
     Args:
         root: Project root; generated files are confined to its _site directory.
+        model_report: Relative location of frozen or recreated model aggregates.
 
     Returns:
         Public view manifest used by the browser.
@@ -64,6 +167,9 @@ def build_site(root: Path) -> dict[str, Any]:
         ):
             raise ValueError("Published aggregates do not reconcile")
         verified.append((view, payload))
+    model = None
+    if (root / MODEL_ASSETS).is_dir():
+        model = _model_publication(root, model_report)
     target = root / "_site"
     if target.is_symlink() or (target / "data").is_symlink():
         raise ValueError("Public build directories must not be symbolic links")
@@ -79,6 +185,11 @@ def build_site(root: Path) -> dict[str, Any]:
         '<script src="/dashboard.js"></script>',
         '<script src="./archive.js"></script><script src="./dashboard.js"></script>',
     )
+    if model:
+        html = html.replace(
+            "</header>",
+            '<p><a style="color:inherit" href="./model/">打开购买预测模型评估看板</a></p></header>',
+        )
     (target / "index.html").write_text(html, encoding="utf-8")
     public_views = []
     for index, (view, payload) in enumerate(verified):
@@ -98,6 +209,8 @@ def build_site(root: Path) -> dict[str, Any]:
         "source_sha256": manifest["source_sha256"],
         "source_categories": manifest["source_categories"],
     }
+    if model:
+        public["model"] = _write_model_publication(root, target / "model", model)
     (target / "manifest.json").write_text(
         json.dumps(public, ensure_ascii=False, indent=2), encoding="utf-8"
     )

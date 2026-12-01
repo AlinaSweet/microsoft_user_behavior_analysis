@@ -66,6 +66,8 @@ def _explain_trees(models: dict[str, Any], cases: np.ndarray) -> dict[str, np.nd
     require_contract(error <= 5e-5, "TreeSHAP did not sum to the XGBoost raw margin")
     return {
         "xgb_shap": contribution[:, :-1],
+        "xgb_values": cases,
+        "xgb_bias": contribution[:, -1],
         "xgb_shap_error": np.array(error),
         "lr_coefficient": np.asarray(models["logistic_regression_baseline"].coef_[0]),
         "lr_intercept": np.asarray(
