@@ -1,0 +1,135 @@
+{
+  "validation_cutoff": "2025-12-02",
+  "train_prior": 0.0026530396462096455,
+  "validation_roles": {
+    "calibration": {
+      "rows": 523839,
+      "users": 4607,
+      "positives": 1153
+    },
+    "decision": {
+      "rows": 537676,
+      "users": 4643,
+      "positives": 1372
+    }
+  },
+  "rule": "Lowest decision Brier per strategy. Replace natural only with positive paired AP lower bound (one-sided 0.05/3) and no higher Brier.",
+  "threshold_rule": "Maximum decision-set F1, highest threshold on ties",
+  "options": {
+    "natural": {
+      "sigmoid": {
+        "slope": 0.9682988429330198,
+        "intercept": -0.3548749479926543
+      },
+      "mappings": {
+        "raw": {
+          "threshold": 0.012547283433377743,
+          "brier": 0.0025595160366614716,
+          "ap": 0.01141037312785794
+        },
+        "sigmoid": {
+          "threshold": 0.010129681834966906,
+          "brier": 0.002552137614178531,
+          "ap": 0.01141037312785794
+        }
+      },
+      "chosen_mapping": "sigmoid"
+    },
+    "smote": {
+      "sigmoid": {
+        "slope": 0.6922617834030642,
+        "intercept": -4.472830455504005
+      },
+      "mappings": {
+        "raw": {
+          "threshold": 0.4873632788658142,
+          "brier": 0.014656408858170654,
+          "ap": 0.011767304421516871
+        },
+        "sigmoid": {
+          "threshold": 0.010902189493765105,
+          "brier": 0.002556383255199021,
+          "ap": 0.011767304421516871
+        }
+      },
+      "chosen_mapping": "sigmoid"
+    },
+    "undersample": {
+      "sigmoid": {
+        "slope": 0.6287784900731035,
+        "intercept": -4.6149858033388185
+      },
+      "mappings": {
+        "raw": {
+          "threshold": 0.49205252528190613,
+          "brier": 0.015077872407289366,
+          "ap": 0.01175658267440174
+        },
+        "sigmoid": {
+          "threshold": 0.009613029848596718,
+          "brier": 0.002560326030191061,
+          "ap": 0.01175658267440174
+        }
+      },
+      "chosen_mapping": "sigmoid"
+    },
+    "class_weight": {
+      "sigmoid": {
+        "slope": 0.6745578848961968,
+        "intercept": -4.51023914949626
+      },
+      "mappings": {
+        "raw": {
+          "threshold": 0.37706348299980164,
+          "brier": 0.014700324936581704,
+          "ap": 0.011799896204089399
+        },
+        "sigmoid": {
+          "threshold": 0.0077761440296708235,
+          "brier": 0.002558082950792249,
+          "ap": 0.011799896204089399
+        }
+      },
+      "chosen_mapping": "sigmoid"
+    }
+  },
+  "paired_vs_natural": {
+    "natural": {
+      "ap_delta": 0.0,
+      "ap_lo": 0.0,
+      "ap_hi": 0.0,
+      "ap_lower_three_challenges": 0.0,
+      "brier_delta": 0.0,
+      "brier_lo": 0.0,
+      "brier_hi": 0.0
+    },
+    "smote": {
+      "ap_delta": 0.0003569312936589318,
+      "ap_lo": 5.668624232010496e-05,
+      "ap_hi": 0.0007022908183032765,
+      "ap_lower_three_challenges": 1.4999993318682834e-05,
+      "brier_delta": 4.245641020490452e-06,
+      "brier_lo": 3.4112926847405245e-07,
+      "brier_hi": 9.203289204623704e-06
+    },
+    "undersample": {
+      "ap_delta": 0.00034620954654380164,
+      "ap_lo": -7.186372306372291e-05,
+      "ap_hi": 0.0008351475929302425,
+      "ap_lower_three_challenges": -0.00010238660990964249,
+      "brier_delta": 8.188416012529752e-06,
+      "brier_lo": 2.8853443233099544e-06,
+      "brier_hi": 1.4776712710514055e-05
+    },
+    "class_weight": {
+      "ap_delta": 0.00038952307623145964,
+      "ap_lo": 4.328277671209339e-05,
+      "ap_hi": 0.0007936214925081166,
+      "ap_lower_three_challenges": 1.8612802482961068e-05,
+      "brier_delta": 5.945336613718024e-06,
+      "brier_lo": 1.6851682900844182e-06,
+      "brier_hi": 1.1552824586556829e-05
+    }
+  },
+  "winner": "natural"
+}

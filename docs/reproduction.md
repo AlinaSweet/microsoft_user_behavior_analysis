@@ -61,6 +61,7 @@ python scripts/reproduce.py full --csv "原始 user_behavior.csv 的路径" --de
 | 3.1 样本划分与不平衡对照 | scripts/run_stage3_sampling.py，参数见[样本构建](stage3_sampling.md) |
 | 3.2 传统模型与参数调优 | scripts/run_traditional_models.py，参数见[传统模型](stage3_traditional.md) |
 | 3.3 序列模型及 3.4 融合解释 | scripts/run_stage3_advanced.py，参数见[序列建模与融合](stage3_advanced.md) |
+| 3.1–3.5 排序与校准复核 | `python scripts/review_temporal_ranking.py --output outputs/reproduction/ranking_check`，使用 3.1–3.4 已登记的本地模型和逐小时事件。与其他项目脚本相同，运行时设置 `PYTHONPATH=src`。 |
 | 3.5 历史政策回放、A/B 样本量及模型看板 | scripts/run_stage3_business.py，参数见[模拟与看板](stage3_business.md) |
 | 2.3 冻结特征稳定性 | scripts/audit_feature_stability.py，见[稳定性专项](../outputs/reports/stage2_stability_v1/README.md) |
 | 当前新增预处理/实验/报告/重放 | PYTHONPATH=src .venv/bin/python scripts/run_stage2_completion.py --phase all |

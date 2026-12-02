@@ -14,7 +14,7 @@
     <div class="wrap intro">
       <h1>购买预测模型评估</h1>
       <p>从历史候选的排序与校准，查看模型对哪些用户和商品表现稳定，以及上线前需要验证什么。</p>
-      <div class="subnav"><a href="#performance">模型表现</a><a href="#segments">分群与推荐</a><a href="#explain">模型解释</a><a href="#experiment">A/B 模拟</a></div>
+      <div class="subnav"><a href="#performance">模型表现</a><a href="#ranking-review">时间回测与校准</a><a href="#segments">分群与推荐</a><a href="#explain">模型解释</a><a href="#experiment">A/B 模拟</a></div>
     </div>
   </header>
   <main class="wrap">
@@ -38,6 +38,20 @@
         <article><h3>七天日度表现</h3><div id="daily"></div><p class="note">同一批截点候选和冻结分数，每天分别用该日同对购买来评估。</p></article>
       </div>
       <details><summary>查看全部模型指标</summary><div id="comparison"></div></details>
+    </section>
+    <section id="ranking-review" aria-labelledby="review-heading">
+      <h2 id="review-heading">时间回测与校准</h2>
+      <p class="note">全体候选按预测日重建，每次观察未来七天。相邻评估窗重叠六天。</p>
+      <div class="review-controls">
+        <label>预测日期<select id="review-cutoff"></select></label>
+        <label>不平衡策略的概率口径<select id="review-mapping"><option value="frozen">验证冻结口径</option><option value="raw">原始概率</option></select></label>
+        <p id="review-support" role="status"></p>
+      </div>
+      <div class="chart-grid">
+        <article><h3>不平衡策略对照</h3><p class="note" id="review-choice"></p><div id="review-controls-table"></div></article>
+        <article><h3>冻结模型的排序与概率误差</h3><p class="note">按当期 AP 排序。前 1% 精度衡量相同候选预算下的命中率。</p><div id="review-models-table"></div></article>
+      </div>
+      <p class="note">AP 越高，购买候选越靠前。Brier 和十分位校准误差 ECE 越低越好。<a href="https://github.com/AlinaSweet/microsoft_user_behavior_analysis/tree/main/outputs/reports/stage3_ranking_review_v1">查看跨日期区间与完整复核</a></p>
     </section>
     <section id="segments">
       <h2>分群表现与推荐质量</h2>
@@ -65,6 +79,6 @@
       <div id="experiment-contents"></div>
     </section>
   </main>
-  <footer><div class="wrap"><a href="../">返回用户行为与特征探索</a><span>同一历史测试截点下的冻结评估</span></div></footer>
+  <footer><div class="wrap"><a href="../">返回用户行为与特征探索</a><span>未来七天购买预测的历史回测</span></div></footer>
 </body>
 </html>

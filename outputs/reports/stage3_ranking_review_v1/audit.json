@@ -1,0 +1,184 @@
+{
+  "status": "passed",
+  "aggregate_sha256": {
+    "day_sensitivity.csv": "1ebd2a48d5db702c4c53ffae9844bce7ad3d2916604455d04cfda26ee949dd4c",
+    "metrics.csv": "295195365289ec4a4236a52f21dd4716dcc9c9d435ed68f7c9398c5237e2f876",
+    "reliability.csv": "92cbbfb6cd0db457d3e804ce6a6293f8f487428afc98527f7ca5b9f069d834e1",
+    "uncertainty.csv": "3f84e66300b8016677f89302605292ea8e8707051ead3fb6ce7731b5d948f154",
+    "validation_selection.json": "be14d26e8a58890b2b0d07f33322368f01b1926536720c6e65b315438a06e84c"
+  },
+  "catalogs": {
+    "sampling_catalog": {
+      "path": "data/catalog/stage3_samples_v1.json",
+      "bytes": 5829,
+      "sha256": "af7005661fb0750101653ba7f525b2cf0c75f32c7745fa16029699f5c51ade17"
+    },
+    "traditional_catalog": {
+      "path": "data/catalog/stage3_traditional_v1.json",
+      "bytes": 1526,
+      "sha256": "4c5883c81dc0699157966958e85047da449bc3acb9beb072c6ffb172aa362cb0"
+    },
+    "deep_catalog": {
+      "path": "data/catalog/stage3_deep_v1.json",
+      "bytes": 2306,
+      "sha256": "38f7c59ac3f0b02aa2759ef93035e1007339f6bf8fd003a34fe15b3af5b6f926"
+    },
+    "ensemble_catalog": {
+      "path": "data/catalog/stage3_ensemble_v1.json",
+      "bytes": 2959,
+      "sha256": "d0e5fdbff08398537a60e67eea2e7f6af6b7db7614ff6c0e34353f10524ac005"
+    },
+    "base_catalog": {
+      "path": "data/catalog/base_raw_v2.json",
+      "bytes": 62188,
+      "sha256": "5eac655c098321ed7a1f0b5a090b8f75a1915b909ae6fb10c33c376f02ad4d85"
+    }
+  },
+  "hourly_source": {
+    "file": {
+      "path": "data/processed/base_raw_v2/key_hour/data.parquet",
+      "rows": 6213379,
+      "bytes": 88912852,
+      "sha256": "356d376f4b13a7ce641e788eb0d13e98f3a79873be8bba77ddb4fa32cd1600ff"
+    },
+    "start": "2025-11-18T00:00:00",
+    "end_exclusive": "2025-12-19T00:00:00"
+  },
+  "snapshots": [
+    {
+      "cutoff": "2025-11-25",
+      "label_end_exclusive": "2025-12-02",
+      "rows": 1030893,
+      "users": 9115,
+      "positives": 2735,
+      "positive_rate": 0.0026530396462096455,
+      "latest_history_event": "2025-11-24T23:00:00",
+      "first_purchase_counts": {
+        "2025-11-25": 855,
+        "2025-11-26": 525,
+        "2025-11-27": 399,
+        "2025-11-28": 322,
+        "2025-11-29": 182,
+        "2025-11-30": 206,
+        "2025-12-01": 246
+      }
+    },
+    {
+      "cutoff": "2025-12-02",
+      "label_end_exclusive": "2025-12-09",
+      "rows": 1061515,
+      "users": 9250,
+      "positives": 2525,
+      "positive_rate": 0.002378675760587462,
+      "latest_history_event": "2025-12-01T23:00:00",
+      "first_purchase_counts": {
+        "2025-12-02": 838,
+        "2025-12-03": 481,
+        "2025-12-04": 360,
+        "2025-12-05": 257,
+        "2025-12-06": 211,
+        "2025-12-07": 216,
+        "2025-12-08": 162
+      }
+    },
+    {
+      "cutoff": "2025-12-09",
+      "label_end_exclusive": "2025-12-16",
+      "rows": 1117324,
+      "users": 9367,
+      "positives": 5175,
+      "positive_rate": 0.0046316019346223656,
+      "latest_history_event": "2025-12-08T23:00:00",
+      "first_purchase_counts": {
+        "2025-12-09": 812,
+        "2025-12-10": 441,
+        "2025-12-11": 432,
+        "2025-12-12": 2829,
+        "2025-12-13": 246,
+        "2025-12-14": 201,
+        "2025-12-15": 214
+      }
+    },
+    {
+      "cutoff": "2025-12-10",
+      "label_end_exclusive": "2025-12-17",
+      "rows": 1113160,
+      "users": 9370,
+      "positives": 5642,
+      "positive_rate": 0.005068453771245823,
+      "latest_history_event": "2025-12-09T23:00:00",
+      "first_purchase_counts": {
+        "2025-12-10": 793,
+        "2025-12-11": 568,
+        "2025-12-12": 3301,
+        "2025-12-13": 283,
+        "2025-12-14": 229,
+        "2025-12-15": 247,
+        "2025-12-16": 221
+      }
+    },
+    {
+      "cutoff": "2025-12-11",
+      "label_end_exclusive": "2025-12-18",
+      "rows": 1117246,
+      "users": 9388,
+      "positives": 6196,
+      "positive_rate": 0.005545779532887117,
+      "latest_history_event": "2025-12-10T23:00:00",
+      "first_purchase_counts": {
+        "2025-12-11": 850,
+        "2025-12-12": 4011,
+        "2025-12-13": 377,
+        "2025-12-14": 252,
+        "2025-12-15": 286,
+        "2025-12-16": 251,
+        "2025-12-17": 169
+      }
+    },
+    {
+      "cutoff": "2025-12-12",
+      "label_end_exclusive": "2025-12-19",
+      "rows": 1145910,
+      "users": 9410,
+      "positives": 7781,
+      "positive_rate": 0.006790236580534248,
+      "latest_history_event": "2025-12-11T23:00:00",
+      "first_purchase_counts": {
+        "2025-12-12": 5972,
+        "2025-12-13": 471,
+        "2025-12-14": 323,
+        "2025-12-15": 336,
+        "2025-12-16": 293,
+        "2025-12-17": 202,
+        "2025-12-18": 184
+      }
+    }
+  ],
+  "original_partitions_verified": {
+    "train": "2025-11-25",
+    "validation": "2025-12-02",
+    "test": "2025-12-09"
+  },
+  "original_model_max_abs_error": {
+    "logistic_regression_tuned": 0.0,
+    "xgboost_tuned": 0.0,
+    "lightgbm_tuned": 0.0,
+    "gru_base": 0.0,
+    "lstm_base": 0.0,
+    "din_base": 0.0,
+    "stacking": 0.0
+  },
+  "paired_user_bootstrap": {
+    "repeats": 800,
+    "seed": 20261201,
+    "confidence": 0.95
+  },
+  "test_origins": [
+    "2025-12-09",
+    "2025-12-10",
+    "2025-12-11",
+    "2025-12-12"
+  ],
+  "test_window_days": 7,
+  "adjacent_test_window_shared_days": 6
+}

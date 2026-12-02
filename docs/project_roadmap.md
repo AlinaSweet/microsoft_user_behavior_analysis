@@ -13,7 +13,7 @@
 | s2_02 | 全维度特征体系 | 完成 | [特征体系](feature_system.md)、445源定义、四截点预拼接层 |
 | s2_03 | 特征预处理与有效性验证 | 已完成，含冻结特征跨截点和分用户群稳定性 | [分组筛选](feature_validation.md)、[编码与稀疏预嵌入](stage2_preprocessing.md)、[全量重放](../outputs/reports/stage2/audit.json)、[稳定性专项](../outputs/reports/stage2_stability_v1/README.md) |
 | s2_04 | 多维度探索性分析 | 核心完成；在线入口与展示细项已补齐 | [联动看板](eda_dashboard1.md)、[图表和洞察](../outputs/reports/stage2/README.md) |
-| s3_01 | 样本与数据划分 | 已完成并复核。7 天对级样本、时间回测、7:2:1 分组分层和不平衡对照一致 | [方法](stage3_sampling.md) · [3.1 复核](../outputs/reports/stage3_traditional_v1/stage31_review.json) · [数据清单](../data/catalog/stage3_samples_v1.json) |
+| s3_01 | 样本与数据划分 | 已完成并复核。7 天对级样本、时间回测、7:2:1 分组分层、不平衡策略与概率校准已实测 | [方法](stage3_sampling.md) · [3.1 复核](../outputs/reports/stage3_traditional_v1/stage31_review.json) · [滚动排序与校准](../outputs/reports/stage3_ranking_review_v1/README.md) · [数据清单](../data/catalog/stage3_samples_v1.json) |
 | s3_02 | 传统模型与调优 | 已完成。逻辑回归、XGBoost、LightGBM 基线与 36 次 Optuna 试验。按时间验证 AUC 选型并在完整测试集对比 | [方法](stage3_traditional.md) · [验收](../outputs/reports/stage3_traditional_v1/README.md) · [模型清单](../data/catalog/stage3_traditional_v1.json) |
 | s3_03 | 深度模型与优化 | 已完成，比较六组序列模型及传统基线 | [方法](stage3_advanced.md) · [深度模型报告](../outputs/reports/stage3_deep_v1/README.md) |
 | s3_04 | 融合与解释 | 已完成，用户隔离的 Stacking、系数、SHAP 和分组错误诊断 | [方法](stage3_advanced.md) · [融合与解释报告](../outputs/reports/stage3_ensemble_v1/README.md) |

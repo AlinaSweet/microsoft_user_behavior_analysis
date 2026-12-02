@@ -12,11 +12,14 @@ from user_behavior_analysis.common.utils import project_output_path
 from user_behavior_analysis.models.feature_models import FeatureSettings
 
 
-def load_feature_settings(path: Path) -> FeatureSettings:
+def load_feature_settings(
+    path: Path, *, require_sources: bool = True
+) -> FeatureSettings:
     """Load and validate feature-system locations and resource bounds.
 
     Args:
         path: Project-relative configuration file.
+        require_sources: Verify primary sources when building the base from scratch.
 
     Returns:
         Validated paths and declared transformation parameters.
@@ -36,8 +39,9 @@ def load_feature_settings(path: Path) -> FeatureSettings:
         "eda_report_dir",
     )
     paths = {name: project_output_path(Path(raw.pop(name))) for name in path_names}
-    for name in ("source_catalog", "source_database"):
-        input_file_path(paths[name])
+    if require_sources:
+        for name in ("source_catalog", "source_database"):
+            input_file_path(paths[name])
     anchors = raw["anchors"]
     if not anchors or anchors != sorted(set(anchors)):
         raise ValueError("Anchors must be nonempty, ordered and distinct")

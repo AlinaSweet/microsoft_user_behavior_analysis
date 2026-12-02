@@ -309,6 +309,31 @@ async function fetchJson(path) {
   if (!result.ok) throw new Error("读取失败 "+result.status);
   return result.json();
 }
+async function initializeReview() {
+  const review = await fetchJson("ranking.json");
+  const strategyNames = {natural:"自然训练", smote:"SMOTE", undersample:"随机欠采样", class_weight:"类别权重"};
+  options("review-cutoff",Object.fromEntries(Object.keys(review.periods).map(date=>[date,date])));
+  function showPeriod() {
+    const period = review.periods[get("review-cutoff").value];
+    const frozen = get("review-mapping").value === "frozen";
+    const method = name => !frozen || review.options[name] === "raw" ? "raw" : "sigmoid";
+    const rate = value => (100*value).toFixed(3)+"%";
+    get("review-support").textContent = fmt(period.rows)+" 条候选 · "+fmt(period.positives)+" 个正例 · 正例率 "+rate(period.positives/period.rows);
+    const choice = strategyNames[review.winner]+(review.options[review.winner]==="sigmoid"?" + Sigmoid 校准":" + 原始概率");
+    get("review-choice").textContent = "验证集选定"+choice+"。各策略共用同一批候选。";
+    table("review-controls-table",["训练策略","AP","Brier","ECE","平均预测"],Object.entries(strategyNames).map(([key,name])=>{
+      const row = period.scores[key][method(key)];
+      return [name,fmt(row.average_precision),fmt(row.brier_score),fmt(row.ece10),rate(row.mean_probability)];
+    }));
+    const models = Object.entries(state.frame.models).map(([key,name])=>[name,period.scores[key].published]);
+    models.sort((a,b)=>b[1].average_precision-a[1].average_precision);
+    table("review-models-table",["模型","AP","前 1% 精度","Brier"],models.map(([name,row])=>[
+      name,fmt(row.average_precision),rate(row.top_one_percent_precision),fmt(row.brier_score)
+    ]));
+  }
+  for (const id of ["review-cutoff","review-mapping"]) get(id).addEventListener("change",showPeriod);
+  showPeriod();
+}
 async function initialize() {
   try {
     const manifest=state.frame=await fetchJson("dashboard.json");
@@ -345,6 +370,7 @@ async function initialize() {
     renderLocal();
     renderExperiment(manifest.replay,manifest.planning);
     await refresh();
+    initializeReview().catch(()=>{get("review-support").textContent="复核结果未载入，请刷新重试。";});
     let timer;
     window.addEventListener("resize",()=>{clearTimeout(timer);timer=setTimeout(()=>{render();renderExplanations(e);},120);});
   } catch (error) {

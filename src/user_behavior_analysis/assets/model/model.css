@@ -70,3 +70,8 @@ footer {color:var(--muted);background:#e5edf5;padding:1.2rem 0}
 .signed .bar-track i {width:calc(var(--size)/2)}
 .signed .bar-track .positive {left:50%}
 .signed .bar-track .negative {right:50%;background:#25618b}
+
+.review-controls {display:flex;align-items:end;gap:1rem 2rem;flex-wrap:wrap}
+.review-controls label {min-width:10rem}
+.review-controls p {margin:.4rem 0;color:var(--muted)}
+#ranking-review article .note {min-height:2.4em}

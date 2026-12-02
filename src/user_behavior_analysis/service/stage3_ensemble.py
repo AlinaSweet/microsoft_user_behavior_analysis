@@ -98,7 +98,9 @@ def _meta_input(base: dict[str, np.ndarray]) -> np.ndarray:
     return np.log(clipped / (1 - clipped))
 
 
-def _scores(model: Pipeline, base: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+def ensemble_scores(
+    model: Pipeline, base: dict[str, np.ndarray]
+) -> dict[str, np.ndarray]:
     """Evaluate the base learners, fixed soft vote and fitted meta classifier.
 
     Args:
@@ -142,7 +144,9 @@ def _fit_stack(
     )
     with threadpool_limits(limits=4, user_api="blas"):
         estimator.fit(_meta_input(base)[fit], labels[fit])
-        decision = _scores(estimator, {name: base[name][~fit] for name in _MEMBERS})
+        decision = ensemble_scores(
+            estimator, {name: base[name][~fit] for name in _MEMBERS}
+        )
     validation = {
         name: probability_metrics(
             labels[~fit], value, validation_f1_threshold(labels[~fit], value)
@@ -386,7 +390,7 @@ def run_ensemble(settings: AdvancedSettings) -> dict[str, Any]:
     conventional["din_train_only"] = probabilities(
         network, test, budget["batch_rows"], weights["offset"]
     )
-    predictions = _scores(joblib.load(model_path), conventional)
+    predictions = ensemble_scores(joblib.load(model_path), conventional)
     write_json(
         paths.report_dir / "audit.json",
         {

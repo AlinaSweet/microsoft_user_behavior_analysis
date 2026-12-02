@@ -77,7 +77,7 @@ def _metadata(settings: dict[str, Any], anchor: str) -> pd.DataFrame:
     return pairs.merge(users, how="left", on=KEYS[:2], validate="many_to_one")
 
 
-def _daily_outcomes(
+def daily_outcomes(
     settings: dict[str, Any], anchor: str, candidates: pd.DataFrame
 ) -> pd.DataFrame:
     """Attach the actual purchase dates of existing historical candidate pairs.
@@ -189,4 +189,4 @@ def read_decision_replay(
         scores, options = _model_scores(settings, sampling_record, labels, prefix)
         candidates[scores.columns] = scores
         thresholds.update(options)
-    return candidates, _daily_outcomes(settings, anchor, candidates), thresholds, anchor
+    return candidates, daily_outcomes(settings, anchor, candidates), thresholds, anchor

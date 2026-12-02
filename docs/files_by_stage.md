@@ -1,6 +1,6 @@
 # 按阶段逐文件导航
 
-本页覆盖当前Git仓库的全部 **592个文件**，按项目大纲的阶段、部分和作用展开。每个文件只在主要责任任务下登记一次；跨阶段复用关系见[文件与依赖清单](file_inventory.csv)。
+本页覆盖当前Git仓库的全部 **608个文件**，按项目大纲的阶段、部分和作用展开。每个文件只在主要责任任务下登记一次；跨阶段复用关系见[文件与依赖清单](file_inventory.csv)。
 
 原始任务见[项目大纲](requirements/project_brief.pdf)，完成状态见[任务台账](project_roadmap.md)。本页是项目全过程的文件导航。带日期目录是产物版本，阶段编号决定阅读顺序。
 
@@ -19,11 +19,11 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | 第二阶段 | [2.3 特征预处理与有效性验证](#s2_03) | 89 |
 | 第二阶段 | [2.4 多维度探索性数据分析](#s2_04) | 93 |
 | 阶段验收 | [前三阶段综合验收与结果导航](#acceptance) | 40 |
-| 第三阶段 | [3.1 样本构建与数据集划分](#s3_01) | 16 |
+| 第三阶段 | [3.1 样本构建与数据集划分](#s3_01) | 31 |
 | 第三阶段 | [3.2 传统机器学习模型构建与调优](#s3_02) | 16 |
 | 第三阶段 | [3.3 深度学习模型构建与优化](#s3_03) | 15 |
 | 第三阶段 | [3.4 模型融合与可解释性分析](#s3_04) | 17 |
-| 第三阶段 | [3.5 业务落地模拟与模型看板](#s3_05) | 60 |
+| 第三阶段 | [3.5 业务落地模拟与模型看板](#s3_05) | 61 |
 
 ## 第一阶段：数据工程体系搭建与理论储备
 
@@ -614,6 +614,21 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | [src/user_behavior_analysis/service/stage3_sampling.py](../src/user_behavior_analysis/service/stage3_sampling.py) | 业务逻辑 | 拟合固定逻辑回归，冻结验证决策并输出比对指标和数据登记。 |
 | [tests/integration/test_sampling_splits.py](../tests/integration/test_sampling_splits.py) | 集成测试 | 检查跨截点用户商品对分组隔离和精确分层。 |
 | [tests/unit/test_sampling_strategies.py](../tests/unit/test_sampling_strategies.py) | 单元测试 | 检查三种训练处理的保留、插值和权重规则。 |
+| [outputs/reports/stage3_ranking_review_v1/README.md](../outputs/reports/stage3_ranking_review_v1/README.md) | 说明文档 | 解释正例率变化、策略选择、概率误差和七模型跨期排序。 |
+| [outputs/reports/stage3_ranking_review_v1/audit.json](../outputs/reports/stage3_ranking_review_v1/audit.json) | 结构化记录 | 登记时间界限、完整随访、输入指纹、七模型逐行复核及汇总指纹。 |
+| [outputs/reports/stage3_ranking_review_v1/day_sensitivity.csv](../outputs/reports/stage3_ranking_review_v1/day_sensitivity.csv) | 数据明细 | 按七个观测日分别排除当日购买，量化排名对购买集中的敏感性。 |
+| [outputs/reports/stage3_ranking_review_v1/metrics.csv](../outputs/reports/stage3_ranking_review_v1/metrics.csv) | 数据明细 | 比较自然与标准化 AP、固定预算、冻结阈值、Brier 及可靠性。 |
+| [outputs/reports/stage3_ranking_review_v1/reliability.csv](../outputs/reports/stage3_ranking_review_v1/reliability.csv) | 数据明细 | 记录按分数十分位划分的实际购买率、平均预测和支持量。 |
+| [outputs/reports/stage3_ranking_review_v1/uncertainty.csv](../outputs/reports/stage3_ranking_review_v1/uncertainty.csv) | 数据明细 | 记录用户配对重抽后的 AP、Brier 差值及区间。 |
+| [outputs/reports/stage3_ranking_review_v1/validation_selection.json](../outputs/reports/stage3_ranking_review_v1/validation_selection.json) | 结构化记录 | 保存独立验证用户组、校准参数、决策阈值及采样策略选择。 |
+| [scripts/review_temporal_ranking.py](../scripts/review_temporal_ranking.py) | 运行/导出/核验脚本 | 运行3.1控制实验及已发布模型的滚动排序和校准复核。 |
+| [sql/review/temporal_candidates.sql](../sql/review/temporal_candidates.sql) | SQL脚本 | 按截点重建过去七天的16个比例特征和未来购买结果。 |
+| [src/user_behavior_analysis/dao/ranking_repository.py](../src/user_behavior_analysis/dao/ranking_repository.py) | 数据读写 | 校验逐小时事件，重建成熟预测日样本并与原分割逐键核对。 |
+| [src/user_behavior_analysis/service/ranking_metrics.py](../src/user_behavior_analysis/service/ranking_metrics.py) | 业务逻辑 | 计算共同正例率AP、固定预算精度、校准误差和配对区间。 |
+| [src/user_behavior_analysis/service/ranking_policy.py](../src/user_behavior_analysis/service/ranking_policy.py) | 业务逻辑 | 按用户隔离校准和决策验证，冻结策略及分类阈值。 |
+| [src/user_behavior_analysis/service/rolling_models.py](../src/user_behavior_analysis/service/rolling_models.py) | 业务逻辑 | 在移动时间截点应用既有模型并复核原测试概率。 |
+| [src/user_behavior_analysis/service/stage3_ranking_review.py](../src/user_behavior_analysis/service/stage3_ranking_review.py) | 业务逻辑 | 编排四日时间评估、逐日排除敏感性及完全可复现的汇总导出。 |
+| [tests/unit/test_ranking_review.py](../tests/unit/test_ranking_review.py) | 单元测试 | 验证时间边界、用户隔离、并列排名、校准与看板数据完整性。 |
 
 <a id="s3_02"></a>
 
@@ -755,6 +770,7 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | [src/user_behavior_analysis/service/model_dashboard_metrics.py](../src/user_behavior_analysis/service/model_dashboard_metrics.py) | 业务逻辑 | 生成精确分类、校准、Top-K、日度和分群诊断。 |
 | [src/user_behavior_analysis/service/stage3_business.py](../src/user_behavior_analysis/service/stage3_business.py) | 业务逻辑 | 编排 3.5 全量回放、实验规划与经指纹记录的公开供数。 |
 | [tests/unit/test_business_simulation.py](../tests/unit/test_business_simulation.py) | 单元测试 | 验证等预算排序、功效计算、分数并列和单类别边界。 |
+| [src/user_behavior_analysis/service/ranking_publication.py](../src/user_behavior_analysis/service/ranking_publication.py) | 业务逻辑 | 检查复核证据指纹与候选规模，生成看板的跨日对照数据。 |
 
 ## 第四阶段：成果沉淀与项目复盘
 

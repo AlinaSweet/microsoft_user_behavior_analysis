@@ -6,6 +6,9 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from user_behavior_analysis.service.ranking_publication import RANKING_REPORT
+from user_behavior_analysis.service.ranking_publication import public_review
+
 MANIFEST = "outputs/reports/dashboard_publication_20261117/manifest.json"
 ASSETS = "src/user_behavior_analysis/assets/eda"
 MODEL_ASSETS = "src/user_behavior_analysis/assets/model"
@@ -131,12 +134,15 @@ def _write_model_publication(
     }
 
 
-def build_site(root: Path, model_report: str = MODEL_REPORT) -> dict[str, Any]:
+def build_site(
+    root: Path, model_report: str = MODEL_REPORT, ranking_report: str = RANKING_REPORT
+) -> dict[str, Any]:
     """Publish only allowlisted assets and hash-checked aggregate snapshots.
 
     Args:
         root: Project root; generated files are confined to its _site directory.
         model_report: Relative location of frozen or recreated model aggregates.
+        ranking_report: Relative location of the matching temporal review.
 
     Returns:
         Public view manifest used by the browser.
@@ -170,6 +176,9 @@ def build_site(root: Path, model_report: str = MODEL_REPORT) -> dict[str, Any]:
     model = None
     if (root / MODEL_ASSETS).is_dir():
         model = _model_publication(root, model_report)
+        model[1]["ranking.json"] = public_review(
+            _contained(root, ranking_report), model[0]
+        )
     target = root / "_site"
     if target.is_symlink() or (target / "data").is_symlink():
         raise ValueError("Public build directories must not be symbolic links")

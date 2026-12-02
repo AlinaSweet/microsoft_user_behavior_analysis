@@ -183,6 +183,14 @@ def _model_reproduction(root: Path) -> None:
     )
     _write(root / business, options)
     _python(root, "scripts/run_stage3_business.py", "--config", business.as_posix())
+    _python(
+        root,
+        "scripts/review_temporal_ranking.py",
+        "--config",
+        business.as_posix(),
+        "--output",
+        (REBUILT / "stage3_ranking_review").as_posix(),
+    )
 
 
 def _advanced_reproduction(root: Path, sampling: str, traditional: str) -> None:
@@ -269,6 +277,8 @@ def _full(csv_path: Path, destination: Path) -> None:
         "scripts/build_dashboard_site.py",
         "--model-report",
         (REBUILT / "stage3_business").as_posix(),
+        "--ranking-report",
+        (REBUILT / "stage3_ranking_review").as_posix(),
     )
 
 

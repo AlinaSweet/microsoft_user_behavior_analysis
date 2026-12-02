@@ -25,7 +25,7 @@
 
 | 部分 | 成果入口 |
 |---|---|
-| 3.1 样本和划分 | [时间回测、分组分层和采样](stage3_sampling_v1/README.md) |
+| 3.1 样本和划分 | [时间回测、分组分层和采样](stage3_sampling_v1/README.md) · [跨日期排序与校准复核](stage3_ranking_review_v1/README.md) |
 | 3.2 传统模型 | [模型与 Optuna 调优](stage3_traditional_v1/README.md) |
 | 3.3 深度模型 | [六组序列模型](stage3_deep_v1/README.md) |
 | 3.4 融合与解释 | [Stacking、系数和 SHAP](stage3_ensemble_v1/README.md) |

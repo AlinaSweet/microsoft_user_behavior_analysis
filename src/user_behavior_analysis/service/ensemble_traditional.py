@@ -110,3 +110,31 @@ def export_traditional_scores(
             scores["replay_max_error"] = np.array(replay)
     with output.open("xb") as stream:
         np.savez_compressed(stream, allow_pickle=False, **scores)
+
+
+def export_rolling_scores(
+    sampling: Path, catalog: Path, candidates: Path, output: Path
+) -> None:
+    """Score one regenerated historical cutoff in the isolated tree runtime.
+
+    Args:
+        sampling: Approved sampling catalog defining the dense field order.
+        catalog: Registered set of six fitted traditional models.
+        candidates: Review's time-bounded local candidate file.
+        output: New local score archive aligned to candidate order.
+    """
+    plan = load_temporal_plan(sampling)
+    with threadpool_limits(limits=4):
+        bundle, _ = load_traditional_bundle(catalog, plan)
+        table = pq.read_table(candidates, columns=list(plan.features))
+        raw = np.column_stack(
+            [table[name].to_numpy().astype(np.float32) for name in plan.features]
+        )
+        values = bundle["preprocess"].transform(raw)
+        scores = {
+            name: predict_probability(model, values)
+            for name, model in bundle["models"].items()
+            if name in STACK_TRADITIONAL or name.endswith("_tuned")
+        }
+    with output.open("xb") as stream:
+        np.savez(stream, allow_pickle=False, **scores)
