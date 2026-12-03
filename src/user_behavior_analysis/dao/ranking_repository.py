@@ -20,6 +20,7 @@ from user_behavior_analysis.models.traditional_models import TemporalPlan
 from user_behavior_analysis.service.feature_funnels import funnel_features
 from user_behavior_analysis.service.feature_sequences import export_sequence_inputs
 from user_behavior_analysis.service.feature_snapshots import create_history_view
+from user_behavior_analysis.service.purchase_features import register_prior_candidates
 from user_behavior_analysis.service.wide_contracts import identifier
 from user_behavior_analysis.service.wide_contracts import require_contract
 
@@ -92,6 +93,7 @@ def rebuild_cutoff(
             [start],
         )
         funnel_features(connection, history["parameters"])
+        register_prior_candidates(connection)
         query = project_output_path("sql/review/temporal_candidates.sql").read_text(
             encoding="utf-8"
         )

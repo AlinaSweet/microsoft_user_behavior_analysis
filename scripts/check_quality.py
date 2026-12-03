@@ -16,7 +16,7 @@ from user_behavior_analysis.common.utils import utc_timestamp
 from user_behavior_analysis.common.utils import write_json
 from user_behavior_analysis.dao.artifact_repository import check_git_files
 
-SOURCE_DIRECTORIES = ("src", "tests", "scripts")
+SOURCE_DIRECTORIES = ("src", "tests", "scripts", "examples")
 QUALITY_TOOLS = ("black", "isort", "flake8", "mypy", "pylint")
 
 
@@ -77,6 +77,8 @@ def _fingerprint(sources: list[Path]) -> str:
         )
     )
     configuration.extend(sorted((PROJECT_ROOT / "sql").rglob("*.sql")))
+    resources = PROJECT_ROOT / "src/user_behavior_analysis/assets/purchase"
+    configuration.extend(sorted(resources.glob("*.sql")))
     for path in sources + configuration:
         digest.update(str(path.relative_to(PROJECT_ROOT)).encode("utf-8"))
         digest.update(path.read_bytes())

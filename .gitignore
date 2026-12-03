@@ -9,6 +9,9 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 .dask/
+build/
+dist/
+*.egg-info/
 .env
 .DS_Store
 

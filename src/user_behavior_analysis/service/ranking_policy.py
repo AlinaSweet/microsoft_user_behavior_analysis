@@ -69,9 +69,9 @@ def calibrated(scores: np.ndarray, mapping: dict[str, float]) -> np.ndarray:
     return np.asarray(np.exp(-np.logaddexp(0.0, -adjusted)))
 
 
-def fit_candidates(
+def optional_sigmoid(
     scores: np.ndarray, target: np.ndarray, fit: np.ndarray
-) -> dict[str, float]:
+) -> dict[str, float] | None:
     """Fit one sigmoid mapping using only the designated calibration set.
 
     Args:
@@ -80,20 +80,39 @@ def fit_candidates(
         fit: User-disjoint mask for fitting calibration.
 
     Returns:
-        Positive-slope sigmoid parameters, frozen before test access.
+        Positive-slope mapping, or None if calibration cannot preserve ranking.
     """
     require_contract(
         bool(np.all((scores >= 0) & (scores <= 1))), "Need finite log odds"
     )
+    if len(np.unique(target[fit])) < 2 or np.ptp(scores[fit]) == 0:
+        return None
     logits = _log_odds(scores[fit]).reshape(-1, 1)
     model = LogisticRegression(C=np.inf, solver="lbfgs", max_iter=300, tol=1e-10)
     model.fit(logits, target[fit])
     slope = float(model.coef_[0, 0])
-    require_contract(
-        slope > 0 and int(model.n_iter_[0]) < 300,
-        "Calibration must converge and preserve rank",
-    )
+    if slope <= 0 or int(model.n_iter_[0]) >= 300:
+        return None
     return {"slope": slope, "intercept": float(model.intercept_[0])}
+
+
+def fit_candidates(
+    scores: np.ndarray, target: np.ndarray, fit: np.ndarray
+) -> dict[str, float]:
+    """Require a valid monotone sigmoid in the four-way research comparison.
+
+    Args:
+        scores: Frozen raw validation probabilities.
+        target: Mature natural validation outcomes.
+        fit: Mask for validation users assigned to fitting.
+
+    Returns:
+        The fitted sigmoid's positive slope and intercept.
+    """
+    mapping = optional_sigmoid(scores, target, fit)
+    if mapping is None:
+        raise ValueError("Calibration must converge and preserve rank")
+    return mapping
 
 
 def calibration_mask(users: pd.Series) -> np.ndarray:

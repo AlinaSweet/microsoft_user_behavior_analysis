@@ -274,6 +274,18 @@ def _full(csv_path: Path, destination: Path) -> None:
     _model_reproduction(destination)
     _python(
         destination,
+        "scripts/audit_purchase_api.py",
+        "--csv",
+        str(local_csv),
+        "--sampling",
+        (REBUILT / "stage3_sampling_catalog.json").as_posix(),
+        "--selection",
+        (REBUILT / "stage3_ranking_review/validation_selection.json").as_posix(),
+        "--output",
+        (REBUILT / "stage4_api_replay.json").as_posix(),
+    )
+    _python(
+        destination,
         "scripts/build_dashboard_site.py",
         "--model-report",
         (REBUILT / "stage3_business").as_posix(),
@@ -286,6 +298,7 @@ def _verify() -> None:
     """Run quality checks, regenerate public Pages and test the Excel export."""
     _python(ROOT, "-m", "pip", "check")
     _python(ROOT, "scripts/check_quality.py", "--force")
+    _python(ROOT, "scripts/verify_purchase_package.py")
     _python(ROOT, "scripts/build_dashboard_site.py")
     with tempfile.TemporaryDirectory(prefix="feature-dictionary-") as temporary:
         _python(

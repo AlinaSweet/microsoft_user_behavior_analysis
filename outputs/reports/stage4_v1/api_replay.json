@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "source_sha256": "64c1436d3f984f813c12c730950d61cdc1892e8dbbb54e102911b182c2690072",
+  "feature_count": 16,
+  "mature_windows": {
+    "train": {
+      "rows": 1030893,
+      "positive_pairs": 2735,
+      "mismatches": 0
+    },
+    "validation": {
+      "rows": 1061515,
+      "positive_pairs": 2525,
+      "mismatches": 0
+    },
+    "test": {
+      "rows": 1117324,
+      "positive_pairs": 5175,
+      "mismatches": 0
+    }
+  },
+  "test_replay": {
+    "raw_max_abs_error": 0.0,
+    "probability_max_abs_error": 0.0,
+    "decision_differences": 0,
+    "validated_threshold": 0.010129681834966906,
+    "reference_threshold": 0.010129681834966906,
+    "rows": 1117324
+  },
+  "unlabeled": {
+    "cutoff": "2025-12-19",
+    "scored_rows": 1216917,
+    "target_present": false
+  }
+}

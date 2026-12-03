@@ -1,7 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "microsoft-store-user-behavior-analysis"
-version = "0.1.0"
+version = "1.0.0"
 requires-python = ">=3.12,<3.13"
+description = "Time-bounded user behavior features and purchase prediction"
+readme = "README.md"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.in"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["user_behavior_analysis*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+user_behavior_analysis = ["assets/purchase/*.sql", "assets/eda/*", "assets/model/*"]
 
 [tool.black]
 line-length = 88
@@ -18,7 +36,7 @@ force_single_line = true
 [tool.mypy]
 python_version = "3.12"
 mypy_path = "src"
-files = ["src", "tests", "scripts"]
+files = ["src", "tests", "scripts", "examples"]
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
