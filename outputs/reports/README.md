@@ -41,6 +41,10 @@
 | [第二阶段验收表](stage2/requirements_matrix.md) | 按四个部分登记实现、证据及尚未完成的细项 |
 
 [前三阶段复核](stage1_stage3_review_20261201/README.md)覆盖上述 13 个任务。第四阶段状态见[任务台账](../../docs/project_roadmap.md)。
+
+## 第四阶段工程核验与最终交付
+
+[全量 API 重放](stage4_v1/api_replay.json)核对三个成熟截点的 16 个特征、键、标签及完整测试分数，并记录末次无标签批量评分。[项目总报告](../../docs/stage4/project_report.md)、[项目复盘](../../docs/stage4/retrospective.md)和[两套演示与版本说明](../../docs/stage4/release.md)汇集技术与业务证据。
 带日期的文件夹表示产物版本；阅读顺序以本页阶段编号为准。
 执行日志、源指纹和历史测量保持其生成时点含义，文档修订不改变已有数值结果。
 旧产物恢复位置见[归档清单](../../docs/archive_manifest.json)。

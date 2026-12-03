@@ -1,10 +1,10 @@
 # 微软商城用户行为分析
 
-**[用户行为与特征探索](https://alinasweet.github.io/microsoft_user_behavior_analysis/)** · **[购买预测模型评估](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/)**
+**[用户行为与特征探索](https://alinasweet.github.io/microsoft_user_behavior_analysis/)** · **[购买预测模型评估](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/)** · **[项目汇报与技术分享](https://alinasweet.github.io/microsoft_user_behavior_analysis/delivery/)**
 
 围绕用户购买行为，按数据工程、特征工程与探索分析、模型构建、成果交付四个阶段开展项目。
 任务定义见[项目大纲](docs/requirements/project_brief.pdf)，17项任务的状态见[任务台账](docs/project_roadmap.md)。
-本仓库已交付前三阶段成果。第三阶段包含样本、传统模型、深度模型、融合解释与模拟 A/B，第二阶段已补齐跨截点稳定性证据。实际数据规模与尚待验证的条件见[前三阶段复核](outputs/reports/stage1_stage3_review_20261201/README.md)。
+v1.0.0 汇集四阶段成果。模型在严格时间回测上比较，并在等预算用户–商品推荐中复核。第四阶段交付可安装的训练与推理接口、总报告与两份演示。数据规模、跨期泛化和在线实验的边界见[总报告](docs/stage4/project_report.md)及[前三阶段复核](outputs/reports/stage1_stage3_review_20261201/README.md)。
 
 克隆后使用 Git 和 Python 3.12。按[复现说明](docs/reproduction.md)安装锁定依赖，再运行
 `python scripts/reproduce.py verify` 检查代码、测试、Excel 导出和在线看板构建。
@@ -105,7 +105,7 @@
 
 ## 第三阶段：多模型建模与性能优化
 
-| 大纲部分 | 当前基础与后续工作 |
+| 大纲部分 | 交付成果 |
 |---|---|
 | 3.1 样本构建与数据集划分 | 已完成。3,209,732 条成熟样本、时间回测、约 7:2:1 分组分层，以及 SMOTE、欠采样、类别权重实测对照。[后续复核](outputs/reports/stage3_ranking_review_v1/README.md)覆盖四个预测日、AP 优先的排序和自然分布概率校准 |
 | 3.2 传统模型构建与调优 | 已完成。逻辑回归、XGBoost、LightGBM 完成基础训练和 36 次 Optuna 试验，按时间验证 AUC 选型后冻结测试 |
@@ -125,10 +125,10 @@
 
 | 大纲部分 | 当前基础与后续工作 |
 |---|---|
-| 4.1 代码工程化封装 | 已有分层Python包、注释和测试；完整训练/推理API及示例待建模后收口 |
-| 4.2 项目文档与汇报材料 | 已有阶段方法和验收文档；项目总报告、汇报PPT与技术分享PPT待完成 |
-| 4.3 项目复盘与总结 | 完整流程的问题、解决、局限及优化总结待完成 |
-| 4.4 成果提交与展示 | 代码与阶段成果持续同步；最终版本发布及展示待完成 |
+| 4.1 代码工程化封装 | [训练与无标签推理 API](docs/stage4/purchase_api.md)、[可运行示例](examples/purchase_workflow.py)、[全量逐行重放](outputs/reports/stage4_v1/api_replay.json) |
+| 4.2 项目文档与汇报材料 | [项目总报告](docs/stage4/project_report.md)、[管理汇报 PPTX](docs/stage4/project_briefing.pptx)、[技术分享 PPTX](docs/stage4/technical_talk.pptx) |
+| 4.3 项目复盘与总结 | [问题、证据、处理和下一轮验收条件](docs/stage4/retrospective.md) |
+| 4.4 成果提交与展示 | [版本说明与演示路线](docs/stage4/release.md)、[在线展示](https://alinasweet.github.io/microsoft_user_behavior_analysis/delivery/)、[GitHub Release](https://github.com/AlinaSweet/microsoft_user_behavior_analysis/releases/tag/v1.0.0) |
 
 ## 运行、验收与数据边界
 

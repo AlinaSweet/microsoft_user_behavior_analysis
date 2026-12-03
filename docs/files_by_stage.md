@@ -1,6 +1,6 @@
 # 按阶段逐文件导航
 
-本页覆盖当前Git仓库的全部 **608个文件**，按项目大纲的阶段、部分和作用展开。每个文件只在主要责任任务下登记一次；跨阶段复用关系见[文件与依赖清单](file_inventory.csv)。
+本页覆盖当前Git仓库的全部 **629个文件**，按项目大纲的阶段、部分和作用展开。每个文件只在主要责任任务下登记一次；跨阶段复用关系见[文件与依赖清单](file_inventory.csv)。
 
 原始任务见[项目大纲](requirements/project_brief.pdf)，完成状态见[任务台账](project_roadmap.md)。本页是项目全过程的文件导航。带日期目录是产物版本，阶段编号决定阅读顺序。
 
@@ -24,6 +24,10 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | 第三阶段 | [3.3 深度学习模型构建与优化](#s3_03) | 15 |
 | 第三阶段 | [3.4 模型融合与可解释性分析](#s3_04) | 17 |
 | 第三阶段 | [3.5 业务落地模拟与模型看板](#s3_05) | 61 |
+| 第四阶段 | [4.1 代码工程化封装](#s4_01) | 12 |
+| 第四阶段 | [4.2 项目文档与汇报材料](#s4_02) | 6 |
+| 第四阶段 | [4.3 项目复盘与总结](#s4_03) | 1 |
+| 第四阶段 | [4.4 成果提交与展示](#s4_04) | 2 |
 
 ## 第一阶段：数据工程体系搭建与理论储备
 
@@ -622,7 +626,7 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | [outputs/reports/stage3_ranking_review_v1/uncertainty.csv](../outputs/reports/stage3_ranking_review_v1/uncertainty.csv) | 数据明细 | 记录用户配对重抽后的 AP、Brier 差值及区间。 |
 | [outputs/reports/stage3_ranking_review_v1/validation_selection.json](../outputs/reports/stage3_ranking_review_v1/validation_selection.json) | 结构化记录 | 保存独立验证用户组、校准参数、决策阈值及采样策略选择。 |
 | [scripts/review_temporal_ranking.py](../scripts/review_temporal_ranking.py) | 运行/导出/核验脚本 | 运行3.1控制实验及已发布模型的滚动排序和校准复核。 |
-| [sql/review/temporal_candidates.sql](../sql/review/temporal_candidates.sql) | SQL脚本 | 按截点重建过去七天的16个比例特征和未来购买结果。 |
+| [sql/review/temporal_candidates.sql](../sql/review/temporal_candidates.sql) | SQL脚本 | 为共享历史候选连接七日购买标签，按截点确定性输出。 |
 | [src/user_behavior_analysis/dao/ranking_repository.py](../src/user_behavior_analysis/dao/ranking_repository.py) | 数据读写 | 校验逐小时事件，重建成熟预测日样本并与原分割逐键核对。 |
 | [src/user_behavior_analysis/service/ranking_metrics.py](../src/user_behavior_analysis/service/ranking_metrics.py) | 业务逻辑 | 计算共同正例率AP、固定预算精度、校准误差和配对区间。 |
 | [src/user_behavior_analysis/service/ranking_policy.py](../src/user_behavior_analysis/service/ranking_policy.py) | 业务逻辑 | 按用户隔离校准和决策验证，冻结策略及分类阈值。 |
@@ -774,12 +778,54 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 
 ## 第四阶段：成果沉淀与项目复盘
 
-| 部分 | 已有基础 | 待产出 |
+<a id="s4_01"></a>
+
+### 4.1 代码工程化封装
+
+| 文件 | 类型 | 用途 |
 |---|---|---|
-| 4.1 工程化封装 | 第一阶段分层包与持续测试 | 完整训练/推理API和使用示例 |
-| 4.2 文档与汇报材料 | 第一、二阶段方法和验收 | 项目总报告、汇报PPT、技术分享PPT |
-| 4.3 复盘与总结 | 当前边界与问题记录 | 全流程复盘、局限和优化方案 |
-| 4.4 提交与展示 | 阶段成果持续同步GitHub | 最终发布版本与展示记录 |
+| [docs/stage4/purchase_api.md](../docs/stage4/purchase_api.md) | 接口文档 | 说明输入契约、时间边界、校准、完整训练与无标签推断示例。 |
+| [examples/__init__.py](../examples/__init__.py) | 示例包 | 提供可运行购买预测示例的项目内导入入口。 |
+| [examples/purchase_workflow.py](../examples/purchase_workflow.py) | 可运行示例 | 在临时合成 CSV 上演示训练、持久化、读取与推断。 |
+| [outputs/reports/stage4_v1/api_replay.json](../outputs/reports/stage4_v1/api_replay.json) | 结构化验收 | 登记三个成熟截点逐键核验、全测试分数差异及未成熟截点评分量。 |
+| [scripts/audit_purchase_api.py](../scripts/audit_purchase_api.py) | 核验脚本 | 从登记源重建并逐行核对第三阶段产物和第四阶段预测。 |
+| [scripts/verify_purchase_package.py](../scripts/verify_purchase_package.py) | 核验脚本 | 构建并安装 wheel，在独立导入路径运行示例，可生成带校验值的发布附件。 |
+| [src/user_behavior_analysis/api/purchase.py](../src/user_behavior_analysis/api/purchase.py) | 公共接口 | 集中导出 CSV 数据源、样本、模型、训练及推断接口。 |
+| [src/user_behavior_analysis/assets/purchase/prior_features.sql](../src/user_behavior_analysis/assets/purchase/prior_features.sql) | SQL脚本 | 在历史候选上计算 16 个部署比例特征，供研究回测与包内推断共用。 |
+| [src/user_behavior_analysis/dao/purchase_events.py](../src/user_behavior_analysis/dao/purchase_events.py) | 数据读写 | 校验只读事件 CSV、保留小时重复次数并管理临时 Parquet。 |
+| [src/user_behavior_analysis/service/purchase_features.py](../src/user_behavior_analysis/service/purchase_features.py) | 业务逻辑 | 从已观测区间构建历史特征及独立的七日成熟标签。 |
+| [src/user_behavior_analysis/service/purchase_model.py](../src/user_behavior_analysis/service/purchase_model.py) | 业务逻辑 | 训练自然逻辑回归并冻结校准映射、分类阈值与可推断日期。 |
+| [tests/integration/test_purchase_api.py](../tests/integration/test_purchase_api.py) | 集成测试 | 检查未来变量隔离、候选、重复次数、模型成熟与输入契约。 |
+
+<a id="s4_02"></a>
+
+### 4.2 项目文档与汇报材料
+
+| 文件 | 类型 | 用途 |
+|---|---|---|
+| [docs/stage4/project_briefing.pdf](../docs/stage4/project_briefing.pdf) | 浏览版演示 | 直接在浏览器阅读项目汇报。 |
+| [docs/stage4/project_briefing.pptx](../docs/stage4/project_briefing.pptx) | 项目汇报 | 提供面向业务的可编辑六页演示及逐页讲者备注。 |
+| [docs/stage4/project_report.md](../docs/stage4/project_report.md) | 项目总报告 | 汇总四阶段方法、数据、七模型指标、业务建议与复现边界。 |
+| [docs/stage4/project_report.pdf](../docs/stage4/project_report.pdf) | 打印版报告 | 提供含来源链接、便于分享和打印的项目总报告。 |
+| [docs/stage4/technical_talk.pdf](../docs/stage4/technical_talk.pdf) | 浏览版演示 | 直接在浏览器阅读技术分享。 |
+| [docs/stage4/technical_talk.pptx](../docs/stage4/technical_talk.pptx) | 技术分享 | 提供面向工程的可编辑七页演示及逐页讲者备注。 |
+
+<a id="s4_03"></a>
+
+### 4.3 项目复盘与总结
+
+| 文件 | 类型 | 用途 |
+|---|---|---|
+| [docs/stage4/retrospective.md](../docs/stage4/retrospective.md) | 复盘文档 | 梳理关键问题、处理证据、剩余边界与分优先级验收条件。 |
+
+<a id="s4_04"></a>
+
+### 4.4 成果提交与展示
+
+| 文件 | 类型 | 用途 |
+|---|---|---|
+| [docs/stage4/index.html](../docs/stage4/index.html) | 公开展示 | 发布项目汇报、技术演示及报告和复现入口。 |
+| [docs/stage4/release.md](../docs/stage4/release.md) | 版本说明 | 记录 v1.0.0 的交付、两类受众的展示路线与验收依据。 |
 
 ## 本地大数据与非Git目录
 

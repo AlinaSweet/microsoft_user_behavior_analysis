@@ -94,3 +94,7 @@ flowchart TD
 旧版EDA生成器仍可复现基线；默认阅读入口已统一，旧报告从[归档](archive_manifest.json)或历史提交恢复。
 
 模型评估看板的界面位于 `src/user_behavior_analysis/assets/model/`。已冻结的公开范围和报告位于 [3.5 目录](../outputs/reports/stage3_business_v1/README.md)，入口 `scripts/build_dashboard_site.py` 将两个看板写入 Git 忽略的 `_site`。
+
+第四阶段的公开 Python 入口为 `src/user_behavior_analysis/api/purchase.py`。CSV 读写层、历史特征 SQL 和训练服务共用同一份模型输入定义。安装后的包包含该 SQL。[接口与示例](stage4/purchase_api.md)
+
+`docs/stage4/` 保存报告、两套汇报、复盘及版本说明。构建看板时按白名单复制演示资料至 `_site/delivery/`。使用 `python scripts/verify_purchase_package.py --release-dir dist/v1.0.0` 在新目录生成已验 wheel、演示、总报告 PDF 和 SHA-256 校验值。[交付索引](stage4/release.md)

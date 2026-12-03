@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目汇报与技术分享 · 微软商城用户行为分析</title>
+<style>
+:root{color-scheme:light;--ink:#173630;--muted:#46625c;--teal:#075f51;--line:#c8d8d2}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fafaf7;font:1rem/1.65 system-ui,sans-serif}
+header,main,footer{max-width:68rem;margin:auto;padding:1.25rem clamp(1.1rem,4vw,3rem)}header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:.7rem 1.5rem;flex-wrap:wrap}a{color:var(--teal);text-underline-offset:.18em}a:focus-visible{outline:3px solid #b47c20;outline-offset:3px}
+h1{margin:1.6rem 0 .4rem;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.2}h2{margin:0;font-size:1.45rem}p{margin:.5rem 0 1rem}
+.lead{max-width:43rem;color:var(--muted)}.talks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem;margin:1.8rem 0}
+article{border-top:4px solid var(--teal);padding:1rem 0}article+article{border-color:#285485}.actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.primary{padding:.38rem .8rem;background:var(--teal);color:white;text-decoration:none;border-radius:.22rem}
+footer{border-top:1px solid var(--line);color:var(--muted);padding-bottom:2.5rem}main{padding-bottom:2rem}
+</style></head>
+<body><header><nav aria-label="项目导航"><a href="../">用户行为探索</a><a href="../model/">购买预测模型评估</a><span aria-current="page">成果汇报</span></nav></header>
+<main><h1>项目汇报与技术分享</h1>
+<p class="lead">微软商城七日购买预测 · v1.0.0。可直接在浏览器阅读 PDF，下载的 PowerPoint 含逐页讲解备注。</p>
+<div class="talks"><article><h2>项目汇报</h2>
+<p>面向营销与推荐团队。六页说明每人一件的历史命中、购买率波动，以及进入随机实验所需的条件。</p>
+<div class="actions"><a class="primary" href="project_briefing.pdf">阅读汇报 PDF</a><a href="project_briefing.pptx" download>下载汇报 PPTX</a></div></article>
+<article><h2>技术分享</h2><p>面向数据与工程团队。七页演示时间回测、校准、模型对照，以及从原始 CSV 核验预测的过程。</p>
+<div class="actions"><a class="primary" href="technical_talk.pdf">阅读技术 PDF</a><a href="technical_talk.pptx" download>下载技术 PPTX</a></div></article></div>
+<h2>报告与复现</h2><p>总报告汇集七个模型的指标、主要发现和业务建议。技术文档包含完整接口示例、重建命令和后续验证顺序。</p>
+<nav aria-label="报告与复现"><a href="project_report.pdf">项目总报告 PDF</a><a href="https://github.com/AlinaSweet/microsoft_user_behavior_analysis/blob/v1.0.0/docs/stage4/purchase_api.md">训练与推理 API</a><a href="https://github.com/AlinaSweet/microsoft_user_behavior_analysis/blob/v1.0.0/docs/stage4/retrospective.md">项目复盘</a><a href="https://github.com/AlinaSweet/microsoft_user_behavior_analysis/releases/tag/v1.0.0">版本与下载</a></nav>
+</main><footer>分析使用 2025 年 11 月 18 日至 12 月 18 日的小时级行为记录。线上触达的增量效果仍需随机实验验证。</footer></body></html>

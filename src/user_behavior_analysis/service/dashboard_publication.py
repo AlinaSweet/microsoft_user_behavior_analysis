@@ -13,6 +13,14 @@ MANIFEST = "outputs/reports/dashboard_publication_20261117/manifest.json"
 ASSETS = "src/user_behavior_analysis/assets/eda"
 MODEL_ASSETS = "src/user_behavior_analysis/assets/model"
 MODEL_REPORT = "outputs/reports/stage3_business_v1"
+DELIVERY_FILES = (
+    "index.html",
+    "project_report.pdf",
+    "project_briefing.pdf",
+    "project_briefing.pptx",
+    "technical_talk.pdf",
+    "technical_talk.pptx",
+)
 
 
 def _verify_model_view(
@@ -134,6 +142,19 @@ def _write_model_publication(
     }
 
 
+def _write_delivery(root: Path, delivery: Path) -> None:
+    """Copy only the public report and the two presentation formats into Pages.
+
+    Args:
+        root: Checkout containing the versioned documents.
+        delivery: New directory inside the static publication.
+    """
+    delivery.mkdir()
+    for filename in DELIVERY_FILES:
+        source = _contained(root, "docs/stage4/" + filename)
+        shutil.copyfile(source, delivery / filename)
+
+
 def build_site(
     root: Path, model_report: str = MODEL_REPORT, ranking_report: str = RANKING_REPORT
 ) -> dict[str, Any]:
@@ -197,7 +218,8 @@ def build_site(
     if model:
         html = html.replace(
             "</header>",
-            '<p><a style="color:inherit" href="./model/">打开购买预测模型评估看板</a></p></header>',
+            '<p><a style="color:inherit" href="./model/">购买预测模型评估</a> · '
+            + '<a style="color:inherit" href="./delivery/">项目汇报与技术分享</a></p></header>',
         )
     (target / "index.html").write_text(html, encoding="utf-8")
     public_views = []
@@ -220,6 +242,7 @@ def build_site(
     }
     if model:
         public["model"] = _write_model_publication(root, target / "model", model)
+        _write_delivery(root, target / "delivery")
     (target / "manifest.json").write_text(
         json.dumps(public, ensure_ascii=False, indent=2), encoding="utf-8"
     )

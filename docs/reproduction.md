@@ -28,10 +28,10 @@ py -3.12 -m venv .venv
 
 `requirements.txt` 固定运行依赖，`requirements-dev.txt` 在其基础上固定检查工具。两个文件覆盖各平台实际需要的传递依赖。安装时 `--no-deps` 限定使用锁定清单，`verify` 会检查依赖是否齐全。
 
-仅重建两张在线看板时可以直接用 Python 3.12 运行 `python scripts/reproduce.py pages`。
+仅重建两张在线看板和成果演示页时可以直接用 Python 3.12 运行 `python scripts/reproduce.py pages`。
 输出位于 `_site`，可用 `python -m http.server --bind 127.0.0.1 --directory _site 8000` 预览。
 
-## 从原始 CSV 重建前三阶段
+## 从原始 CSV 重建四阶段的计算结果
 
 团队提供 [数据清单](../data/catalog/user_behavior_raw.json) 对应的原始 CSV 后，可以重建全量结果。命令校验字节数和 SHA-256，再在独立的新目录克隆当前提交并复制原始 CSV。完整运行需要足够磁盘保存 SQLite、Parquet 和模型中间结果，建议预留至少 30 GB。
 
@@ -44,6 +44,8 @@ python scripts/reproduce.py full --csv "原始 user_behavior.csv 的路径" --de
 ```
 
 命令依次重建清洗、数据库、SQL、EDA、特征、标签、矩阵及其验收。后续从本次生成的 3.1 时间样本开始，执行 3.2 传统模型、3.3 序列模型、3.4 融合解释和 3.5 业务模拟。第二阶段还会计算冻结特征跨截点稳定性。新版本的验收和字典位于新克隆的 `outputs/reproduction`。大型数据和模型位于新克隆的 `data`。冻结的旧报告可按其记录的提交追溯，运行性能和二进制产物的字节指纹随平台与运行环境变化。
+
+重建随后复核 3.1 不平衡策略与滚动排序，并从同一份原始 CSV 独立重训第四阶段的可安装自然基线。`outputs/reproduction/stage4_api_replay.json` 给出三套成熟样本逐键比对、测试概率与决策差异，以及最后无标签截点的评分行数。演示材料随版本分发，可在 `_site/delivery/` 浏览。[接口与独立安装示例](stage4/purchase_api.md) · [冻结重放结果](../outputs/reports/stage4_v1/api_replay.json)
 
 ## 分阶段运行和复核
 

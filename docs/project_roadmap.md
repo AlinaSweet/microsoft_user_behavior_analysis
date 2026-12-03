@@ -1,6 +1,6 @@
 # 项目任务与验收台账
 
-依据用户提供的[原始大纲](requirements/project_brief.pdf)，共17项。状态更新于 2026-12-01。
+依据用户提供的[原始大纲](requirements/project_brief.pdf)，共17项。第四阶段随 v1.0.0 交付。
 已确认的数据缺失使用代理口径，逐项边界见[第二阶段验收表](../outputs/reports/stage2/requirements_matrix.md)。
 
 | 编号 | 任务 | 当前状态 | 当前证据 |
@@ -18,10 +18,10 @@
 | s3_03 | 深度模型与优化 | 已完成，比较六组序列模型及传统基线 | [方法](stage3_advanced.md) · [深度模型报告](../outputs/reports/stage3_deep_v1/README.md) |
 | s3_04 | 融合与解释 | 已完成，用户隔离的 Stacking、系数、SHAP 和分组错误诊断 | [方法](stage3_advanced.md) · [融合与解释报告](../outputs/reports/stage3_ensemble_v1/README.md) |
 | s3_05 | 业务模拟 | 已完成，等预算历史回放、用户分流、周期与收益敏感性 | [方法](stage3_business.md) · [业务报告](../outputs/reports/stage3_business_v1/README.md) · [模型看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/) |
-| s4_01 | 工程化封装 | 待阶段性收口 | 可复用训练/推理、API文档和示例 |
-| s4_02 | 总报告与汇报材料 | 待执行 | 项目总报告、汇报PPT、技术分享PPT |
-| s4_03 | 复盘总结 | 待执行 | 问题、解决、局限和优化 |
-| s4_04 | 提交与展示 | 待最终交付 | main同步、发布与展示记录 |
+| s4_01 | 工程化封装 | 完成，含真实数据重放和已安装 wheel 测试 | [API](stage4/purchase_api.md) · [示例](../examples/purchase_workflow.py) · [机器核验](../outputs/reports/stage4_v1/api_replay.json) |
+| s4_02 | 总报告与汇报材料 | 完成，管理与技术两套 PPT 均附逐页备注和 PDF | [报告](stage4/project_report.md) · [管理汇报](stage4/project_briefing.pptx) · [技术分享](stage4/technical_talk.pptx) |
+| s4_03 | 复盘总结 | 完成，问题处理、剩余边界与优先级逐项登记 | [全流程复盘](stage4/retrospective.md) |
+| s4_04 | 提交与展示 | v1.0.0 版本交付及公开异步演示 | [版本与路线](stage4/release.md) · [项目展示](https://alinasweet.github.io/microsoft_user_behavior_analysis/delivery/) |
 
 2026-12-01 的[前三阶段复核](../outputs/reports/stage1_stage3_review_20261201/README.md)汇总 13 个任务的当前证据。2026-11-15 的[历史验收报告](../outputs/reports/stage1_stage2_review_20261114_01/completion_report.md)保留当日运行和未完成事项记录。
 

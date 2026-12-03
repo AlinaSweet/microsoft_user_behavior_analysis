@@ -1,10 +1,47 @@
 """Build the release wheel and run its installed example outside the checkout."""
 
+import argparse
+import hashlib
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+
+def _export_release(wheel: Path, documents: Path, destination: Path) -> None:
+    """Assemble the verified wheel and public documents with SHA-256 checksums.
+
+    Args:
+        wheel: Wheel installed and exercised by the verification example.
+        documents: Versioned project report and presentation directory.
+        destination: New directory for the complete downloadable set.
+    """
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError("Choose a new release directory")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as scratch:
+        staging = Path(scratch) / "release"
+        staging.mkdir()
+        names = (
+            "project_report.pdf",
+            "project_briefing.pptx",
+            "project_briefing.pdf",
+            "technical_talk.pptx",
+            "technical_talk.pdf",
+        )
+        files = [wheel, *(documents / name for name in names)]
+        checksums = []
+        for source in sorted(files, key=lambda file: file.name):
+            copied = shutil.copyfile(source, staging / source.name)
+            with copied.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            checksums.append(f"{digest}  {source.name}")
+        (staging / "SHA256SUMS").write_text(
+            "\n".join(checksums) + "\n", encoding="ascii", newline="\n"
+        )
+        staging.rename(destination)
 
 
 def main() -> int:
@@ -14,6 +51,9 @@ def main() -> int:
         Zero after a fresh wheel installation completes the label-free demo.
     """
     root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--release-dir", type=Path)
+    options = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="purchase-wheel-") as directory:
         scratch = Path(directory)
         site = scratch / "site"
@@ -59,6 +99,8 @@ def main() -> int:
             cwd=scratch,
             check=True,
         )
+        if options.release_dir is not None:
+            _export_release(wheel, root / "docs/stage4", options.release_dir.absolute())
     return 0
 
 
