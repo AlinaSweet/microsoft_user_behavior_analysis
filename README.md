@@ -4,11 +4,13 @@
 
 围绕用户购买行为，按数据工程、特征工程与探索分析、模型构建、成果交付四个阶段开展项目。
 任务定义见[项目大纲](docs/requirements/project_brief.pdf)，17项任务的状态见[任务台账](docs/project_roadmap.md)。
-v1.0.0 汇集四阶段成果。模型在严格时间回测上比较，并在等预算用户–商品推荐中复核。第四阶段交付可安装的训练与推理接口、总报告与两份演示。数据规模、跨期泛化和在线实验的边界见[总报告](docs/stage4/project_report.md)及[前三阶段复核](outputs/reports/stage1_stage3_review_20261201/README.md)。
+当前业务评估以 XGBoost 为精准营销主模型。每人一件商品的历史回放中，继续以加购／收藏规则作为推荐策略和营销实验对照。[业务复核与证据](outputs/reports/stage3_model_assessment_v1/README.md)
+
+[项目简报](docs/stage4/project_brief.md)汇总核心结论、采用方案、复用方法、局限与后续展望。v1.0.0 汇集四阶段成果。模型在严格时间回测上比较，并在等预算用户–商品推荐中复核。第四阶段交付可安装的训练与推理接口、总报告与两份演示。数据规模、跨期泛化和在线实验的边界见[总报告](docs/stage4/project_report.md)及[前三阶段复核](outputs/reports/stage1_stage3_review_20261201/README.md)。
 
 克隆后使用 Git 和 Python 3.12。按[复现说明](docs/reproduction.md)安装锁定依赖，再运行
 `python scripts/reproduce.py verify` 检查代码、测试、Excel 导出和在线看板构建。
-全量数据和模型实验使用带指纹的原始 CSV，并在独立目录重新生成。
+只复用购买预测接口时，可安装[轻量环境](docs/stage4/purchase_api.md)。全量数据和模型实验使用带指纹的原始 CSV，并在独立目录重新生成。
 
 ## 阅读顺序与全部文件
 
@@ -126,7 +128,7 @@ v1.0.0 汇集四阶段成果。模型在严格时间回测上比较，并在等�
 | 大纲部分 | 当前基础与后续工作 |
 |---|---|
 | 4.1 代码工程化封装 | [训练与无标签推理 API](docs/stage4/purchase_api.md)、[可运行示例](examples/purchase_workflow.py)、[全量逐行重放](outputs/reports/stage4_v1/api_replay.json) |
-| 4.2 项目文档与汇报材料 | [项目总报告](docs/stage4/project_report.md)、[管理汇报 PPTX](docs/stage4/project_briefing.pptx)、[技术分享 PPTX](docs/stage4/technical_talk.pptx) |
+| 4.2 项目文档与汇报材料 | [项目简报](docs/stage4/project_brief.md)、[项目总报告](docs/stage4/project_report.md)、[管理汇报 PPTX](docs/stage4/project_briefing.pptx)、[技术分享 PPTX](docs/stage4/technical_talk.pptx) |
 | 4.3 项目复盘与总结 | [问题、证据、处理和下一轮验收条件](docs/stage4/retrospective.md) |
 | 4.4 成果提交与展示 | [版本说明与演示路线](docs/stage4/release.md)、[在线展示](https://alinasweet.github.io/microsoft_user_behavior_analysis/delivery/)、[GitHub Release](https://github.com/AlinaSweet/microsoft_user_behavior_analysis/releases/tag/v1.0.0) |
 

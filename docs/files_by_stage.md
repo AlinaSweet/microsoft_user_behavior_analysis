@@ -1,6 +1,6 @@
 # 按阶段逐文件导航
 
-本页覆盖当前Git仓库的全部 **629个文件**，按项目大纲的阶段、部分和作用展开。每个文件只在主要责任任务下登记一次；跨阶段复用关系见[文件与依赖清单](file_inventory.csv)。
+本页覆盖当前Git仓库的全部 **634个文件**，按项目大纲的阶段、部分和作用展开。每个文件只在主要责任任务下登记一次；跨阶段复用关系见[文件与依赖清单](file_inventory.csv)。
 
 原始任务见[项目大纲](requirements/project_brief.pdf)，完成状态见[任务台账](project_roadmap.md)。本页是项目全过程的文件导航。带日期目录是产物版本，阶段编号决定阅读顺序。
 
@@ -10,7 +10,7 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 
 | 顺序 | 任务 | 文件数 |
 |---|---|---:|
-| 第一阶段 | [1.1 工程化环境与版本管理搭建](#s1_01) | 76 |
+| 第一阶段 | [1.1 工程化环境与版本管理搭建](#s1_01) | 78 |
 | 第一阶段 | [1.2 领域文献调研与技术栈储备](#s1_02) | 10 |
 | 第一阶段 | [1.3 数据加载与全流程清洗](#s1_03) | 41 |
 | 第一阶段 | [1.4 数据预处理与中间表构建](#s1_04) | 23 |
@@ -23,9 +23,9 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | 第三阶段 | [3.2 传统机器学习模型构建与调优](#s3_02) | 16 |
 | 第三阶段 | [3.3 深度学习模型构建与优化](#s3_03) | 15 |
 | 第三阶段 | [3.4 模型融合与可解释性分析](#s3_04) | 17 |
-| 第三阶段 | [3.5 业务落地模拟与模型看板](#s3_05) | 61 |
+| 第三阶段 | [3.5 业务落地模拟与模型看板](#s3_05) | 63 |
 | 第四阶段 | [4.1 代码工程化封装](#s4_01) | 12 |
-| 第四阶段 | [4.2 项目文档与汇报材料](#s4_02) | 6 |
+| 第四阶段 | [4.2 项目文档与汇报材料](#s4_02) | 7 |
 | 第四阶段 | [4.3 项目复盘与总结](#s4_03) | 1 |
 | 第四阶段 | [4.4 成果提交与展示](#s4_04) | 2 |
 
@@ -102,7 +102,9 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 | [pyproject.toml](../pyproject.toml) | 工程配置/规则 | 配置Python包、依赖声明及格式、类型、静态分析工具。 |
 | [requirements-dev.in](../requirements-dev.in) | 工程配置/规则 | 列出开发、测试和质量工具的直接依赖。 |
 | [requirements-dev.txt](../requirements-dev.txt) | 工程配置/规则 | 锁定运行与开发依赖的精确版本。 |
-| [requirements.in](../requirements.in) | 工程配置/规则 | 列出运行时直接依赖。 |
+| [requirements-api.in](../requirements-api.in) | 工程配置/规则 | 声明购买预测接口直接依赖。 |
+| [requirements-api.txt](../requirements-api.txt) | 工程配置/规则 | 锁定轻量接口的直接及传递依赖。 |
+| [requirements.in](../requirements.in) | 工程配置/规则 | 声明完整研究环境的直接依赖。 |
 | [requirements.txt](../requirements.txt) | 工程配置/规则 | 锁定运行时依赖的精确版本。 |
 | [src/user_behavior_analysis/__init__.py](../src/user_behavior_analysis/__init__.py) | 包入口/兼容接口 | 声明该目录为Python包，并说明该层的责任。 |
 | [src/user_behavior_analysis/__main__.py](../src/user_behavior_analysis/__main__.py) | 包入口/兼容接口 | 支持python -m形式的统一命令入口。 |
@@ -716,6 +718,8 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 |---|---|---|
 | [configs/stage3_business.json](../configs/stage3_business.json) | 配置 | 冻结历史回放数据、分流种子、实验功效和收益情景。 |
 | [docs/stage3_business.md](../docs/stage3_business.md) | 说明文档 | 记录 A/B 设计、看板口径和独立复现方法。 |
+| [outputs/reports/stage3_model_assessment_v1/README.md](../outputs/reports/stage3_model_assessment_v1/README.md) | 说明文档 | 汇总营销主模型、等预算推荐、时间边界与补充诊断。 |
+| [outputs/reports/stage3_model_assessment_v1/assessment_evidence.json](../outputs/reports/stage3_model_assessment_v1/assessment_evidence.json) | 结构化记录 | 登记补充评估、学习曲线、匿名误差和推理基准。 |
 | [outputs/reports/stage3_business_v1/README.md](../outputs/reports/stage3_business_v1/README.md) | 说明文档 | 汇报历史等预算命中、用户分流、实验周期和假设收益。 |
 | [outputs/reports/stage3_business_v1/audit.json](../outputs/reports/stage3_business_v1/audit.json) | 结构化记录 | 保存冻结输入指纹、历史回放、功效与收益场景。 |
 | [outputs/reports/stage3_business_v1/dashboard.json](../outputs/reports/stage3_business_v1/dashboard.json) | 结构化记录 | 公开模型看板的范围索引、分组指标、匿名解释和业务摘要。 |
@@ -803,6 +807,7 @@ Python文件的直接项目导入由AST提取；其他文件列出阶段参考�
 
 | 文件 | 类型 | 用途 |
 |---|---|---|
+| [docs/stage4/project_brief.md](../docs/stage4/project_brief.md) | 项目简报 | 汇总业务结论、采用方案、可复用方法、边界和下一步。 |
 | [docs/stage4/project_briefing.pdf](../docs/stage4/project_briefing.pdf) | 浏览版演示 | 直接在浏览器阅读项目汇报。 |
 | [docs/stage4/project_briefing.pptx](../docs/stage4/project_briefing.pptx) | 项目汇报 | 提供面向业务的可编辑六页演示及逐页讲者备注。 |
 | [docs/stage4/project_report.md](../docs/stage4/project_report.md) | 项目总报告 | 汇总四阶段方法、数据、七模型指标、业务建议与复现边界。 |

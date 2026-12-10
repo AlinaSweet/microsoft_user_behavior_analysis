@@ -26,7 +26,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe scripts/reproduce.py verify
 ```
 
-`requirements.txt` 固定运行依赖，`requirements-dev.txt` 在其基础上固定检查工具。两个文件覆盖各平台实际需要的传递依赖。安装时 `--no-deps` 限定使用锁定清单，`verify` 会检查依赖是否齐全。
+`requirements-api.txt` 锁定安装版购买接口的依赖。`requirements.txt` 在此基础上增加完整研究依赖，`requirements-dev.txt` 再加入质量检查工具。`--no-deps` 限定使用锁定清单，`verify` 检查依赖是否齐全。只使用接口时，可以按[轻量安装示例](stage4/purchase_api.md)运行；静态看板构建使用 Python 3.12 标准库。
 
 仅重建两张在线看板和成果演示页时可以直接用 Python 3.12 运行 `python scripts/reproduce.py pages`。
 输出位于 `_site`，可用 `python -m http.server --bind 127.0.0.1 --directory _site 8000` 预览。

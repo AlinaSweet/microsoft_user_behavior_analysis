@@ -29,6 +29,7 @@
 | 3.2 传统模型 | [模型与 Optuna 调优](stage3_traditional_v1/README.md) |
 | 3.3 深度模型 | [六组序列模型](stage3_deep_v1/README.md) |
 | 3.4 融合与解释 | [Stacking、系数和 SHAP](stage3_ensemble_v1/README.md) |
+| 3.5 业务选型复核 | [XGBoost 主模型与等预算推荐复核](stage3_model_assessment_v1/README.md) |
 | 3.5 业务模拟 | [回放、模拟 A/B 和收益](stage3_business_v1/README.md) · [在线看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/) |
 
 ## 阶段综合验收

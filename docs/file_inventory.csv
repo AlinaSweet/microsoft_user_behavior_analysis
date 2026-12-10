@@ -62,7 +62,9 @@ outputs/reports/git_artifact_check.json,结构化记录,Git文件位置、大小
 pyproject.toml,工程配置/规则,配置Python包、依赖声明及格式、类型、静态分析工具。,第一阶段,s1_01,1.1 工程化环境与版本管理搭建,持续使用,阶段参考/追溯入口,AGENTS.md
 requirements-dev.in,工程配置/规则,列出开发、测试和质量工具的直接依赖。,第一阶段,s1_01,1.1 工程化环境与版本管理搭建,持续使用,阶段参考/追溯入口,AGENTS.md;pyproject.toml
 requirements-dev.txt,工程配置/规则,锁定运行与开发依赖的精确版本。,第一阶段,s1_01,1.1 工程化环境与版本管理搭建,持续使用,阶段参考/追溯入口,AGENTS.md;pyproject.toml
-requirements.in,工程配置/规则,列出运行时直接依赖。,第一阶段,s1_01,1.1 工程化环境与版本管理搭建,持续使用,阶段参考/追溯入口,AGENTS.md;pyproject.toml
+requirements-api.in,工程配置/规则,声明购买预测接口直接依赖。,第一阶段,s1_01,1.1 工程化环境与版本管理搭建,持续使用,阶段参考/追溯入口,pyproject.toml
+requirements-api.txt,工程配置/规则,锁定轻量接口的直接及传递依赖。,第一阶段,s1_01,1.1 工程化环境与版本管理搭建,持续使用,阶段参考/追溯入口,requirements-api.in;requirements.txt
+requirements.in,工程配置/规则,声明完整研究环境的直接依赖。,第一阶段,s1_01,1.1 工程化环境与版本管理搭建,持续使用,阶段参考/追溯入口,AGENTS.md;pyproject.toml
 requirements.txt,工程配置/规则,锁定运行时依赖的精确版本。,第一阶段,s1_01,1.1 工程化环境与版本管理搭建,持续使用,阶段参考/追溯入口,AGENTS.md;pyproject.toml
 src/user_behavior_analysis/__init__.py,包入口/兼容接口,声明该目录为Python包，并说明该层的责任。,第一阶段,s1_01,1.1 工程化环境与版本管理搭建,持续使用,直接项目导入,src/user_behavior_analysis/common/constants.py;src/user_behavior_analysis/common/local_cache.py
 src/user_behavior_analysis/__main__.py,包入口/兼容接口,支持python -m形式的统一命令入口。,第一阶段,s1_01,1.1 工程化环境与版本管理搭建,持续使用,直接项目导入,src/user_behavior_analysis/api/cli.py
@@ -548,6 +550,8 @@ src/user_behavior_analysis/service/ensemble_traditional.py,业务逻辑,重放�
 src/user_behavior_analysis/service/stage3_ensemble.py,业务逻辑,编排用户隔离的 Stacking、测试、解释和核验。,第三阶段,s3_04,3.4 模型融合与可解释性分析,持续使用,直接项目导入,src/user_behavior_analysis/common/constants.py;src/user_behavior_analysis/common/utils.py;src/user_behavior_analysis/dao/sequence_repository.py;src/user_behavior_analysis/dao/traditional_repository.py;src/user_behavior_analysis/dao/wide_repository.py;src/user_behavior_analysis/models/sequence_models.py;src/user_behavior_analysis/models/traditional_models.py;src/user_behavior_analysis/service/ensemble_diagnostics.py;src/user_behavior_analysis/service/ensemble_explanations.py;src/user_behavior_analysis/service/sequence_networks.py;src/user_behavior_analysis/service/sequence_training.py;src/user_behavior_analysis/service/stage3_deep.py;src/user_behavior_analysis/service/validation_metrics.py;src/user_behavior_analysis/service/wide_audit.py;src/user_behavior_analysis/service/wide_contracts.py
 configs/stage3_business.json,配置,冻结历史回放数据、分流种子、实验功效和收益情景。,第三阶段,s3_05,3.5 业务落地模拟与模型看板,持续使用,阶段参考/追溯入口,docs/stage3_business.md
 docs/stage3_business.md,说明文档,记录 A/B 设计、看板口径和独立复现方法。,第三阶段,s3_05,3.5 业务落地模拟与模型看板,持续使用,阶段参考/追溯入口,docs/project_roadmap.md
+outputs/reports/stage3_model_assessment_v1/README.md,说明文档,营销模型、推荐规则及时间敏感性补充复核。,第三阶段,s3_05,3.5 业务落地模拟与模型看板,冻结结果/验收证据,阶段参考/追溯入口,outputs/reports/stage3_business_v1/README.md;outputs/reports/stage3_ranking_review_v1/README.md
+outputs/reports/stage3_model_assessment_v1/assessment_evidence.json,结构化记录,记录等预算对照、XGBoost 学习曲线、匿名误差及 CPU 实测。,第三阶段,s3_05,3.5 业务落地模拟与模型看板,冻结结果/验收证据,阶段参考/追溯入口,data/catalog/stage3_traditional_v1.json;outputs/reports/stage3_ranking_review_v1/metrics.csv
 outputs/reports/stage3_business_v1/README.md,说明文档,汇报历史等预算命中、用户分流、实验周期和假设收益。,第三阶段,s3_05,3.5 业务落地模拟与模型看板,冻结结果/验收证据,阶段参考/追溯入口,docs/stage3_business.md
 outputs/reports/stage3_business_v1/audit.json,结构化记录,保存冻结输入指纹、历史回放、功效与收益场景。,第三阶段,s3_05,3.5 业务落地模拟与模型看板,冻结结果/验收证据,阶段参考/追溯入口,docs/stage3_business.md
 outputs/reports/stage3_business_v1/dashboard.json,结构化记录,公开模型看板的范围索引、分组指标、匿名解释和业务摘要。,第三阶段,s3_05,3.5 业务落地模拟与模型看板,冻结结果/验收证据,阶段参考/追溯入口,docs/stage3_business.md
@@ -619,6 +623,7 @@ src/user_behavior_analysis/dao/purchase_events.py,数据读写,校验只读事�
 src/user_behavior_analysis/service/purchase_features.py,业务逻辑,从已观测区间构建历史特征及独立的七日成熟标签。,第四阶段,s4_01,4.1 代码工程化封装,持续使用,直接项目导入,src/user_behavior_analysis/dao/purchase_events.py;src/user_behavior_analysis/service/feature_funnels.py
 src/user_behavior_analysis/service/purchase_model.py,业务逻辑,训练自然逻辑回归并冻结校准映射、分类阈值与可推断日期。,第四阶段,s4_01,4.1 代码工程化封装,持续使用,直接项目导入,src/user_behavior_analysis/dao/traditional_repository.py;src/user_behavior_analysis/service/purchase_features.py;src/user_behavior_analysis/service/ranking_policy.py;src/user_behavior_analysis/service/validation_metrics.py
 tests/integration/test_purchase_api.py,集成测试,检查未来变量隔离、候选、重复次数、模型成熟与输入契约。,第四阶段,s4_01,4.1 代码工程化封装,持续使用,直接项目导入,examples/purchase_workflow.py;src/user_behavior_analysis/api/purchase.py;src/user_behavior_analysis/common/constants.py
+docs/stage4/project_brief.md,项目简报,汇总业务结论、采用方案、可复用方法、边界和下一步。,第四阶段,s4_02,4.2 项目文档与汇报材料,持续使用,阶段参考/追溯入口,docs/stage4/project_report.md;docs/reproduction.md;outputs/reports/stage3_model_assessment_v1/README.md
 docs/stage4/project_briefing.pdf,浏览版演示,直接在浏览器阅读项目汇报。,第四阶段,s4_02,4.2 项目文档与汇报材料,冻结结果/验收证据,阶段参考/追溯入口,docs/stage4/project_briefing.pptx
 docs/stage4/project_briefing.pptx,项目汇报,提供面向业务的可编辑六页演示及逐页讲者备注。,第四阶段,s4_02,4.2 项目文档与汇报材料,冻结结果/验收证据,阶段参考/追溯入口,docs/stage4/project_report.md
 docs/stage4/project_report.md,项目总报告,汇总四阶段方法、数据、七模型指标、业务建议与复现边界。,第四阶段,s4_02,4.2 项目文档与汇报材料,持续使用,阶段参考/追溯入口,outputs/reports/stage1_stage3_review_20261201/README.md

@@ -59,6 +59,8 @@ def _fingerprint(sources: list[Path]) -> str:
             "requirements.txt",
             "requirements-dev.txt",
             "requirements.in",
+            "requirements-api.in",
+            "requirements-api.txt",
             "requirements-dev.in",
             "AGENTS.md",
             "scripts/check_quality.sh",

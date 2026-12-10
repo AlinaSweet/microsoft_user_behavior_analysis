@@ -11,7 +11,7 @@ readme = "README.md"
 dynamic = ["dependencies"]
 
 [tool.setuptools.dynamic]
-dependencies = {file = ["requirements.in"]}
+dependencies = {file = ["requirements-api.in"]}
 
 [tool.setuptools.packages.find]
 where = ["src"]

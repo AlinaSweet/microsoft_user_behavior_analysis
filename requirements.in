@@ -1,16 +1,10 @@
-# Direct dependencies; requirements.txt locks the complete resolved environment.
-numpy>=2,<3
-pandas>=2.2,<4
+# Direct dependencies for full checkout reproduction.
+-r requirements-api.in
 dask[dataframe,distributed]>=2025.1
-pyarrow>=16
 psutil>=5.8
 PyYAML>=6
 matplotlib>=3.11,<4
-duckdb>=1.5,<2
 scipy>=1.18,<2
-scikit-learn>=1.9,<2
-joblib>=1.6,<2
-threadpoolctl>=3.7,<4
 openpyxl>=3.1,<4
 lightgbm>=4.7,<5
 optuna>=5.1,<6

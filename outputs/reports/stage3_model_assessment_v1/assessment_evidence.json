@@ -1,0 +1,1619 @@
+{
+  "base_commit": "1c213da7d838c9dfe0b1eb217c14df39bf2d3b4a",
+  "scope": "retrospective model and recommendation review",
+  "xgboost": {
+    "frozen_model_bundle": {
+      "path": "data/processed/stage3_traditional_v1/traditional_models.joblib",
+      "bytes": 478380,
+      "sha256": "39371323a15b9fb7c173f7f0a66babee31d37379a7926e95e28b4049a3b2c179"
+    },
+    "frozen_predictions": {
+      "path": "data/processed/stage3_traditional_v1/test_predictions.parquet",
+      "bytes": 36797479,
+      "sha256": "013020ae6ca7531e34147438d44bd00b0252eafe42c114585178825f0038919c",
+      "rows": 1117324
+    },
+    "input_features": [
+      "user_purchase_record_share_7d",
+      "item_purchase_record_share_7d",
+      "category_purchase_record_share_7d",
+      "pair_purchase_record_share_7d",
+      "user_category_purchase_record_share_7d",
+      "user_extra_same_key_share_7d",
+      "pair_extra_same_key_share_7d",
+      "user_active_day_share_7d",
+      "item_active_day_share_7d",
+      "pair_active_day_share_7d",
+      "user_top_category_key_share_7d",
+      "user_category_key_share_7d",
+      "pair_user_key_share_7d",
+      "item_same_window_purchase_coverage_7d",
+      "user_funnel_pv_to_cart_rate_7d",
+      "user_funnel_fav_to_buy_rate_7d"
+    ],
+    "training": {
+      "family": "xgboost",
+      "variant": "tuned",
+      "trial": 0,
+      "parameters": {
+        "positive_weight": 1.0,
+        "n_estimators": 96,
+        "learning_rate": 0.08,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_lambda": 1.0,
+        "max_depth": 4,
+        "min_child_weight": 5.0
+      },
+      "fit_seconds": 0.9013446669559926,
+      "rss_after_fit_bytes": 1338212352,
+      "score_seconds": 0.102860749932006,
+      "metrics": {
+        "rows": 1061515,
+        "positives": 2525,
+        "negatives": 1058990,
+        "positive_rate": 0.002378675760587462,
+        "roc_auc": 0.8447460347749616,
+        "average_precision": 0.020284068058151097,
+        "metric_status": "available",
+        "accuracy": 0.9914537241583963,
+        "precision": 0.03770653862448806,
+        "recall": 0.10574257425742574,
+        "f1": 0.055590256089943786,
+        "true_negative": 1052176,
+        "false_positive": 6814,
+        "false_negative": 2258,
+        "true_positive": 267,
+        "threshold": 0.03237840533256531,
+        "log_loss": 0.014493455944061148,
+        "brier_score": 0.0023516675096314156
+      }
+    },
+    "environment": {
+      "os": "macOS-26.6.2-arm64-arm-64bit",
+      "architecture": "arm64",
+      "python": "3.12.14",
+      "xgboost": "3.4.1",
+      "threads": 4,
+      "device": "cpu",
+      "physical_cores": 10
+    },
+    "test_probability_replay_max_error": 0,
+    "time_audit": [
+      {
+        "cutoff": "2025-11-25T00:00:00",
+        "label_end_exclusive": "2025-12-02T00:00:00",
+        "latest_pair_event": "2025-11-24T23:00:00",
+        "rows": 1030893,
+        "positives": 2735,
+        "temporal_or_label_violations": 0
+      },
+      {
+        "cutoff": "2025-12-02T00:00:00",
+        "label_end_exclusive": "2025-12-09T00:00:00",
+        "latest_pair_event": "2025-12-01T23:00:00",
+        "rows": 1061515,
+        "positives": 2525,
+        "temporal_or_label_violations": 0
+      },
+      {
+        "cutoff": "2025-12-09T00:00:00",
+        "label_end_exclusive": "2025-12-16T00:00:00",
+        "latest_pair_event": "2025-12-08T23:00:00",
+        "rows": 1117324,
+        "positives": 5175,
+        "temporal_or_label_violations": 0
+      }
+    ],
+    "learning_curve": [
+      {
+        "seed": 20261210,
+        "user_fraction": 0.1,
+        "users": 912,
+        "rows": 110899,
+        "positives": 288,
+        "train": {
+          "average_precision": 0.15253818580139517,
+          "roc_auc": 0.9413725710673743,
+          "brier": 0.002433917826493057
+        },
+        "validation": {
+          "average_precision": 0.014468634846377093,
+          "roc_auc": 0.8014268435672735,
+          "brier": 0.002363660563324409
+        }
+      },
+      {
+        "seed": 20261210,
+        "user_fraction": 0.25,
+        "users": 2279,
+        "rows": 275189,
+        "positives": 717,
+        "train": {
+          "average_precision": 0.12865242290903894,
+          "roc_auc": 0.9097840009531879,
+          "brier": 0.0024420065489798937
+        },
+        "validation": {
+          "average_precision": 0.016708209702989456,
+          "roc_auc": 0.8256824955293196,
+          "brier": 0.002362801463179246
+        }
+      },
+      {
+        "seed": 20261210,
+        "user_fraction": 0.5,
+        "users": 4558,
+        "rows": 520679,
+        "positives": 1391,
+        "train": {
+          "average_precision": 0.08886769749589257,
+          "roc_auc": 0.8991257437144955,
+          "brier": 0.0025566500121210404
+        },
+        "validation": {
+          "average_precision": 0.019551424287284933,
+          "roc_auc": 0.8395082560919479,
+          "brier": 0.0023551829115110163
+        }
+      },
+      {
+        "seed": 20261210,
+        "user_fraction": 0.75,
+        "users": 6837,
+        "rows": 780987,
+        "positives": 2053,
+        "train": {
+          "average_precision": 0.0610452431843908,
+          "roc_auc": 0.8853444593769327,
+          "brier": 0.0025462690618797443
+        },
+        "validation": {
+          "average_precision": 0.01854654334939712,
+          "roc_auc": 0.8444917723304262,
+          "brier": 0.0023550420361349855
+        }
+      },
+      {
+        "seed": 20261210,
+        "user_fraction": 1.0,
+        "users": 9115,
+        "rows": 1030893,
+        "positives": 2735,
+        "train": {
+          "average_precision": 0.05831600907856024,
+          "roc_auc": 0.8785508160307971,
+          "brier": 0.0025758957288901153
+        },
+        "validation": {
+          "average_precision": 0.020284068058151097,
+          "roc_auc": 0.8447460347749616,
+          "brier": 0.0023516675096314156
+        }
+      },
+      {
+        "seed": 20261211,
+        "user_fraction": 0.1,
+        "users": 912,
+        "rows": 102601,
+        "positives": 247,
+        "train": {
+          "average_precision": 0.16510223210072586,
+          "roc_auc": 0.9315577895529518,
+          "brier": 0.002252846069669596
+        },
+        "validation": {
+          "average_precision": 0.01246537886980178,
+          "roc_auc": 0.8044096412058604,
+          "brier": 0.0023672622440404595
+        }
+      },
+      {
+        "seed": 20261211,
+        "user_fraction": 0.25,
+        "users": 2279,
+        "rows": 256526,
+        "positives": 679,
+        "train": {
+          "average_precision": 0.09822578094222892,
+          "roc_auc": 0.9009445239078332,
+          "brier": 0.00252547199960471
+        },
+        "validation": {
+          "average_precision": 0.016171713303372248,
+          "roc_auc": 0.8160651399675705,
+          "brier": 0.0023590894002828125
+        }
+      },
+      {
+        "seed": 20261211,
+        "user_fraction": 0.5,
+        "users": 4558,
+        "rows": 522428,
+        "positives": 1417,
+        "train": {
+          "average_precision": 0.08849533247787994,
+          "roc_auc": 0.8898140274575846,
+          "brier": 0.002596741060100267
+        },
+        "validation": {
+          "average_precision": 0.017824333635899112,
+          "roc_auc": 0.8362034256627299,
+          "brier": 0.002357705245701411
+        }
+      },
+      {
+        "seed": 20261211,
+        "user_fraction": 0.75,
+        "users": 6837,
+        "rows": 781476,
+        "positives": 2042,
+        "train": {
+          "average_precision": 0.05987509370596919,
+          "roc_auc": 0.8816777788177627,
+          "brier": 0.002536056371601681
+        },
+        "validation": {
+          "average_precision": 0.020369051348771035,
+          "roc_auc": 0.8411931237675652,
+          "brier": 0.0023514151146551937
+        }
+      },
+      {
+        "seed": 20261212,
+        "user_fraction": 0.1,
+        "users": 912,
+        "rows": 108036,
+        "positives": 272,
+        "train": {
+          "average_precision": 0.1870434855023064,
+          "roc_auc": 0.936525631581648,
+          "brier": 0.002279872176168106
+        },
+        "validation": {
+          "average_precision": 0.011898720756585152,
+          "roc_auc": 0.8006522989072625,
+          "brier": 0.002368789981321795
+        }
+      },
+      {
+        "seed": 20261212,
+        "user_fraction": 0.25,
+        "users": 2279,
+        "rows": 267201,
+        "positives": 721,
+        "train": {
+          "average_precision": 0.11433931103578486,
+          "roc_auc": 0.9123616394513607,
+          "brier": 0.002548340625880108
+        },
+        "validation": {
+          "average_precision": 0.013813136637422433,
+          "roc_auc": 0.8200699358692138,
+          "brier": 0.0023701731075223545
+        }
+      },
+      {
+        "seed": 20261212,
+        "user_fraction": 0.5,
+        "users": 4558,
+        "rows": 523230,
+        "positives": 1433,
+        "train": {
+          "average_precision": 0.0868378914126128,
+          "roc_auc": 0.8968778730637658,
+          "brier": 0.002623067540858456
+        },
+        "validation": {
+          "average_precision": 0.01699710366645998,
+          "roc_auc": 0.840125977311279,
+          "brier": 0.002359061714807455
+        }
+      },
+      {
+        "seed": 20261212,
+        "user_fraction": 0.75,
+        "users": 6837,
+        "rows": 769127,
+        "positives": 1980,
+        "train": {
+          "average_precision": 0.06367422740962214,
+          "roc_auc": 0.8864657061432908,
+          "brier": 0.002492791788226078
+        },
+        "validation": {
+          "average_precision": 0.01849608679103796,
+          "roc_auc": 0.8436535192929485,
+          "brier": 0.0023544323214218887
+        }
+      }
+    ],
+    "test_slices": {
+      "all": {
+        "rows": 1117324,
+        "positives": 5175,
+        "tp": 581,
+        "fp": 7148,
+        "fn": 4594,
+        "recall": 0.11227053140096618,
+        "average_precision": 0.03712950404428294,
+        "roc_auc": 0.8402503119227634,
+        "brier": 0.00454495561632642
+      },
+      "seen_user": {
+        "rows": 1080423,
+        "positives": 5056,
+        "tp": 572,
+        "fp": 6896,
+        "fn": 4484,
+        "recall": 0.11313291139240507,
+        "average_precision": 0.0378786366539951,
+        "roc_auc": 0.8409417783708529,
+        "brier": 0.004591125414323309
+      },
+      "unseen_user": {
+        "rows": 36901,
+        "positives": 119,
+        "tp": 9,
+        "fp": 252,
+        "fn": 110,
+        "recall": 0.07563025210084033,
+        "average_precision": 0.0191077852781168,
+        "roc_auc": 0.8211996505415281,
+        "brier": 0.0031931518261529373
+      },
+      "one_active_day": {
+        "rows": 1056493,
+        "positives": 3394,
+        "tp": 83,
+        "fp": 1412,
+        "fn": 3311,
+        "recall": 0.024454920447849145,
+        "average_precision": 0.019260239428176607,
+        "roc_auc": 0.8031680319110339,
+        "brier": 0.0031811415622657276
+      },
+      "multiple_active_days": {
+        "rows": 60831,
+        "positives": 1781,
+        "tp": 498,
+        "fp": 5736,
+        "fn": 1283,
+        "recall": 0.27961819202695115,
+        "average_precision": 0.06539524698299652,
+        "roc_auc": 0.704085613453896,
+        "brier": 0.028231234017417034
+      }
+    },
+    "error_examples": [
+      {
+        "case": "FP-1",
+        "selection": "median score in each error group",
+        "probability": 0.04227212071418762,
+        "target": 0,
+        "user_seen": true,
+        "margin": -3.120435953140259,
+        "contributions": [
+          {
+            "feature": "pair_extra_same_key_share_7d",
+            "raw_feature": 0.7777777910232544,
+            "log_odds_contribution": 1.463478922843933
+          },
+          {
+            "feature": "pair_user_key_share_7d",
+            "raw_feature": 0.013698630034923553,
+            "log_odds_contribution": 0.7474367022514343
+          },
+          {
+            "feature": "user_funnel_pv_to_cart_rate_7d",
+            "raw_feature": 0.10989011079072952,
+            "log_odds_contribution": 0.5672122240066528
+          }
+        ]
+      },
+      {
+        "case": "FN-1",
+        "selection": "median score in each error group",
+        "probability": 0.00569141423329711,
+        "target": 1,
+        "user_seen": true,
+        "margin": -5.163088798522949,
+        "contributions": [
+          {
+            "feature": "pair_active_day_share_7d",
+            "raw_feature": 0.2857142984867096,
+            "log_odds_contribution": 0.8268468379974365
+          },
+          {
+            "feature": "pair_extra_same_key_share_7d",
+            "raw_feature": 0.5,
+            "log_odds_contribution": -0.2631031572818756
+          },
+          {
+            "feature": "user_funnel_pv_to_cart_rate_7d",
+            "raw_feature": 0.005235602147877216,
+            "log_odds_contribution": -0.25885728001594543
+          }
+        ]
+      }
+    ],
+    "deployment": {
+      "cpu_benchmark": [
+        {
+          "rows": 1,
+          "repeats": 400,
+          "median_sec": 0.0001743335,
+          "p95_sec": 0.00024241664999999997,
+          "process_rss_before_bytes": 1114406912,
+          "process_rss_after_bytes": 1117356032
+        },
+        {
+          "rows": 8192,
+          "repeats": 30,
+          "median_sec": 0.0021001875,
+          "p95_sec": 0.002932990249999998,
+          "process_rss_before_bytes": 1117356032,
+          "process_rss_after_bytes": 1084948480
+        },
+        {
+          "rows": 1117324,
+          "repeats": 12,
+          "median_sec": 0.1745999165,
+          "p95_sec": 0.17711518125,
+          "process_rss_before_bytes": 1084948480,
+          "process_rss_after_bytes": 1092960256
+        }
+      ],
+      "native_ubj_bytes": 156477,
+      "fit_rss_bytes": 1338212352,
+      "isolated_cpu_benchmark": [
+        {
+          "rows": 1,
+          "repeats": 400,
+          "p50_ms": 0.16270849999999998,
+          "p95_ms": 0.20144344999999977,
+          "rss_preloaded_bytes": 186155008,
+          "peak_process_rss_bytes": 187383808,
+          "xgboost_bundle_bytes": 47191
+        },
+        {
+          "rows": 8192,
+          "repeats": 30,
+          "p50_ms": 1.4398119999999999,
+          "p95_ms": 1.61635625,
+          "rss_preloaded_bytes": 186679296,
+          "peak_process_rss_bytes": 188448768,
+          "xgboost_bundle_bytes": 47191
+        },
+        {
+          "rows": 1117324,
+          "repeats": 12,
+          "p50_ms": 180.864958,
+          "p95_ms": 187.90875814999998,
+          "rss_preloaded_bytes": 257605632,
+          "peak_process_rss_bytes": 467304448,
+          "xgboost_bundle_bytes": 47191
+        }
+      ]
+    }
+  },
+  "business_review": {
+    "project_commit": "1c213da7d838c9dfe0b1eb217c14df39bf2d3b4a",
+    "sample_catalog": {
+      "path": "data/catalog/stage3_samples_v1.json",
+      "bytes": 5829,
+      "sha256": "af7005661fb0750101653ba7f525b2cf0c75f32c7745fa16029699f5c51ade17"
+    },
+    "model_catalogs": {
+      "traditional": "data/catalog/stage3_traditional_v1.json",
+      "deep": "data/catalog/stage3_deep_v1.json",
+      "ensemble": "data/catalog/stage3_ensemble_v1.json"
+    },
+    "hourly_source": {
+      "file": {
+        "path": "data/processed/base_raw_v2/key_hour/data.parquet",
+        "rows": 6213379,
+        "bytes": 88912852,
+        "sha256": "356d376f4b13a7ce641e788eb0d13e98f3a79873be8bba77ddb4fa32cd1600ff"
+      },
+      "start": "2025-11-18T00:00:00",
+      "end_exclusive": "2025-12-19T00:00:00"
+    },
+    "anchors": {
+      "train": "2025-11-25",
+      "validation": "2025-12-02",
+      "test": "2025-12-09"
+    },
+    "marketing_fraction": 0.01,
+    "recommendation_items_per_user": 1,
+    "test_windows_overlap_days": 6,
+    "test_replay_max_absolute_error": {
+      "xgboost_tuned": 0.0,
+      "lightgbm_tuned": 0.0,
+      "stacking": 0.0
+    },
+    "validation_sha256": "98f17ffc673fe68911bc178a1ff44d83dfb44c263cc5fb0676d5a83e770c461c",
+    "validation": {
+      "meta_fit_seed": 20261127,
+      "calibration_split_seed": 20261201,
+      "calibration_policy": "Prefer Sigmoid when decision Brier is lower and decision log loss does not increase. Otherwise prefer raw.",
+      "roles": {
+        "meta_fit": {
+          "rows": 684391,
+          "users": 6012,
+          "positives": 1576
+        },
+        "calibration": {
+          "rows": 179522,
+          "users": 1594,
+          "positives": 397
+        },
+        "decision": {
+          "rows": 197602,
+          "users": 1644,
+          "positives": 552
+        }
+      },
+      "history_rule_decision": {
+        "top_one_hits": 43,
+        "top_one_hit_rate": 0.026155717761557177
+      },
+      "models": {
+        "natural": {
+          "preferred": "raw",
+          "sigmoid": {
+            "slope": 0.9604111706188109,
+            "intercept": -0.39011876016302166
+          },
+          "decision_metrics": {
+            "raw": {
+              "average_precision": 0.015257077983694722,
+              "roc_auc": 0.7679968392484804,
+              "brier": 0.0027905750994544256,
+              "log_loss": 0.01787066336308623,
+              "mean_probability": 0.0025928495009880505,
+              "positive_rate": 0.0027934939929757795,
+              "ece10": 0.0008378494033739155,
+              "top_1_percent": {
+                "budget": 1977,
+                "hits_expected_over_ties": 64.0,
+                "precision": 0.03237228123419322,
+                "recall": 0.11594202898550725,
+                "mean_probability": 0.03684401190870328,
+                "calibration_gap": 0.004471730674510059
+              }
+            },
+            "sigmoid": {
+              "average_precision": 0.015257077983694722,
+              "roc_auc": 0.7679968392484804,
+              "brier": 0.002785245265979673,
+              "log_loss": 0.01794527317427514,
+              "mean_probability": 0.00219315882277657,
+              "positive_rate": 0.0027934939929757795,
+              "ece10": 0.0010714436923535658,
+              "top_1_percent": {
+                "budget": 1977,
+                "hits_expected_over_ties": 64.0,
+                "precision": 0.03237228123419322,
+                "recall": 0.11594202898550725,
+                "mean_probability": 0.0287581072844122,
+                "calibration_gap": -0.003614173949781023
+              }
+            }
+          },
+          "decision_user_top_one_hits": 30,
+          "decision_user_top_one_hit_rate": 0.01824817518248175
+        },
+        "xgboost_tuned": {
+          "preferred": "raw",
+          "sigmoid": {
+            "slope": 1.028577458947441,
+            "intercept": -0.0201558646606753
+          },
+          "decision_metrics": {
+            "raw": {
+              "average_precision": 0.038262375152161056,
+              "roc_auc": 0.8531271995631212,
+              "brier": 0.002737983611439453,
+              "log_loss": 0.016237790841478396,
+              "mean_probability": 0.0025036223024437307,
+              "positive_rate": 0.0027934939929757795,
+              "ece10": 0.0004344355988789375,
+              "top_1_percent": {
+                "budget": 1977,
+                "hits_expected_over_ties": 104.0,
+                "precision": 0.05260495700556399,
+                "recall": 0.18840579710144928,
+                "mean_probability": 0.04346081414097448,
+                "calibration_gap": -0.009144142864589505
+              }
+            },
+            "sigmoid": {
+              "average_precision": 0.038262375152161056,
+              "roc_auc": 0.8531271995631212,
+              "brier": 0.0027398818961581334,
+              "log_loss": 0.0163101691934439,
+              "mean_probability": 0.002131858377887329,
+              "positive_rate": 0.0027934939929757795,
+              "ece10": 0.0006818955673982555,
+              "top_1_percent": {
+                "budget": 1977,
+                "hits_expected_over_ties": 104.0,
+                "precision": 0.05260495700556399,
+                "recall": 0.18840579710144928,
+                "mean_probability": 0.03930725578355719,
+                "calibration_gap": -0.013297701222006797
+              }
+            }
+          },
+          "decision_user_top_one_hits": 37,
+          "decision_user_top_one_hit_rate": 0.022506082725060828
+        },
+        "lightgbm_tuned": {
+          "preferred": "sigmoid",
+          "sigmoid": {
+            "slope": 1.1409672750600799,
+            "intercept": -1.5183527764550995
+          },
+          "decision_metrics": {
+            "raw": {
+              "average_precision": 0.044952056921567264,
+              "roc_auc": 0.8550598961493625,
+              "brier": 0.0032240133088327376,
+              "log_loss": 0.02381441784983562,
+              "mean_probability": 0.014722554839087089,
+              "positive_rate": 0.0027934939929757795,
+              "ece10": 0.011929060846111289,
+              "top_1_percent": {
+                "budget": 1977,
+                "hits_expected_over_ties": 99.0,
+                "precision": 0.05007587253414264,
+                "recall": 0.1793478260869565,
+                "mean_probability": 0.19043576345932023,
+                "calibration_gap": 0.1403598909251776
+              }
+            },
+            "sigmoid": {
+              "average_precision": 0.044952056921567264,
+              "roc_auc": 0.8550598961493625,
+              "brier": 0.002733293509374687,
+              "log_loss": 0.01622804477045551,
+              "mean_probability": 0.00215557052972089,
+              "positive_rate": 0.0027934939929757795,
+              "ece10": 0.0007197436541020248,
+              "top_1_percent": {
+                "budget": 1977,
+                "hits_expected_over_ties": 99.0,
+                "precision": 0.05007587253414264,
+                "recall": 0.1793478260869565,
+                "mean_probability": 0.04209115910804603,
+                "calibration_gap": -0.007984713426096607
+              }
+            }
+          },
+          "decision_user_top_one_hits": 39,
+          "decision_user_top_one_hit_rate": 0.023722627737226276
+        },
+        "stacking": {
+          "preferred": "raw",
+          "sigmoid": {
+            "slope": 1.0495318751645952,
+            "intercept": 0.17649483680777847
+          },
+          "decision_metrics": {
+            "raw": {
+              "average_precision": 0.037317992050299134,
+              "roc_auc": 0.8549292784145861,
+              "brier": 0.0027411060352234354,
+              "log_loss": 0.016259542812714554,
+              "mean_probability": 0.0022933694227672565,
+              "positive_rate": 0.0027934939929757795,
+              "ece10": 0.0007021066694399991,
+              "top_1_percent": {
+                "budget": 1977,
+                "hits_expected_over_ties": 99.0,
+                "precision": 0.05007587253414264,
+                "recall": 0.1793478260869565,
+                "mean_probability": 0.037965918430010064,
+                "calibration_gap": -0.012109954104132577
+              }
+            },
+            "sigmoid": {
+              "average_precision": 0.037317992050299134,
+              "roc_auc": 0.8549292784145861,
+              "brier": 0.002740799234690311,
+              "log_loss": 0.01629025013340041,
+              "mean_probability": 0.002126053741364403,
+              "positive_rate": 0.0027934939929757795,
+              "ece10": 0.0007755877337361078,
+              "top_1_percent": {
+                "budget": 1977,
+                "hits_expected_over_ties": 99.0,
+                "precision": 0.05007587253414264,
+                "recall": 0.1793478260869565,
+                "mean_probability": 0.038714906109216775,
+                "calibration_gap": -0.011360966424925865
+              }
+            }
+          },
+          "decision_user_top_one_hits": 38,
+          "decision_user_top_one_hit_rate": 0.023114355231143552
+        }
+      }
+    },
+    "test_windows": [
+      {
+        "cutoff": "2025-12-09",
+        "label_end_exclusive": "2025-12-16",
+        "rows": 1117324,
+        "users": 9367,
+        "positives": 5175,
+        "positive_rate": 0.0046316019346223656,
+        "latest_history_event": "2025-12-08T23:00:00",
+        "first_purchase_counts": {
+          "2025-12-09": 812,
+          "2025-12-10": 441,
+          "2025-12-11": 432,
+          "2025-12-12": 2829,
+          "2025-12-13": 246,
+          "2025-12-14": 201,
+          "2025-12-15": 214
+        },
+        "history_rule_hits": 435,
+        "history_rule_hit_rate": 0.04643962848297214,
+        "models": {
+          "natural": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.022275011883815636,
+                "roc_auc": 0.7608333687676254,
+                "brier": 0.004605143246905377,
+                "log_loss": 0.028071824520685303,
+                "mean_probability": 0.002587049570635026,
+                "positive_rate": 0.0046316019346223656,
+                "ece10": 0.002120964836268298,
+                "top_1_percent": {
+                  "budget": 11174,
+                  "hits_expected_over_ties": 506.0,
+                  "precision": 0.045283694290316805,
+                  "recall": 0.09777777777777778,
+                  "mean_probability": 0.03632592923560165,
+                  "calibration_gap": -0.008957765054715155
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.022275011883815636,
+                "roc_auc": 0.7608333687676254,
+                "brier": 0.004604271520899245,
+                "log_loss": 0.02846160310379332,
+                "mean_probability": 0.00218927646439322,
+                "positive_rate": 0.0046316019346223656,
+                "ece10": 0.002500056850509782,
+                "top_1_percent": {
+                  "budget": 11174,
+                  "hits_expected_over_ties": 506.0,
+                  "precision": 0.045283694290316805,
+                  "recall": 0.09777777777777778,
+                  "mean_probability": 0.028368949942813942,
+                  "calibration_gap": -0.016914744347502862
+                }
+              }
+            },
+            "user_top_one_hits": 305,
+            "user_top_one_hit_rate": 0.03256111882139426,
+            "user_top_one_delta_from_rule": -0.01387850966157788,
+            "user_top_one_delta_ci95": [
+              -0.018575851393188854,
+              -0.009285256752428753
+            ]
+          },
+          "xgboost_tuned": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.03712950404428294,
+                "roc_auc": 0.8402503119227634,
+                "brier": 0.00454495561632642,
+                "log_loss": 0.025847270755535744,
+                "mean_probability": 0.0025349078552560165,
+                "positive_rate": 0.0046316019346223656,
+                "ece10": 0.002096694079366349,
+                "top_1_percent": {
+                  "budget": 11174,
+                  "hits_expected_over_ties": 748.0,
+                  "precision": 0.06694111329872919,
+                  "recall": 0.14454106280193238,
+                  "mean_probability": 0.04328719718694815,
+                  "calibration_gap": -0.02365391611178104
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.03712950404428294,
+                "roc_auc": 0.8402503119227634,
+                "brier": 0.00455137838268786,
+                "log_loss": 0.02622521147308977,
+                "mean_probability": 0.0021579107569214117,
+                "positive_rate": 0.0046316019346223656,
+                "ece10": 0.002473691177700948,
+                "top_1_percent": {
+                  "budget": 11174,
+                  "hits_expected_over_ties": 748.0,
+                  "precision": 0.06694111329872919,
+                  "recall": 0.14454106280193238,
+                  "mean_probability": 0.0391231434615968,
+                  "calibration_gap": -0.02781796983713239
+                }
+              }
+            },
+            "user_top_one_hits": 402,
+            "user_top_one_hit_rate": 0.042916622184263904,
+            "user_top_one_delta_from_rule": -0.003523006298708231,
+            "user_top_one_delta_ci95": [
+              -0.008327105796946729,
+              0.0009634888438133729
+            ]
+          },
+          "lightgbm_tuned": {
+            "preferred": "sigmoid",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.03747053994983651,
+                "roc_auc": 0.8408543370941551,
+                "brier": 0.004887750201042111,
+                "log_loss": 0.030273123573433147,
+                "mean_probability": 0.014892838012190332,
+                "positive_rate": 0.0046316019346223656,
+                "ece10": 0.010261236077567884,
+                "top_1_percent": {
+                  "budget": 11174,
+                  "hits_expected_over_ties": 732.0,
+                  "precision": 0.06550921782709862,
+                  "recall": 0.14144927536231883,
+                  "mean_probability": 0.18630187106465226,
+                  "calibration_gap": 0.12079265323755364
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.03747053994983651,
+                "roc_auc": 0.8408543370941551,
+                "brier": 0.00454938359352088,
+                "log_loss": 0.026222399591934467,
+                "mean_probability": 0.0021706228012964984,
+                "positive_rate": 0.0046316019346223656,
+                "ece10": 0.002460979133325836,
+                "top_1_percent": {
+                  "budget": 11174,
+                  "hits_expected_over_ties": 732.0,
+                  "precision": 0.06550921782709862,
+                  "recall": 0.14144927536231883,
+                  "mean_probability": 0.040382477884512866,
+                  "calibration_gap": -0.025126739942585755
+                }
+              }
+            },
+            "user_top_one_hits": 387,
+            "user_top_one_hit_rate": 0.041315255684851074,
+            "user_top_one_delta_from_rule": -0.0051243727981210635,
+            "user_top_one_delta_ci95": [
+              -0.009714956763104516,
+              -0.0004270310665100886
+            ]
+          },
+          "stacking": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.037357714734393074,
+                "roc_auc": 0.8409316831929903,
+                "brier": 0.004549973908319545,
+                "log_loss": 0.026019523114820732,
+                "mean_probability": 0.002326757145270532,
+                "positive_rate": 0.0046316019346223656,
+                "ece10": 0.0023048447893518156,
+                "top_1_percent": {
+                  "budget": 11174,
+                  "hits_expected_over_ties": 767.0,
+                  "precision": 0.0686414891712905,
+                  "recall": 0.14821256038647343,
+                  "mean_probability": 0.03797613673280543,
+                  "calibration_gap": -0.030665352438485068
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.037357714734393074,
+                "roc_auc": 0.8409316831929903,
+                "brier": 0.004551122971441775,
+                "log_loss": 0.026204836277745586,
+                "mean_probability": 0.0021567625114428555,
+                "positive_rate": 0.0046316019346223656,
+                "ece10": 0.00247483942317951,
+                "top_1_percent": {
+                  "budget": 11174,
+                  "hits_expected_over_ties": 767.0,
+                  "precision": 0.0686414891712905,
+                  "recall": 0.14821256038647343,
+                  "mean_probability": 0.03871298793691962,
+                  "calibration_gap": -0.029928501234370873
+                }
+              }
+            },
+            "user_top_one_hits": 400,
+            "user_top_one_hit_rate": 0.04270310665100886,
+            "user_top_one_delta_from_rule": -0.003736521831963275,
+            "user_top_one_delta_ci95": [
+              -0.00843386356357425,
+              0.0009608198996476993
+            ]
+          }
+        }
+      },
+      {
+        "cutoff": "2025-12-10",
+        "label_end_exclusive": "2025-12-17",
+        "rows": 1113160,
+        "users": 9370,
+        "positives": 5642,
+        "positive_rate": 0.005068453771245823,
+        "latest_history_event": "2025-12-09T23:00:00",
+        "first_purchase_counts": {
+          "2025-12-10": 793,
+          "2025-12-11": 568,
+          "2025-12-12": 3301,
+          "2025-12-13": 283,
+          "2025-12-14": 229,
+          "2025-12-15": 247,
+          "2025-12-16": 221
+        },
+        "history_rule_hits": 476,
+        "history_rule_hit_rate": 0.05080042689434365,
+        "models": {
+          "natural": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.025258256476398063,
+                "roc_auc": 0.7614244161663999,
+                "brier": 0.005035355279484839,
+                "log_loss": 0.030402738242985467,
+                "mean_probability": 0.002601008664239055,
+                "positive_rate": 0.005068453771245823,
+                "ece10": 0.002548717690315394,
+                "top_1_percent": {
+                  "budget": 11132,
+                  "hits_expected_over_ties": 580.0,
+                  "precision": 0.05210204814947898,
+                  "recall": 0.10280042538107054,
+                  "mean_probability": 0.03714279799710088,
+                  "calibration_gap": -0.014959250152378104
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.025258256476398063,
+                "roc_auc": 0.7614244161663999,
+                "brier": 0.005035072100661687,
+                "log_loss": 0.03086759933114004,
+                "mean_probability": 0.002200129511443345,
+                "positive_rate": 0.005068453771245823,
+                "ece10": 0.0029309380900872906,
+                "top_1_percent": {
+                  "budget": 11132,
+                  "hits_expected_over_ties": 580.0,
+                  "precision": 0.05210204814947898,
+                  "recall": 0.10280042538107054,
+                  "mean_probability": 0.028985013717798613,
+                  "calibration_gap": -0.02311703443168037
+                }
+              }
+            },
+            "user_top_one_hits": 322,
+            "user_top_one_hit_rate": 0.0343649946638207,
+            "user_top_one_delta_from_rule": -0.016435432230522944,
+            "user_top_one_delta_ci95": [
+              -0.021344717182497332,
+              -0.01163020277481325
+            ]
+          },
+          "xgboost_tuned": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.041821626350917476,
+                "roc_auc": 0.8446759651833564,
+                "brier": 0.004967020379739559,
+                "log_loss": 0.02791565756417401,
+                "mean_probability": 0.002549148714220061,
+                "positive_rate": 0.005068453771245823,
+                "ece10": 0.002519305057025762,
+                "top_1_percent": {
+                  "budget": 11132,
+                  "hits_expected_over_ties": 814.0,
+                  "precision": 0.07312252964426877,
+                  "recall": 0.14427507975895074,
+                  "mean_probability": 0.0438476145696504,
+                  "calibration_gap": -0.029274915074618366
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.041821626350917476,
+                "roc_auc": 0.8446759651833564,
+                "brier": 0.004974943335700681,
+                "log_loss": 0.02835968969597373,
+                "mean_probability": 0.002170806161130799,
+                "positive_rate": 0.005068453771245823,
+                "ece10": 0.0028976476101150264,
+                "top_1_percent": {
+                  "budget": 11132,
+                  "hits_expected_over_ties": 814.0,
+                  "precision": 0.07312252964426877,
+                  "recall": 0.14427507975895074,
+                  "mean_probability": 0.03964395585440253,
+                  "calibration_gap": -0.03347857378986624
+                }
+              }
+            },
+            "user_top_one_hits": 427,
+            "user_top_one_hit_rate": 0.045570971184631805,
+            "user_top_one_delta_from_rule": -0.005229455709711847,
+            "user_top_one_delta_ci95": [
+              -0.00992529348986126,
+              -0.00021344717182497332
+            ]
+          },
+          "lightgbm_tuned": {
+            "preferred": "sigmoid",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.04215194381956361,
+                "roc_auc": 0.8442375000486428,
+                "brier": 0.0052647735460103,
+                "log_loss": 0.03163124967444499,
+                "mean_probability": 0.014979693937238227,
+                "positive_rate": 0.005068453771245823,
+                "ece10": 0.00991124016599246,
+                "top_1_percent": {
+                  "budget": 11132,
+                  "hits_expected_over_ties": 826.0,
+                  "precision": 0.074200503054258,
+                  "recall": 0.14640198511166252,
+                  "mean_probability": 0.1872095838929203,
+                  "calibration_gap": 0.1130090808386623
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.04215194381956361,
+                "roc_auc": 0.8442375000486428,
+                "brier": 0.004973003430052437,
+                "log_loss": 0.028345418645107198,
+                "mean_probability": 0.002186984662397052,
+                "positive_rate": 0.005068453771245823,
+                "ece10": 0.002881469108848744,
+                "top_1_percent": {
+                  "budget": 11132,
+                  "hits_expected_over_ties": 826.0,
+                  "precision": 0.074200503054258,
+                  "recall": 0.14640198511166252,
+                  "mean_probability": 0.04065553468236318,
+                  "calibration_gap": -0.03354496837189482
+                }
+              }
+            },
+            "user_top_one_hits": 451,
+            "user_top_one_hit_rate": 0.04813233724653148,
+            "user_top_one_delta_from_rule": -0.0026680896478121665,
+            "user_top_one_delta_ci95": [
+              -0.00768409818569904,
+              0.00224119530416222
+            ]
+          },
+          "stacking": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.04207567674814366,
+                "roc_auc": 0.8454128730186721,
+                "brier": 0.0049736346865816156,
+                "log_loss": 0.028119220603103467,
+                "mean_probability": 0.002340182932124386,
+                "positive_rate": 0.005068453771245823,
+                "ece10": 0.002728270839121399,
+                "top_1_percent": {
+                  "budget": 11132,
+                  "hits_expected_over_ties": 825.0,
+                  "precision": 0.0741106719367589,
+                  "recall": 0.14622474299893654,
+                  "mean_probability": 0.03832529213829807,
+                  "calibration_gap": -0.035785379798460824
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.04207567674814366,
+                "roc_auc": 0.8454128730186721,
+                "brier": 0.004974753300119985,
+                "log_loss": 0.028330750117048848,
+                "mean_probability": 0.002170218930712634,
+                "positive_rate": 0.005068453771245823,
+                "ece10": 0.0028982348405332007,
+                "top_1_percent": {
+                  "budget": 11132,
+                  "hits_expected_over_ties": 825.0,
+                  "precision": 0.0741106719367589,
+                  "recall": 0.14622474299893654,
+                  "mean_probability": 0.039080629979637134,
+                  "calibration_gap": -0.03503004195712176
+                }
+              }
+            },
+            "user_top_one_hits": 432,
+            "user_top_one_hit_rate": 0.04610458911419424,
+            "user_top_one_delta_from_rule": -0.004695837780149413,
+            "user_top_one_delta_ci95": [
+              -0.0096051227321238,
+              0.00021344717182497332
+            ]
+          }
+        }
+      },
+      {
+        "cutoff": "2025-12-11",
+        "label_end_exclusive": "2025-12-18",
+        "rows": 1117246,
+        "users": 9388,
+        "positives": 6196,
+        "positive_rate": 0.005545779532887117,
+        "latest_history_event": "2025-12-10T23:00:00",
+        "first_purchase_counts": {
+          "2025-12-11": 850,
+          "2025-12-12": 4011,
+          "2025-12-13": 377,
+          "2025-12-14": 252,
+          "2025-12-15": 286,
+          "2025-12-16": 251,
+          "2025-12-17": 169
+        },
+        "history_rule_hits": 516,
+        "history_rule_hit_rate": 0.05496378355347252,
+        "models": {
+          "natural": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.029033498727100742,
+                "roc_auc": 0.764270921916522,
+                "brier": 0.005502420114337476,
+                "log_loss": 0.03290184882471709,
+                "mean_probability": 0.002610054329465075,
+                "positive_rate": 0.005545779532887117,
+                "ece10": 0.0030024148455437493,
+                "top_1_percent": {
+                  "budget": 11173,
+                  "hits_expected_over_ties": 694.0,
+                  "precision": 0.062114024881410546,
+                  "recall": 0.11200774693350549,
+                  "mean_probability": 0.037603062940138786,
+                  "calibration_gap": -0.02451096194127176
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.029033498727100742,
+                "roc_auc": 0.764270921916522,
+                "brier": 0.005504459649047979,
+                "log_loss": 0.03345182646487192,
+                "mean_probability": 0.002207213100231938,
+                "positive_rate": 0.005545779532887117,
+                "ece10": 0.003386683808739538,
+                "top_1_percent": {
+                  "budget": 11173,
+                  "hits_expected_over_ties": 694.0,
+                  "precision": 0.062114024881410546,
+                  "recall": 0.11200774693350549,
+                  "mean_probability": 0.029353564712084848,
+                  "calibration_gap": -0.0327604601693257
+                }
+              }
+            },
+            "user_top_one_hits": 395,
+            "user_top_one_hit_rate": 0.04207498934810396,
+            "user_top_one_delta_from_rule": -0.012888794205368556,
+            "user_top_one_delta_ci95": [
+              -0.017897848317000427,
+              -0.007988922028121006
+            ]
+          },
+          "xgboost_tuned": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.0485502867744005,
+                "roc_auc": 0.8498853548872238,
+                "brier": 0.005427765064418159,
+                "log_loss": 0.030194029310375615,
+                "mean_probability": 0.002490576202903488,
+                "positive_rate": 0.005545779532887117,
+                "ece10": 0.0030552033299836292,
+                "top_1_percent": {
+                  "budget": 11173,
+                  "hits_expected_over_ties": 923.0,
+                  "precision": 0.08260986306274054,
+                  "recall": 0.1489670755326017,
+                  "mean_probability": 0.04351931327554999,
+                  "calibration_gap": -0.03909054978719055
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.0485502867744005,
+                "roc_auc": 0.8498853548872238,
+                "brier": 0.005437525062624422,
+                "log_loss": 0.030722956965154414,
+                "mean_probability": 0.002120615496466581,
+                "positive_rate": 0.005545779532887117,
+                "ece10": 0.0034251640364205585,
+                "top_1_percent": {
+                  "budget": 11173,
+                  "hits_expected_over_ties": 923.0,
+                  "precision": 0.08260986306274054,
+                  "recall": 0.1489670755326017,
+                  "mean_probability": 0.03933359653575934,
+                  "calibration_gap": -0.0432762665269812
+                }
+              }
+            },
+            "user_top_one_hits": 488,
+            "user_top_one_hit_rate": 0.05198125266297401,
+            "user_top_one_delta_from_rule": -0.002982530890498509,
+            "user_top_one_delta_ci95": [
+              -0.007882403067746058,
+              0.0021303792074989347
+            ]
+          },
+          "lightgbm_tuned": {
+            "preferred": "sigmoid",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.048148422496208515,
+                "roc_auc": 0.8497715189619484,
+                "brier": 0.005658429410628283,
+                "log_loss": 0.03282671499721099,
+                "mean_probability": 0.014705375671717105,
+                "positive_rate": 0.005545779532887117,
+                "ece10": 0.009159596138830028,
+                "top_1_percent": {
+                  "budget": 11173,
+                  "hits_expected_over_ties": 901.0,
+                  "precision": 0.08064083057370447,
+                  "recall": 0.14541639767591996,
+                  "mean_probability": 0.18668668274125821,
+                  "calibration_gap": 0.10604585216755374
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.048148422496208515,
+                "roc_auc": 0.8497715189619484,
+                "brier": 0.005436082903168964,
+                "log_loss": 0.03071461094353842,
+                "mean_probability": 0.0021455728326220695,
+                "positive_rate": 0.005545779532887117,
+                "ece10": 0.0034002067002650168,
+                "top_1_percent": {
+                  "budget": 11173,
+                  "hits_expected_over_ties": 901.0,
+                  "precision": 0.08064083057370447,
+                  "recall": 0.14541639767591996,
+                  "mean_probability": 0.040528415310516125,
+                  "calibration_gap": -0.040112415263188345
+                }
+              }
+            },
+            "user_top_one_hits": 476,
+            "user_top_one_hit_rate": 0.05070302513847465,
+            "user_top_one_delta_from_rule": -0.004260758414997869,
+            "user_top_one_delta_ci95": [
+              -0.009160630592245419,
+              0.0009586706433745207
+            ]
+          },
+          "stacking": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.048392426951184155,
+                "roc_auc": 0.8499353265914454,
+                "brier": 0.005436888472606931,
+                "log_loss": 0.03046329384668811,
+                "mean_probability": 0.0022879146724563318,
+                "positive_rate": 0.005545779532887117,
+                "ece10": 0.0032578648604307896,
+                "top_1_percent": {
+                  "budget": 11173,
+                  "hits_expected_over_ties": 917.0,
+                  "precision": 0.08207285420209433,
+                  "recall": 0.14799870884441574,
+                  "mean_probability": 0.03803877821959042,
+                  "calibration_gap": -0.04403407598250391
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.048392426951184155,
+                "roc_auc": 0.8499353265914454,
+                "brier": 0.005438030607408356,
+                "log_loss": 0.030712513253159428,
+                "mean_probability": 0.0021211642726036233,
+                "positive_rate": 0.005545779532887117,
+                "ece10": 0.0034246152602835003,
+                "top_1_percent": {
+                  "budget": 11173,
+                  "hits_expected_over_ties": 917.0,
+                  "precision": 0.08207285420209433,
+                  "recall": 0.14799870884441574,
+                  "mean_probability": 0.038770267240826,
+                  "calibration_gap": -0.043302586961268326
+                }
+              }
+            },
+            "user_top_one_hits": 483,
+            "user_top_one_hit_rate": 0.05144865786109928,
+            "user_top_one_delta_from_rule": -0.0035151256923732425,
+            "user_top_one_delta_ci95": [
+              -0.008414997869620792,
+              0.001706966340008507
+            ]
+          }
+        }
+      },
+      {
+        "cutoff": "2025-12-12",
+        "label_end_exclusive": "2025-12-19",
+        "rows": 1145910,
+        "users": 9410,
+        "positives": 7781,
+        "positive_rate": 0.006790236580534248,
+        "latest_history_event": "2025-12-11T23:00:00",
+        "first_purchase_counts": {
+          "2025-12-12": 5972,
+          "2025-12-13": 471,
+          "2025-12-14": 323,
+          "2025-12-15": 336,
+          "2025-12-16": 293,
+          "2025-12-17": 202,
+          "2025-12-18": 184
+        },
+        "history_rule_hits": 734,
+        "history_rule_hit_rate": 0.07800212539851221,
+        "models": {
+          "natural": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.03862908693902121,
+                "roc_auc": 0.7792360446077203,
+                "brier": 0.006719915794469137,
+                "log_loss": 0.03930706893900397,
+                "mean_probability": 0.002644379820847785,
+                "positive_rate": 0.006790236580534248,
+                "ece10": 0.0042313340137078385,
+                "top_1_percent": {
+                  "budget": 11460,
+                  "hits_expected_over_ties": 894.0,
+                  "precision": 0.07801047120418848,
+                  "recall": 0.11489525767896157,
+                  "mean_probability": 0.03886295091685876,
+                  "calibration_gap": -0.03914752028732972
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.03862908693902121,
+                "roc_auc": 0.7792360446077203,
+                "brier": 0.006727025800111666,
+                "log_loss": 0.04008290912151851,
+                "mean_probability": 0.002234510745587817,
+                "positive_rate": 0.006790236580534248,
+                "ece10": 0.004622580892415523,
+                "top_1_percent": {
+                  "budget": 11460,
+                  "hits_expected_over_ties": 894.0,
+                  "precision": 0.07801047120418848,
+                  "recall": 0.11489525767896157,
+                  "mean_probability": 0.030318467985068258,
+                  "calibration_gap": -0.047692003219120226
+                }
+              }
+            },
+            "user_top_one_hits": 485,
+            "user_top_one_hit_rate": 0.05154091392136025,
+            "user_top_one_delta_from_rule": -0.026461211477151966,
+            "user_top_one_delta_ci95": [
+              -0.032412327311370885,
+              -0.020722635494155154
+            ]
+          },
+          "xgboost_tuned": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.06550609986951436,
+                "roc_auc": 0.8674914153533075,
+                "brier": 0.006621636708613919,
+                "log_loss": 0.03557546426692196,
+                "mean_probability": 0.0025216076818953812,
+                "positive_rate": 0.006790236580534248,
+                "ece10": 0.004268628898638866,
+                "top_1_percent": {
+                  "budget": 11460,
+                  "hits_expected_over_ties": 1250.0,
+                  "precision": 0.10907504363001745,
+                  "recall": 0.16064773165402904,
+                  "mean_probability": 0.045770134190243734,
+                  "calibration_gap": -0.06330490943977371
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.06550609986951436,
+                "roc_auc": 0.8674914153533075,
+                "brier": 0.006636609514476804,
+                "log_loss": 0.03628062730762429,
+                "mean_probability": 0.002150217779009292,
+                "positive_rate": 0.006790236580534248,
+                "ece10": 0.004640018801524955,
+                "top_1_percent": {
+                  "budget": 11460,
+                  "hits_expected_over_ties": 1250.0,
+                  "precision": 0.10907504363001745,
+                  "recall": 0.16064773165402904,
+                  "mean_probability": 0.0414484585752794,
+                  "calibration_gap": -0.06762658505473805
+                }
+              }
+            },
+            "user_top_one_hits": 626,
+            "user_top_one_hit_rate": 0.06652497343251859,
+            "user_top_one_delta_from_rule": -0.011477151965993623,
+            "user_top_one_delta_ci95": [
+              -0.017215727948990435,
+              -0.005738575982996812
+            ]
+          },
+          "lightgbm_tuned": {
+            "preferred": "sigmoid",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.06716347927273095,
+                "roc_auc": 0.8674155592042923,
+                "brier": 0.006687770752271683,
+                "log_loss": 0.03610574528832661,
+                "mean_probability": 0.014854493409983953,
+                "positive_rate": 0.006790236580534248,
+                "ece10": 0.008064256829449746,
+                "top_1_percent": {
+                  "budget": 11460,
+                  "hits_expected_over_ties": 1311.0,
+                  "precision": 0.11439790575916231,
+                  "recall": 0.16848734095874565,
+                  "mean_probability": 0.193998506323155,
+                  "calibration_gap": 0.07960060056399268
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.06716347927273095,
+                "roc_auc": 0.8674155592042923,
+                "brier": 0.006630286154745479,
+                "log_loss": 0.03618301992210547,
+                "mean_probability": 0.002186347557663582,
+                "positive_rate": 0.006790236580534248,
+                "ece10": 0.004603889022870672,
+                "top_1_percent": {
+                  "budget": 11460,
+                  "hits_expected_over_ties": 1311.0,
+                  "precision": 0.11439790575916231,
+                  "recall": 0.16848734095874565,
+                  "mean_probability": 0.04284301476401939,
+                  "calibration_gap": -0.07155489099514292
+                }
+              }
+            },
+            "user_top_one_hits": 639,
+            "user_top_one_hit_rate": 0.06790648246546227,
+            "user_top_one_delta_from_rule": -0.010095642933049946,
+            "user_top_one_delta_ci95": [
+              -0.01604941551540914,
+              -0.004357066950053135
+            ]
+          },
+          "stacking": {
+            "preferred": "raw",
+            "probability_metrics": {
+              "raw": {
+                "average_precision": 0.06562313467371385,
+                "roc_auc": 0.8677441445943204,
+                "brier": 0.006635610557155703,
+                "log_loss": 0.03594371176594567,
+                "mean_probability": 0.0023175601036391916,
+                "positive_rate": 0.006790236580534248,
+                "ece10": 0.004472676476895055,
+                "top_1_percent": {
+                  "budget": 11460,
+                  "hits_expected_over_ties": 1284.0,
+                  "precision": 0.11204188481675392,
+                  "recall": 0.16501734995501863,
+                  "mean_probability": 0.039994145486805764,
+                  "calibration_gap": -0.07204773932994815
+                }
+              },
+              "sigmoid": {
+                "average_precision": 0.06562313467371385,
+                "roc_auc": 0.8677441445943204,
+                "brier": 0.006636874724785109,
+                "log_loss": 0.036246096287113644,
+                "mean_probability": 0.002153574569094209,
+                "positive_rate": 0.006790236580534248,
+                "ece10": 0.004636662011440049,
+                "top_1_percent": {
+                  "budget": 11460,
+                  "hits_expected_over_ties": 1284.0,
+                  "precision": 0.11204188481675392,
+                  "recall": 0.16501734995501863,
+                  "mean_probability": 0.0408701093321705,
+                  "calibration_gap": -0.07117177548458342
+                }
+              }
+            },
+            "user_top_one_hits": 632,
+            "user_top_one_hit_rate": 0.0671625929861849,
+            "user_top_one_delta_from_rule": -0.010839532412327312,
+            "user_top_one_delta_ci95": [
+              -0.01668703506907545,
+              -0.0052072263549415515
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "class_weight_review": {
+    "winner": "natural",
+    "candidates": [
+      "weight_2x",
+      "weight_4x",
+      "weight_8x"
+    ],
+    "rule": "Replace 1x only if paired one-sided AP lower bound > 0 (alpha 0.05/3) with no higher Brier or lower top-1% precision.",
+    "paired_vs_natural": {
+      "natural": {
+        "ap_delta": 0.0,
+        "ap_lo": 0.0,
+        "ap_hi": 0.0,
+        "ap_lower_three_challenges": 0.0,
+        "brier_delta": 0.0,
+        "brier_lo": 0.0,
+        "brier_hi": 0.0
+      },
+      "weight_2x": {
+        "ap_delta": 9.692359214106584e-05,
+        "ap_lo": 1.16455943007313e-05,
+        "ap_hi": 0.0002166936305876463,
+        "ap_lower_three_challenges": 4.204384517156988e-06,
+        "brier_delta": 4.4539486433803545e-07,
+        "brier_lo": -2.789614578507121e-07,
+        "brier_hi": 1.3643993861762342e-06
+      },
+      "weight_4x": {
+        "ap_delta": 0.0001857955591377438,
+        "ap_lo": 5.883285834453835e-05,
+        "ap_hi": 0.0003761840857287354,
+        "ap_lower_three_challenges": 5.304230424348491e-05,
+        "brier_delta": 5.629941449415617e-07,
+        "brier_lo": -6.251051531032999e-07,
+        "brier_hi": 2.2301326119001117e-06
+      },
+      "weight_8x": {
+        "ap_delta": 0.0002848310841544622,
+        "ap_lo": 0.00010679572041347347,
+        "ap_hi": 0.0005649356767319431,
+        "ap_lower_three_challenges": 8.75456629462578e-05,
+        "brier_delta": 1.0985983046512732e-06,
+        "brier_lo": -6.768230198555625e-07,
+        "brier_hi": 3.6733582751816367e-06
+      }
+    },
+    "validation_sha256": "c0ec003f4b68357fe37dac1dffb717f0ef210771a225d80489faa98b62ddb529"
+  }
+}

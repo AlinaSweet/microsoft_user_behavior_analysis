@@ -4,10 +4,10 @@
 
 ## 安装与示例
 
-使用 64 位 Python 3.12，在仓库根目录激活虚拟环境。macOS 的 OpenMP 与支持的平台见[安装说明](../reproduction.md)。
+使用 64 位 Python 3.12，在仓库根目录激活虚拟环境。轻量环境使用 [API 锁定清单](../../requirements-api.txt)，适合复用 CSV 接入、七日样本、训练和预测。全量研究流程的安装方式见[复现说明](../reproduction.md)。
 
 ```text
-python -m pip install --no-deps -r requirements.txt
+python -m pip install --no-deps -r requirements-api.txt
 python -m pip install --no-deps --no-build-isolation .
 python examples/purchase_workflow.py
 ```

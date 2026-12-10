@@ -1,0 +1,8 @@
+# Direct dependencies of the installed purchase prediction API.
+numpy>=2,<3
+pandas>=2.2,<4
+pyarrow>=16
+duckdb>=1.5,<2
+scikit-learn>=1.9,<2
+joblib>=1.6,<2
+threadpoolctl>=3.7,<4
