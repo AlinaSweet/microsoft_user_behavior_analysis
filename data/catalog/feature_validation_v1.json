@@ -603,18 +603,13 @@
   "phase_reports": [
     {
       "path": "outputs/reports/feature_validation_20261114/README.md",
-      "bytes": 6173,
-      "sha256": "ec4187119fe8a5ee926dac7b1d20d9f758797d9ebedf466ac2ae5eefa0108087"
+      "bytes": 6129,
+      "sha256": "5df987d2aa3cf451712b6805f4dc172cb412b2f6d6e719fe9c2242e997df201e"
     },
     {
       "path": "outputs/reports/feature_validation_20261114/audit.json",
       "bytes": 1172,
       "sha256": "34f2acd741e8793a193478e61b7f2d49190c88e5d50eaed5e94c64e5d388e4a9"
-    },
-    {
-      "path": "outputs/reports/feature_validation_20261114/code_review.md",
-      "bytes": 1608,
-      "sha256": "35fc5750aaa1f612d673dd38c6942bf1b7a22d5d25c0c6ab3da79a8698b58593"
     },
     {
       "path": "outputs/reports/feature_validation_20261114/experiments.json",

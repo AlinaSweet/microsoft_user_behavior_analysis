@@ -20,7 +20,6 @@
 - database_audit.json：682,940个用户小时的10项指标逐值比对原始CSV独立参考结果，全部一致。
 - sql_analysis.json：全部查询的SQL/结果指纹、行数、预览、耗时和控制指标。
 - quality.json：79项测试及全部格式、类型、pylint检查通过。
-- 第一阶段接入后完整回归在 ../stage1_review_20261024_04/audit.json，状态passed。
 
 核心第三范式表与派生分析表分开说明，详见 ../../../docs/sqlite_analysis.md。
 源记录序号不代表真实同小时顺序；小时序列不构造并列行为先后。
@@ -50,7 +49,7 @@ item_repurchase及user_sequences完整数据保留在本地。
 ## 远程交付
 
 2026-10-25核验：实现提交6ee9f66已同步到功能分支、dev、main，三次Quality均通过。
-分支完整提交号、CI链接和构建代码指纹对应关系见[交付记录](cloud_delivery.json)。
+该阶段原始 CI 记录可从 Git 提交 `e8037a7` 对应目录查阅。
 该记录核验实现提交；随后仅发布回执与导航更新的文档提交，其CI另行在GitHub检查。
 
 ## 下一项

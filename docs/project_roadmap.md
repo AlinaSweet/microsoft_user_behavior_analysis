@@ -23,13 +23,13 @@
 | s4_03 | 复盘总结 | 完成，问题处理、剩余边界与优先级逐项登记 | [全流程复盘](stage4/retrospective.md) |
 | s4_04 | 提交与展示 | v1.0.0 版本交付及公开异步演示 | [版本与路线](stage4/release.md) · [项目展示](https://alinasweet.github.io/microsoft_user_behavior_analysis/delivery/) |
 
-2026-12-01 的[前三阶段复核](../outputs/reports/stage1_stage3_review_20261201/README.md)汇总 13 个任务的当前证据。2026-11-15 的[历史验收报告](../outputs/reports/stage1_stage2_review_20261114_01/completion_report.md)保留当日运行和未完成事项记录。
+本次复核按 17 项任务和[双看板九个模块](dashboard_acceptance.md)核对。报告与演示入口见[项目总报告](stage4/project_report.pdf)和[一页简报](stage4/project_brief.pdf)。
 
 ## 验收顺序
 
 每个小任务核对真实产物、输入指纹、结果和资源记录；第二阶段起回归上一完整阶段。
 代码按AGENTS.md检查，完成差异评审后让feature CI通过，再合入dev/main并核对各自CI。
-历史测量保留原值；重复报告移出Git的记录见[归档清单](archive_manifest.json)。
+历史测量保留原值。整理前记录统一保存在 Git 提交 `e8037a7`。
 
 ## 已接受的数据边界
 

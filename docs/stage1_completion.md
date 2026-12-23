@@ -33,4 +33,4 @@
 
 ## 编码规范整改补充
 
-后续依据编码规范完成分层重构、公共 API 类型与文档、配置和路径校验，检查扩展为 32 个独立场景。历史 11 项检查和资源测量是当时的记录，保留原值。当前整改详情见 docs/coding_standard_adoption.md，最终本地结果见 outputs/reports/coding_standard_compliance.json。
+后续依据编码规范完成分层重构、公共 API 类型与文档、配置和路径校验，检查扩展为 32 个独立场景。历史 11 项检查和资源测量是当时的记录，保留原值。当前整改详情见 docs/coding_standard_adoption.md，最终本地结果见 本地重新生成的 `.cache/quality/latest_report.json`。

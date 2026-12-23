@@ -82,25 +82,20 @@
     },
     {
       "path": "data/catalog/feature_validation_v1.json",
-      "bytes": 24226,
-      "sha256": "b2af2952ff2a729cc7a681b7d3c1a987d1ac74a3139004bef998f1e4a4dbe3d3"
+      "bytes": 24033,
+      "sha256": "9c7adbf6a7dbb8c94ad6afce5d1662a69f995227da16c6ac95f23a8eae2bd66f"
     }
   ],
   "report_artifacts": [
     {
       "path": "outputs/reports/stage2/README.md",
-      "bytes": 5705,
-      "sha256": "54e0e5ca6a8a9402c83e009f33041c02bb17d77b95260eaa74f831cc9cdf0dca"
+      "bytes": 5696,
+      "sha256": "ff2b3d19fec3d31bb13337a1d31a9c97eb60118c9cda9f5b71948820603cbed2"
     },
     {
       "path": "outputs/reports/stage2/audit.json",
       "bytes": 1090,
       "sha256": "7a597472726136f9dd63f4f4cb067f4ea316b50586ae9b2ab74068f09a150cfd"
-    },
-    {
-      "path": "outputs/reports/stage2/code_review.md",
-      "bytes": 1855,
-      "sha256": "16facb9d8cd77d31e62005c37dc1ecbf54ebc4b71b18e7795d1d6962b17c86e2"
     },
     {
       "path": "outputs/reports/stage2/dependency_audit.json",
@@ -149,8 +144,8 @@
     },
     {
       "path": "outputs/reports/stage2/feature_dictionary.xlsx",
-      "bytes": 65055,
-      "sha256": "2f5f0a2d6a950abbc1af25e3b51d2fea072b1400898bb1b150adfca01572e00e"
+      "bytes": 84511,
+      "sha256": "d25883cad08fa0296a570b8cb8f8bbe34f9f6cd265b664ec25ebedb2c2f0be6f"
     },
     {
       "path": "outputs/reports/stage2/figures/correlation_basic.csv",
@@ -399,8 +394,8 @@
     },
     {
       "path": "outputs/reports/stage2/requirements_matrix.md",
-      "bytes": 5214,
-      "sha256": "fc196efab8dcb60ac241e144b2d2c0f910a2702584f47ade226d4ad6b342c814"
+      "bytes": 5980,
+      "sha256": "7b139cd8a8ff5b3745edd3af1d57439bc18918f09ee5eb98dd0fc2a4d1022447"
     },
     {
       "path": "outputs/reports/stage2/run_state.json",
@@ -448,5 +443,5 @@
       "sha256": "95b4298a052e6f5a022d2d3cad51c937c703bb5b86cc308a4697738197d8264b"
     }
   ],
-  "remote_metadata_policy": "cloud_delivery.json is mutable verification metadata, deliberately outside frozen numerical artifact hashes."
+  "remote_metadata_policy": "CI metadata and process logs are available from the e8037a7 baseline. Only the current evidence is listed here."
 }

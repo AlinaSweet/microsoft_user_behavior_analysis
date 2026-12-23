@@ -91,7 +91,7 @@ flowchart TD
 | assets/eda/*.html/css/js | 控件、布局、图形和交互，不另算业务数据 |
 | service/stage2_dictionary.py、stage2_figures.py、stage2_reporting.py | 当前字典、分组图与统一结果报告 |
 
-旧版EDA生成器仍可复现基线；默认阅读入口已统一，旧报告从[归档](archive_manifest.json)或历史提交恢复。
+较早的过程日志和重复验收报告可以在 Git 提交 `e8037a7` 中按原路径查阅。
 
 模型评估看板的界面位于 `src/user_behavior_analysis/assets/model/`。已冻结的公开范围和报告位于 [3.5 目录](../outputs/reports/stage3_business_v1/README.md)，入口 `scripts/build_dashboard_site.py` 将两个看板写入 Git 忽略的 `_site`。
 

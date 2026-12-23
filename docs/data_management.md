@@ -63,7 +63,7 @@ Git忽略周报、教学目录、Office临时锁文件、R交互历史和文档�
 
 当前主要报告统一为outputs/reports/stage1与stage2，必要的生成基线与指纹依赖仍保留。
 旧看板、重复复核、重复字典、制作预览和过期进度文字已归档。
-[归档清单](archive_manifest.json)逐文件记录原路径、字节数、SHA-256和整理前Git提交。
+整理前快照见[原归档索引](https://github.com/AlinaSweet/microsoft_user_behavior_analysis/blob/e8037a7392f712357f8306b78adc171a2f82efc6/docs/archive_manifest.json)。
 可从所记录的 Git 提交按原相对路径取回。
 冻结EDA补充证据保存在data/summaries/eda_support_v1，给报告提供稳定输入，不作模型拟合数据。
 原始CSV、有效事件、SQLite、宽表、标签及历史模型均没有因清理而删除或改变。

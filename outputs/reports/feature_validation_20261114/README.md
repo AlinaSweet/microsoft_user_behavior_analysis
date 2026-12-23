@@ -96,7 +96,7 @@ SVD未知回退基础业务，图未知同样回退；组合模型两者均未�
 - experiments.json、metrics.csv：全量模型/人群指标、bootstrap与资源观察。
 - frozen_validation_choice.json：在读取测试结果之前登记的模型选择。
 - prediction_replay.json：全部概率由系数直接重放的审计。
-- quality.json、code_review.md、source_manifest.json：规范、评审和版本证据。
+- quality.json、source_manifest.json：规范和版本证据。
 - 大型标签、样本、模型和预测位于data/processed，不上传Git。
 
 方法与命令见[特征验证方法](../../../docs/feature_validation.md)。

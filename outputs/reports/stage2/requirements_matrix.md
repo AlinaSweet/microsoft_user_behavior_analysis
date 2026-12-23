@@ -1,7 +1,7 @@
 # 第二阶段技术验收表
 
 依据[项目大纲](../../../docs/requirements/project_brief.pdf)、[看板设计](../../../docs/requirements/dashboard_outline.pdf)及已确认的数据口径，按第二阶段四部分登记。
-数值验收基线为2026-11-15，文档整理于2026-11-16。跨截点专项仍待补；2026-11-17已补齐看板展示细项及GitHub在线入口。
+数值验收基线为2026-11-15，文档整理于2026-11-16。后续已补充[跨截点稳定性](../stage2_stability_v1/README.md)及[双看板验收](../../../docs/dashboard_acceptance.md)。
 
 ## 2.1 SQLite数据库搭建与SQL基础分析
 
@@ -30,7 +30,7 @@
 | 标签粒度隔离 | 已完成：用户级目标仅用于独立EDA，不混入对级模型 | eda_mature_example.json；interactive_forward.py |
 | 缺失、常量与方差 | 已完成：训练期画像后筛选，低覆盖单独记录 | feature_validation_20261114/selection.json |
 | 分组互信息与相关性 | 已完成训练截点：基础/业务/序列/SVD/共现分别评价 | importance_rank.csv、selected_correlations.csv、figures/mi_*与correlation_* |
-| 跨截点、分用户群稳定性 | 部分完成：已有训练期分群诊断、跨截点覆盖和模型指标；同一套特征的完整稳定性专项待补 | training_group_diagnostics.json；supplementary_eda.json；综合报告D01 |
+| 跨截点、分用户群稳定性 | 已完成训练期分群诊断、跨截点覆盖和冻结特征稳定性复核 | [稳定性记录](../stage2_stability_v1/README.md) |
 | 业务特征保护 | 已完成：40个非恒定RF/漏斗字段保护；常量仍保留定义 | feature_decisions.csv；当前字典business_protected |
 | 目标编码、标准化与稀疏预嵌入 | 已完成：用户分组OOF高维类目编码、训练尺度及8维类别投影 | preprocessing.json；docs/stage2_preprocessing.md |
 | 训练期拟合防泄漏 | 已完成并注明边界：筛选/填充/编码/缩放/分解仅训练拟合；验证选择先冻结 | preprocessing.json；audit.json；编码边界测试 |

@@ -42,4 +42,4 @@
 
 框架要求的 setUp/tearDown、__main__、Git hook 文件名，以及真实包名/worker 地址等外部事实名称保留原样。所有业务数据转换另存新产物并记录规则，不覆盖原始数据。
 
-检查结果见 outputs/reports/coding_standard_compliance.json；原始数据校验及运行证据见 outputs/reports/coding_standard_data_validation.json。历史工程测量结果保留原记录。
+运行 `python scripts/reproduce.py verify` 查看当前检查结果。历史数据校验详见[核验记录](../outputs/reports/coding_standard_data_validation.json)。

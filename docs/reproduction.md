@@ -31,6 +31,27 @@ py -3.12 -m venv .venv
 仅重建两张在线看板和成果演示页时可以直接用 Python 3.12 运行 `python scripts/reproduce.py pages`。
 输出位于 `_site`，可用 `python -m http.server --bind 127.0.0.1 --directory _site 8000` 预览。
 
+## 只复现关键业务判断
+
+四窗回测只需 Python 3.12 和 API 加 XGBoost 的锁定依赖。脚本检查原始指纹并按冻结参数训练，分别核对全站前 1% 与每人一件的预算结果。测试和核算均不需要上传数据。
+
+```bash
+python -m pip install --no-deps -r requirements-decisions.txt
+python scripts/reproduce.py decisions --csv /path/to/user_behavior.csv
+```
+
+四个日期的规则命中数应为 435、476、516、734，XGBoost 对应 402、427、488、626。12 月 9 日全站前 1% 使用 11,174 个位置，748 对随后成交。
+
+## 受限环境与压力复核
+
+常规测试使用真实 Dask 进程和本地 HTTP。只有在本机禁止绑定回环端口时，可在命令前设置 `UBA_PORTABLE_TESTS=1`。检测到端口权限错误才会跳过对应测试，CI 不接受此降级。缓存按运行模式分隔。清洗阶段可用 `UBA_SERIAL_CLEANING=1` 改为逐块串行处理，仍保留校验与全局归并。
+
+```bash
+PYTHONPATH=src UBA_SERIAL_CLEANING=1 python scripts/stress_cleaning.py --csv /path/to/user_behavior.csv
+```
+
+压力脚本在临时目录连续写入九份已登记的 CSV，只保留一份表头，合计 110,312,154 条记录。检验流式读取、跨分区合并与输出一致性。重复数据不增加独立用户、商品和键的规模。预计需要额外的临时磁盘空间。
+
 ## 从原始 CSV 重建四阶段的计算结果
 
 团队提供 [数据清单](../data/catalog/user_behavior_raw.json) 对应的原始 CSV 后，可以重建全量结果。命令校验字节数和 SHA-256，再在独立的新目录克隆当前提交并复制原始 CSV。完整运行需要足够磁盘保存 SQLite、Parquet 和模型中间结果，建议预留至少 30 GB。

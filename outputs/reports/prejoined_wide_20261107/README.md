@@ -39,7 +39,6 @@
 | source_manifest.json | 运行所用源代码和配置指纹；baseline_commit为开始时已提交版本 |
 | quality.json | 119项测试与本地完整门禁 |
 | root_inventory.json | 根目录保留项及清理结果，无关文件为0 |
-| code_review.md | 本次连接、读取和失败行为的代码复核 |
 
 方法见[预拼接宽表](../../../docs/prejoined_features.md)，
 读取目录见[prejoined_wide_v1.json](../../../data/catalog/prejoined_wide_v1.json)，
@@ -52,4 +51,4 @@
 ## 云端实现检查点
 
 实现提交90992da的功能分支、dev与main均已核对一致，三次Quality成功。
-[云端记录](cloud_delivery.json)保留该实现检查点；随后的证据提交只登记本记录。
+该阶段原始 CI 记录可从 Git 提交 `e8037a7` 对应目录查阅。
