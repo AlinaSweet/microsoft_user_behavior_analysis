@@ -26,12 +26,20 @@ def _export_release(wheel: Path, documents: Path, destination: Path) -> None:
         staging.mkdir()
         names = (
             "project_report.pdf",
+            "project_brief.pdf",
+            "project_brief.docx",
             "project_briefing.pptx",
             "project_briefing.pdf",
             "technical_talk.pptx",
             "technical_talk.pdf",
         )
-        files = [wheel, *(documents / name for name in names)]
+        root = documents.parents[1]
+        files = [
+            wheel,
+            root / "outputs/reports/stage2/feature_dictionary.xlsx",
+            root / "requirements-api.txt",
+            *(documents / name for name in names),
+        ]
         checksums = []
         for source in sorted(files, key=lambda file: file.name):
             copied = shutil.copyfile(source, staging / source.name)
