@@ -7,7 +7,7 @@
 |---|---|---|---|
 | s1_01 | 工程化环境与版本管理 | 完成，持续回归 | [工程说明](stage1_completion.md)、[阶段验收](../outputs/reports/stage1/audit.json) |
 | s1_02 | 文献与技术栈储备 | 完成 | [研究目录](research/README.md)、阶段验收内研究检查 |
-| s1_03 | 全量加载、清洗与质量分析 | 现有数据规模完成；亿级压力验证待执行 | [清洗规则](cleaning_rules.md)、[重复值政策](duplicate_policy.md) |
+| s1_03 | 全量加载、清洗与质量分析 | 完成，含 1.10 亿行重复输入压力测试 | [清洗规则](cleaning_rules.md)、[重复值政策](duplicate_policy.md)、[实测结果](../outputs/reports/stage1/stress_cleaning.json) |
 | s1_04 | 压缩、Parquet与基础中间表 | 完成 | [预处理规则](preprocessing_rules.md)、[原始测量](../outputs/reports/stage1_step4/README.md) |
 | s2_01 | SQLite与SQL基础分析 | 完成 | [方法](sqlite_analysis.md)、[11项结果](../outputs/reports/stage2_step1_20261024/README.md) |
 | s2_02 | 全维度特征体系 | 完成 | [特征体系](feature_system.md)、[445 项定义与 16 个输入](../outputs/reports/stage2/feature_dictionary.xlsx)、四截点预拼接层 |

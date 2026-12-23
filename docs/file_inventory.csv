@@ -110,6 +110,7 @@ outputs/reports/duplicate_review_20261024/user_hour_distribution_table.png,位�
 outputs/reports/duplicate_review_20261024/user_hour_exact.csv,数据明细,每个精确客户小时次数的频数。,第一阶段,s1_03,1.3 数据加载与全流程清洗,冻结结果/验收证据,阶段参考/追溯入口,configs/cleaning.json;configs/duplicate_policy.json;data/catalog/user_behavior_raw.json
 outputs/reports/duplicate_review_20261024/verification.json,结构化记录,客户小时分布的全量控制、源记录抽核和文件未变证明。,第一阶段,s1_03,1.3 数据加载与全流程清洗,冻结结果/验收证据,阶段参考/追溯入口,configs/cleaning.json;configs/duplicate_policy.json;data/catalog/user_behavior_raw.json
 outputs/reports/stage1/predecessor_cleaning_audit.json,结构化记录,前序清洗的独立验收结果。,第一阶段,s1_03,1.3 数据加载与全流程清洗,冻结结果/验收证据,阶段参考/追溯入口,configs/cleaning.json;configs/duplicate_policy.json;data/catalog/user_behavior_raw.json
+outputs/reports/stage1/stress_cleaning.json,压力测量,记录重复输入压力测试及数据边界。,第一阶段,s1_03,1.3 数据加载与全流程清洗,持续使用,阶段参考/追溯入口,scripts/stress_cleaning.py
 outputs/reports/stage1_step3/README.md,说明文档,1.3 数据加载与全流程清洗的成果导航、结果说明和证据入口。,第一阶段,s1_03,1.3 数据加载与全流程清洗,含历史归并口径，结合当前政策阅读,阶段参考/追溯入口,configs/cleaning.json;configs/duplicate_policy.json;data/catalog/user_behavior_raw.json
 outputs/reports/stage1_step3/audit.json,结构化记录,验收结果、检查项及通过状态。,第一阶段,s1_03,1.3 数据加载与全流程清洗,含历史归并口径，结合当前政策阅读,阶段参考/追溯入口,configs/cleaning.json;configs/duplicate_policy.json;data/catalog/user_behavior_raw.json
 outputs/reports/stage1_step3/quality.json,结构化记录,当时运行的规范、测试与类型检查结果。,第一阶段,s1_03,1.3 数据加载与全流程清洗,含历史归并口径，结合当前政策阅读,阶段参考/追溯入口,configs/cleaning.json;configs/duplicate_policy.json;data/catalog/user_behavior_raw.json

@@ -1,0 +1,28 @@
+{
+  "scope": "Repeated CSV stress test. Unique keys remain unchanged.",
+  "source_sha256": "64c1436d3f984f813c12c730950d61cdc1892e8dbbb54e102911b182c2690072",
+  "copies": 9,
+  "input_bytes": 4430381386,
+  "partitions": 552,
+  "backend": "serial",
+  "chunk_rows": 200000,
+  "counts": {
+    "input_rows": 110312154,
+    "invalid_rows": 0,
+    "valid_before_deduplication": 110312154,
+    "duplicate_rows_removed": 104098775,
+    "conflicting_rows_quarantined": 0,
+    "conflicting_keys": 0,
+    "clean_rows": 6213379,
+    "reconciled": true
+  },
+  "export_matches": true,
+  "memory": {
+    "driver_peak_rss_bytes": 352665600,
+    "worker_peak_rss_bytes": 0,
+    "worker_restart_count": 0,
+    "sampling": "Sampled at chunk/stage boundaries and every 0.25 seconds while waiting for workers; brief peaks can be missed."
+  },
+  "cleaning_seconds": 1969.7062,
+  "status": "passed"
+}

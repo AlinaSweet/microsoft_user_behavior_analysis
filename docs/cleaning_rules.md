@@ -4,7 +4,7 @@
 正式特征位于features_raw_v2。统一入口见[current_datasets.json](../data/catalog/current_datasets.json)，
 方法见[全维度特征说明](feature_system.md)。本页下文保留历史版本的复现规则。
 
-处理用户提供的完整 CSV，按真实规模验收。项目文档中的“亿级”是设计场景，不表示已在本机执行一亿行。
+真实日志有 12,256,906 行。另用九份相同日志拼成 110,312,154 行，完成[重复输入压力测试](../outputs/reports/stage1/stress_cleaning.json)。这项测试检验分块读取和跨分区归并。独立用户与键数保持原有规模，无法据此推断一亿条不同事件下的内存需求。
 
 ## 当前版本说明
 

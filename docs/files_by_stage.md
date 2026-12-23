@@ -1,12 +1,12 @@
 # 按阶段查找文件
 
-当前分支包含 609 个版本文件。每个文件只列一次。查找导入关系和上游证据请使用[文件与依赖清单](file_inventory.csv)。[任务台账](project_roadmap.md)说明完成情况和适用边界。
+当前分支包含 610 个版本文件。每个文件只列一次。查找导入关系和上游证据请使用[文件与依赖清单](file_inventory.csv)。[任务台账](project_roadmap.md)说明完成情况和适用边界。
 
 | 阶段 | 任务 | 文件数 |
 | --- | --- | ---: |
 | 第一阶段 | [1.1 工程化环境与版本管理搭建](#s1_01) | 77 |
 | 第一阶段 | [1.2 领域文献调研与技术栈储备](#s1_02) | 10 |
-| 第一阶段 | [1.3 数据加载与全流程清洗](#s1_03) | 41 |
+| 第一阶段 | [1.3 数据加载与全流程清洗](#s1_03) | 42 |
 | 第一阶段 | [1.4 数据预处理与中间表构建](#s1_04) | 20 |
 | 第二阶段 | [2.1 SQLite数据库搭建与SQL基础分析](#s2_01) | 37 |
 | 第二阶段 | [2.2 全维度特征体系构建](#s2_02) | 56 |
@@ -151,6 +151,7 @@
 | [outputs/reports/duplicate_review_20261024/user_hour_exact.csv](../outputs/reports/duplicate_review_20261024/user_hour_exact.csv) | 每个精确客户小时次数的频数。 |
 | [outputs/reports/duplicate_review_20261024/verification.json](../outputs/reports/duplicate_review_20261024/verification.json) | 客户小时分布的全量控制、源记录抽核和文件未变证明。 |
 | [outputs/reports/stage1/predecessor_cleaning_audit.json](../outputs/reports/stage1/predecessor_cleaning_audit.json) | 前序清洗的独立验收结果。 |
+| [outputs/reports/stage1/stress_cleaning.json](../outputs/reports/stage1/stress_cleaning.json) | 记录重复输入压力测试及数据边界。 |
 | [outputs/reports/stage1_step3/README.md](../outputs/reports/stage1_step3/README.md) | 1.3 数据加载与全流程清洗的成果导航、结果说明和证据入口。 |
 | [outputs/reports/stage1_step3/audit.json](../outputs/reports/stage1_step3/audit.json) | 验收结果、检查项及通过状态。 |
 | [outputs/reports/stage1_step3/quality.json](../outputs/reports/stage1_step3/quality.json) | 当时运行的规范、测试与类型检查结果。 |

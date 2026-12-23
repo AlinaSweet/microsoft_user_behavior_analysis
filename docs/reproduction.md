@@ -52,7 +52,9 @@ python scripts/reproduce.py decisions --csv /path/to/user_behavior.csv
 PYTHONPATH=src UBA_SERIAL_CLEANING=1 python scripts/stress_cleaning.py --csv /path/to/user_behavior.csv
 ```
 
-压力脚本在临时目录连续写入九份已登记的 CSV，只保留一份表头，合计 110,312,154 条记录。检验流式读取、跨分区合并与输出一致性。重复数据不增加独立用户、商品和键的规模。预计需要额外的临时磁盘空间。
+压力脚本在临时目录连续写入九份已登记的 CSV，只保留一份表头，合计 110,312,154 条记录。检验流式读取、跨分区合并与输出一致性。重复数据不增加独立用户、商品和键的规模。请为临时副本、分块结果和 SQLite 留出磁盘空间。
+
+**本次实测**　串行校验 552 个分块，每块最多 200,000 条。清洗及校验共用时 1,969.7 秒，主进程按阶段采样的最高常驻内存为 336.3 MiB，短时峰值可能更高。按历史四元组规则归并后保留 6,213,379 个键，输出逐值一致。没有无效行或冲突键。[测量记录](../outputs/reports/stage1/stress_cleaning.json) 不含输入构造耗时。下游真实业务分析仍使用全部 12,256,906 条有效记录。
 
 ## 从原始 CSV 重建四阶段的计算结果
 

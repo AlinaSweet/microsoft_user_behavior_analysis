@@ -10,6 +10,7 @@
 | 哪些变量参与预测？ | [Excel 工作簿](../../outputs/reports/stage2/feature_dictionary.xlsx) 收录 445 项定义和 16 个正式输入。测试逐格比对重建结果，另查模板列和输入顺序。 |
 | 如何重看分析？ | [行为看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/) 提供 17 组已计算范围。[模型看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/) 提供 45 种人群与类目组合。两页也支持[离线阅读](../reproduction.md)。 |
 | 如何核实关键数字？ | 用登记的 CSV 运行四窗回测，或只安装接口运行合成数据示例。[复现步骤](../reproduction.md) 列出所需数据、依赖和预期结果。 |
+| 能处理多少输入？ | [清洗实测](../../outputs/reports/stage1/stress_cleaning.json) 的 110,312,154 行由同一文件重复九次得到。归并后的键数和导出值通过核验。独立键数增长的场景还需另测。 |
 | 去哪里查历史过程材料？ | 37 份已被替代的过程文件可在 [整理前的版本](https://github.com/AlinaSweet/microsoft_user_behavior_analysis/tree/e8037a7392f712357f8306b78adc171a2f82efc6) 查阅。保留的原始测量见[报告索引](../../outputs/reports/README.md)。 |
 
 使用 Python 3.12 和完整开发依赖。在干净克隆中执行以下命令，可校验依赖、运行测试并打包当前成果，输出目录和 ZIP 文件须为新路径。
