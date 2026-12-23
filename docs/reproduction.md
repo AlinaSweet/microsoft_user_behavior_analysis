@@ -72,6 +72,8 @@ python scripts/reproduce.py full --csv "原始 user_behavior.csv 的路径" --de
 
 重建随后复核 3.1 不平衡策略与滚动排序，并从同一份原始 CSV 独立重训第四阶段的可安装自然基线。`outputs/reproduction/stage4_api_replay.json` 给出三套成熟样本逐键比对、测试概率与决策差异，以及最后无标签截点的评分行数。演示材料随版本分发，可在 `_site/delivery/` 浏览。[接口与独立安装示例](stage4/purchase_api.md) · [冻结重放结果](../outputs/reports/stage4_v1/api_replay.json)
 
+**逐项比对**　先检查样本键、标签、特征和筛选状态，再比较指标。第二阶段分批逻辑回归从 1.0.1 起固定每个分区内的行序。归档的实验指标保留原始值，重训不保证与旧版完全相同，详见[训练顺序与复算差异](feature_validation.md)。
+
 ## 离线看板与时段复核
 
 运行 `python scripts/reproduce.py offline --output dashboards.zip`。解压整个文件夹后双击 `index.html`，无需本地端口。数据来自与 Pages 相同的已核验汇总。离线版保留 17 个行为视图和 45 个模型范围，自由查询原始数据仍需本地服务。

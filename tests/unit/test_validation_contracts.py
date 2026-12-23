@@ -2,11 +2,17 @@
 
 import copy
 import json
+import tempfile
 import unittest
+from dataclasses import replace
+from pathlib import Path
 from unittest.mock import patch
+
+import duckdb
 
 from user_behavior_analysis.common.constants import PROJECT_ROOT
 from user_behavior_analysis.dao.validation_repository import load_validation_settings
+from user_behavior_analysis.service.sample_pipeline import _export_samples
 from user_behavior_analysis.service.sample_pipeline import _verified_inputs
 from user_behavior_analysis.service.validation_groups import business_protected
 from user_behavior_analysis.service.validation_groups import feature_group
@@ -20,6 +26,43 @@ class ValidationContractTests(unittest.TestCase):
         self.configuration = json.loads(
             (PROJECT_ROOT / "configs/feature_validation.json").read_text()
         )
+
+    def test_training_samples_have_canonical_order(self) -> None:
+        """Keep shuffled input joins from changing seeded training batches."""
+        # Arrange
+        settings = load_validation_settings(
+            PROJECT_ROOT / "configs/feature_validation.json"
+        )
+        with (
+            tempfile.TemporaryDirectory(dir=PROJECT_ROOT) as temp,
+            duckdb.connect() as db,
+        ):
+            source = Path(temp) / "wide.parquet"
+            db.execute("SET preserve_insertion_order = false")
+            db.sql(
+                "SELECT 7 AS as_of_time,* FROM (VALUES (9,3),(1,4),(1,2)) "
+                + "AS items(user_id,item_id)"
+            ).write_parquet(str(source))
+            db.read_parquet(str(source)).create_view("inputs")
+            db.execute(
+                "CREATE VIEW targets AS SELECT *, item_id = 3 AS target, "
+                + "true AS target_available,7 AS label_start,14 AS label_end_exclusive "
+                + "FROM inputs"
+            )
+            snapshot = {
+                "anchor": "2025-11-25",
+                "parts": [{"path": str(source)}],
+                "columns": ["as_of_time", "user_id", "item_id"],
+                "rows": 3,
+            }
+            # Act
+            parts = _export_samples(
+                db, replace(settings, sample_root=Path(temp)), snapshot
+            )
+            result = db.read_parquet(str(PROJECT_ROOT / parts[0]["path"]))
+            observed = result.project("user_id,item_id,target").fetchall()
+        # Assert
+        self.assertEqual(observed, [(1, 2, False), (1, 4, False), (9, 3, True)])
 
     def test_overlapping_label_windows_are_rejected(self) -> None:
         """A training label must mature before validation prediction time."""

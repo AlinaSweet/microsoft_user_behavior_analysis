@@ -73,6 +73,8 @@ def _export_samples(
     Raises:
         ValueError: Any joined value, key or row count differs.
     """
+    # A seeded within-batch permutation is reproducible only with fixed input rows.
+    connection.execute("SET preserve_insertion_order = true")
     output = []
     comparisons = " OR ".join(
         "s." + identifier(name) + " IS DISTINCT FROM w." + name
@@ -84,11 +86,10 @@ def _export_samples(
         )
         evidence = export_relation(
             connection,
-            (
-                "SELECT w.*,t.target,t.target_available,t.label_sta"
-                + "rt,t.label_end_exclusive "
-            )
-            + "FROM wide_part w LEFT JOIN targets t USING(as_of_time,user_id,item_id)",
+            "SELECT w.*,t.target,t.target_available,"
+            + "t.label_start,t.label_end_exclusive "
+            + "FROM wide_part w LEFT JOIN targets t USING(as_of_time,user_id,item_id) "
+            + "ORDER BY w.as_of_time,w.user_id,w.item_id",
             settings.sample_root / snapshot["anchor"] / (f"part_{index:02d}.parquet"),
             row_group_rows=8192,
         )
