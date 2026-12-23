@@ -319,6 +319,8 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("verify", help="Check a clean clone without the original CSV")
     commands.add_parser("pages", help="Rebuild the published dashboard with Python")
+    offline = commands.add_parser("offline", help="Create a ZIP for local browsing")
+    offline.add_argument("--output", type=Path, required=True)
     replay = commands.add_parser(
         "decisions", help="Refit and check four XGBoost windows"
     )
@@ -329,6 +331,10 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "verify":
         _verify()
+    elif args.command == "offline":
+        _python(
+            ROOT, "scripts/build_offline.py", "--output", str(args.output.absolute())
+        )
     elif args.command == "decisions":
         _python(ROOT, "scripts/replay_decisions.py", "--csv", str(args.csv.resolve()))
     elif args.command == "pages":

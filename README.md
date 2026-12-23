@@ -19,6 +19,10 @@
 
 使用 64 位 Python 3.12。以下命令在仓库根目录运行，无需安装第三方包。
 
+**离线阅读**　运行 `python3.12 scripts/reproduce.py offline --output dashboards.zip`，完整解压后打开 `index.html`。两个看板、报告和特征表都能在本机访问。
+
+**本地服务**　需要通过 HTTP 预览静态站点时运行以下命令。
+
 ```bash
 python3.12 scripts/reproduce.py pages
 python3.12 -m http.server 8000 --bind 127.0.0.1 --directory _site

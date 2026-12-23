@@ -68,6 +68,12 @@ python scripts/reproduce.py full --csv "原始 user_behavior.csv 的路径" --de
 
 重建随后复核 3.1 不平衡策略与滚动排序，并从同一份原始 CSV 独立重训第四阶段的可安装自然基线。`outputs/reproduction/stage4_api_replay.json` 给出三套成熟样本逐键比对、测试概率与决策差异，以及最后无标签截点的评分行数。演示材料随版本分发，可在 `_site/delivery/` 浏览。[接口与独立安装示例](stage4/purchase_api.md) · [冻结重放结果](../outputs/reports/stage4_v1/api_replay.json)
 
+## 离线看板与时段复核
+
+运行 `python scripts/reproduce.py offline --output dashboards.zip`。解压整个文件夹后双击 `index.html`，无需本地端口。数据来自与 Pages 相同的已核验汇总。离线版保留 17 个行为视图和 45 个模型范围，自由查询原始数据仍需本地服务。
+
+重建完整历史事件后，在有原始 Parquet 的仓库运行 `PYTHONPATH=src python scripts/rebuild_hourly.py --output .cache/hourly.json`。脚本核对每个筛选的严格漏斗与全量统计。与 `outputs/reports/dashboard_publication_20261117/hourly.json` 比较，可以检查每个时段的分母、严格购买和同小时购买。
+
 ## 分阶段运行和复核
 
 以下工程脚本使用 Bash 包装器。若直接用 Python 调用各阶段脚本，请将 `PYTHONPATH` 指向当前仓库的 `src`。原始 CSV 可从 `data/raw/user_behavior.csv` 或 `USER_BEHAVIOR_CSV` 接入。

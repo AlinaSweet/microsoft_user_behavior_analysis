@@ -606,3 +606,4 @@ docs/stage4/technical_talk.pptx,技术分享,提供面向工程的可编辑七�
 docs/stage4/retrospective.md,复盘文档,梳理关键问题、处理证据、剩余边界与分优先级验收条件。,第四阶段,s4_03,4.3 项目复盘与总结,持续使用,阶段参考/追溯入口,docs/stage4/project_report.md
 docs/stage4/index.html,公开展示,发布项目汇报、技术演示及报告和复现入口。,第四阶段,s4_04,4.4 成果提交与展示,持续使用,阶段参考/追溯入口,docs/stage4/release.md
 docs/stage4/release.md,版本说明,记录 v1.0.0 的交付、两类受众的展示路线与验收依据。,第四阶段,s4_04,4.4 成果提交与展示,持续使用,阶段参考/追溯入口,docs/stage4/project_report.md
+scripts/build_offline.py,发布脚本,打包可从本地直接打开的看板与交付材料。,第四阶段,s4_04,4.4 成果提交与展示,持续使用,直接项目导入,src/user_behavior_analysis/common/constants.py;src/user_behavior_analysis/service/dashboard_publication.py
