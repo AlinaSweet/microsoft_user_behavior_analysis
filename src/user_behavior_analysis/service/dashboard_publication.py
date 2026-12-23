@@ -16,6 +16,8 @@ MODEL_REPORT = "outputs/reports/stage3_business_v1"
 DELIVERY_FILES = (
     "index.html",
     "project_report.pdf",
+    "project_brief.pdf",
+    "project_brief.docx",
     "project_briefing.pdf",
     "project_briefing.pptx",
     "technical_talk.pdf",
@@ -153,6 +155,97 @@ def _write_delivery(root: Path, delivery: Path) -> None:
     for filename in DELIVERY_FILES:
         source = _contained(root, "docs/stage4/" + filename)
         shutil.copyfile(source, delivery / filename)
+    dictionary = _contained(root, "outputs/reports/stage2/feature_dictionary.xlsx")
+    shutil.copyfile(dictionary, delivery / dictionary.name)
+
+
+def _hourly_views(root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
+    """Verify the hour-of-first-view sidecar before publishing its rates.
+
+    Args:
+        root: Checkout containing the saved views.
+        manifest: Metadata and digest for the full set of hourly results.
+
+    Returns:
+        First-view counts keyed by the associated snapshot fingerprint.
+
+    Raises:
+        ValueError: The file hash or registered set of views disagrees.
+    """
+    if "hourly_sha256" not in manifest:
+        return {}
+    raw = _contained(root, str(Path(MANIFEST).with_name("hourly.json"))).read_bytes()
+    rows: dict[str, Any] = json.loads(raw)
+    if hashlib.sha256(raw).hexdigest() != manifest["hourly_sha256"] or set(rows) != {
+        view["sha256"] for view in manifest["views"]
+    }:
+        raise ValueError("Hourly publication evidence changed")
+    return rows
+
+
+def _join_hours(funnel: dict[str, Any], rows: list[dict[str, int]]) -> None:
+    """Reconcile unique time bins with the stored full seven-day totals.
+
+    Args:
+        funnel: Destination funnel from a verified aggregate.
+        rows: Hourly pairs and purchases for this filter.
+
+    Raises:
+        ValueError: An hour is repeated, invalid, or totals do not match.
+    """
+    bins = {(row["weekday"], row["hour"]) for row in rows}
+    if len(bins) != len(rows) or any(
+        day not in range(7) or hour not in range(24) for day, hour in bins
+    ):
+        raise ValueError("Invalid or repeated hour")
+    if not all(0 <= r["buyers"] <= r["inclusive"] <= r["views"] for r in rows):
+        raise ValueError("Invalid hourly purchase count")
+    expected = {
+        "views": funnel["stage_counts"][0],
+        "buyers": funnel["pv_to_buy_strict"],
+        "inclusive": funnel["pv_to_buy_same_hour_candidates"],
+    }
+    if any(sum(r[k] for r in rows) != value for k, value in expected.items()):
+        raise ValueError("Hourly conversion counts disagree with the funnel")
+    funnel["by_hour"] = rows
+
+
+def _verify_snapshots(
+    root: Path, manifest: dict[str, Any], hours: dict[str, Any]
+) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+    """Check the daily, behavior and mature first-view populations.
+
+    Args:
+        root: Current repository.
+        manifest: Versioned list of public snapshots.
+        hours: Conversion cohorts by snapshot digest.
+
+    Returns:
+        Validated snapshot metadata and corresponding payloads.
+    """
+    verified = []
+    for view in manifest["views"]:
+        raw = _contained(root, view["path"]).read_bytes()
+        if len(raw) > 10 * 1024 * 1024:
+            raise ValueError("Split large public aggregates before publication")
+        if hashlib.sha256(raw).hexdigest() != view["sha256"]:
+            raise ValueError("Published snapshot fingerprint changed")
+        payload = json.loads(raw)
+        if payload["filters"] != view["filters"]:
+            raise ValueError("Published filters differ from snapshot metadata")
+        records = payload["overview"]["records"]
+        if (
+            any(
+                sum(row["records"] for row in payload[key]) != records
+                for key in ("daily", "behaviors")
+            )
+            or records != view["records"]
+        ):
+            raise ValueError("Published aggregates do not reconcile")
+        if "funnel" in payload:
+            _join_hours(payload["funnel"], hours[view["sha256"]])
+        verified.append((view, payload))
+    return verified
 
 
 def build_site(
@@ -174,26 +267,8 @@ def build_site(
     """
     root = root.resolve()
     manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
-    verified = []
-    for view in manifest["views"]:
-        raw = _contained(root, view["path"]).read_bytes()
-        if len(raw) > 10 * 1024 * 1024:
-            raise ValueError("Split large public aggregates before publication")
-        if hashlib.sha256(raw).hexdigest() != view["sha256"]:
-            raise ValueError("Published snapshot fingerprint changed")
-        payload = json.loads(raw)
-        if payload["filters"] != view["filters"]:
-            raise ValueError("Published filters differ from snapshot metadata")
-        records = payload["overview"]["records"]
-        if (
-            any(
-                sum(row["records"] for row in payload[key]) != records
-                for key in ("daily", "behaviors")
-            )
-            or records != view["records"]
-        ):
-            raise ValueError("Published aggregates do not reconcile")
-        verified.append((view, payload))
+    hours = _hourly_views(root, manifest)
+    verified = _verify_snapshots(root, manifest, hours)
     model = None
     if (root / MODEL_ASSETS).is_dir():
         model = _model_publication(root, model_report)

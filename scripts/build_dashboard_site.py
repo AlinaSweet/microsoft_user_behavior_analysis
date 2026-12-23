@@ -16,10 +16,9 @@ def main() -> None:
     parser.add_argument("--ranking-report", default=RANKING_REPORT)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
+    published = build_site(root, args.model_report, args.ranking_report)
     print(
-        json.dumps(
-            build_site(root, args.model_report, args.ranking_report), ensure_ascii=False
-        )
+        json.dumps({"views": len(published["views"]), "model": published.get("model")})
     )
 
 

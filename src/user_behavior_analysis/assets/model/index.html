@@ -18,6 +18,7 @@
     </div>
   </header>
   <main class="wrap">
+    <p class="note">12 月 9 日全站前 1% 中，XGBoost 命中 748 / 11,174 对。每人只选一件时，规则命中 435 人，模型命中 402 人。两种名额限制需分开评估。<a href="../delivery/project_report.pdf">阅读完整分析</a></p>
     <form id="controls" aria-label="筛选历史模型结果">
       <label>主要模型<select id="model"></select></label>
       <label>购买观察日期<select id="date"></select></label>
@@ -57,11 +58,11 @@
       <h2>分群表现与推荐质量</h2>
       <div class="chart-grid">
         <article><h3>候选内 Top-K</h3><div id="top"></div><p class="note" id="top-note"></p></article>
-        <article><h3>误报与漏报画像</h3><div id="errors"></div><div id="error-chart"></div><p class="note">图中数值为误报或漏报组相对全体均值的倍数。活跃度为截点前七天的用户原始记录数。加购和收藏为该候选对的不同四元组数。</p></article>
+        <article><h3>误报与漏报画像</h3><div id="errors"></div><div id="error-chart"></div><p class="note">图中数值为误报或漏报组相对全体均值的倍数。活跃度为截点前七天的用户原始记录数。加购和收藏按商品与小时去重。交互类目数先在用户七天历史中统计，再按候选对加权平均。</p></article>
         <article><h3>用户组对照</h3><div id="users"></div></article>
-        <article><h3>商品与类目对照</h3><div id="products"></div><h3 class="subheading">冷启动召回率</h3><div id="cold"></div></article>
+        <article><h3>商品与类目对照</h3><div id="products"></div><h3 class="subheading">冷启动对照 · AUC 与召回率</h3><div id="cold"></div></article>
       </div>
-      <p class="note">两张对照表读取所选模型的全窗分组结果。有明细的行可点击进入对应范围。</p>
+      <p class="note">分群表与冷启动图固定为完整测试周，跟随所选模型。新旧按训练期是否出现划分。有明细的行可点击进入对应范围。</p>
     </section>
     <section id="explain">
       <h2>模型解释</h2>

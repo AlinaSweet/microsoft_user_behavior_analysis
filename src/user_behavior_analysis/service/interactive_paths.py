@@ -5,6 +5,7 @@ from typing import Any
 import duckdb
 import pandas as pd
 
+from user_behavior_analysis.dao.dashboard_repository import aggregate_records
 from user_behavior_analysis.dao.feature_repository import require_result_row
 
 
@@ -68,30 +69,30 @@ def path_statistics(
             )
         ).fetchone()
     )
-    alternative = require_result_row(
-        connection.execute(
-            (
-                "SELECT COUNT(*) FILTER(WHERE strict_buy IS NO"
-                + "T NULL),COUNT(*) FILTER(WHERE tied_buy IS NOT"
-                + " NULL) "
-            )
-            + (
-                "FROM (SELECT p.*,MIN(f.event_time) FILTER(WHE"
-                + "RE f.event_time>p.pv) AS strict_buy,"
-            )
-            + (
-                "MIN(f.event_time) AS tied_buy FROM mature_pv "
-                + "p LEFT JOIN filtered f ON p.user_id=f.user_id"
-                + " "
-            )
-            + "AND p.item_id=f.item_id AND f.behavior_type=4 AND f.event_time>=p.pv "
-            + "AND f.event_time<p.pv+INTERVAL 7 DAY GROUP BY ALL)"
-        ).fetchone()
+    hourly = aggregate_records(
+        connection,
+        """
+        WITH paths AS (
+            SELECT p.user_id, p.item_id, p.pv,
+                   bool_or(f.event_time > p.pv) AS strict_buy,
+                   count(f.event_time) > 0 AS incl_ties
+            FROM mature_pv p LEFT JOIN filtered f
+              ON p.user_id=f.user_id AND p.item_id=f.item_id
+             AND f.behavior_type=4 AND f.event_time>=p.pv
+             AND f.event_time<p.pv+INTERVAL 7 DAY
+            GROUP BY p.user_id, p.item_id, p.pv
+        )
+        SELECT isodow(pv)-1 AS weekday, hour(pv) AS hour, count(*) AS views,
+               count(*) FILTER (WHERE strict_buy) AS buyers,
+               count(*) FILTER (WHERE incl_ties) AS inclusive
+        FROM paths GROUP BY weekday, hour ORDER BY weekday, hour
+        """,
     )
     return {
         "stage_counts": list(row or [0, 0, 0, 0]),
-        "pv_to_buy_strict": alternative[0] if alternative else 0,
-        "pv_to_buy_same_hour_candidates": alternative[1] if alternative else 0,
+        "pv_to_buy_strict": sum(item["buyers"] for item in hourly),
+        "pv_to_buy_same_hour_candidates": sum(item["inclusive"] for item in hourly),
+        "by_hour": hourly,
         "maturity_days": 7,
     }
 

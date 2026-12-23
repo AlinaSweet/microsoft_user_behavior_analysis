@@ -192,31 +192,37 @@ function render() {
   const {data,period,model,cohort,category} = state.current;
   const current = data[model][period], manifest=state.frame;
   const items = Object.entries(metricNames).map(([key, label]) => {
-    const card=element("div");
+    const card=element("a");
+    card.href="#"+({roc_auc:"roc",average_precision:"pr",accuracy:"confusion",log_loss:"calibration"}[key]||"sensitivity");
     card.append(element("span",label),element("strong",fmt(current[key])));
     return card;
   });
-  get("metrics").replaceChildren(...items);
+  const limit=element("a");
+  limit.href="#sensitivity";
+  limit.append(element("span","冻结阈值"),element("strong",fmt(current.threshold)));
+  get("metrics").replaceChildren(...items,limit);
   get("scope").textContent = [
     "预测截点 "+manifest.cutoff, "观察期 "+(period==="week" ? "完整七天" : period),
     manifest.cohorts[cohort],manifest.categories[category],
     fmt(current.rows)+" 条候选 · "+fmt(current.positives)+" 个购买正例"
   ].join(" / ");
-  get("frozen").textContent = "验证冻结阈值 "+fmt(current.threshold)+"。每日观察与分群沿用这个阈值。";
+  const best=current.sensitivity.filter(row=>row[3]!=null).sort((a,b)=>b[3]-a[3])[0];
+  get("frozen").textContent = "竖线为验证期冻结阈值 "+fmt(current.threshold)+"。"+
+    (best?"当前网格最高 F1 为 "+fmt(best[3])+"，对应阈值 "+fmt(best[0])+"。仅供敏感性分析，实际决策沿用验证阈值。":"正例不足，无法比较网格峰值。");
   const [tn,fp,fn,tp] = current.confusion;
   const pair = (value,total) => fmt(value)+"（"+pct(total ? value/total : null)+"）";
   table("confusion",["真实标签","预测未购买","预测购买"],[
     ["未购买",pair(tn,tn+fp),pair(fp,tn+fp)], ["购买",pair(fn,fn+tp),pair(tp,fn+tp)]
   ]);
   const errorRates = current.errors.filter(row=>row[1]>0);
-  const relative = [2,3,4].flatMap((column,i)=>errorRates.slice(1).filter(()=>errorRates[0][column]>0)
-    .map(row=>[row[0]+" · "+["活跃","加购","收藏"][i],row[column]/errorRates[0][column]]));
+  const relative = [2,3,4,5].flatMap((column,i)=>errorRates.slice(1).filter(()=>errorRates[0][column]>0)
+    .map(row=>[row[0]+" · "+["活跃","加购","收藏","交互类目"][i],row[column]/errorRates[0][column]]));
   if(relative.length) bars("error-chart",relative,false);
   else get("error-chart").replaceChildren();
   const cold = [manifest.segments[model].users,manifest.segments[model].products].flat()
-    .filter(row=>["训练未见用户","训练已见用户","训练未见商品"].includes(row.label) && row.recall != null);
-  bars("cold",cold.map(row=>[row.label+" · 召回率",row.recall]),false);
-  table("errors",["样本组","候选数","用户活跃记录","对级加购","对级收藏"],
+    .filter(row=>["训练未见用户","训练已见用户","训练未见商品","训练已见商品"].includes(row.label) && row.recall != null);
+  bars("cold",cold.flatMap(row=>[[row.label+" · AUC",row.roc_auc],[row.label+" · 召回率",row.recall]]).filter(row=>row[1]!=null),false);
+  table("errors",["样本组","候选数","用户活跃记录","对级加购","对级收藏","交互类目数"],
     current.errors.map(row => [row[0],...row.slice(1).map(fmt)]));
   table("comparison",["模型",...Object.values(metricNames),"冻结阈值"],Object.keys(data).map(key =>
     [manifest.models[key],...Object.keys(metricNames).map(field => fmt(data[key][period][field])),fmt(data[key][period].threshold)]));
@@ -338,6 +344,7 @@ async function initialize() {
   try {
     const manifest=state.frame=await fetchJson("dashboard.json");
     options("model",manifest.models);
+    get("model").value="xgboost_tuned";
     options("date",{week:"完整七天",...Object.fromEntries(manifest.dates.map(date=>[date,date]))});
     options("cohort",manifest.cohorts);
     options("category",manifest.categories);
@@ -357,8 +364,8 @@ async function initialize() {
     get("export").onclick=() => {
       const {data, model, period, cohort, category}=state.current;
       const rows=Object.keys(data).map(name=>[name,period,cohort,category,
-        ...Object.keys(metricNames).map(key=>data[name][period][key])].join(","));
-      const header=["model","date","cohort","category",...Object.keys(metricNames)].join(",");
+        data[name][period].threshold,...Object.keys(metricNames).map(key=>data[name][period][key])].join(","));
+      const header=["model","date","cohort","category","threshold",...Object.keys(metricNames)].join(",");
       const file=URL.createObjectURL(new Blob([[header,...rows].join("\n")],{type:"text/csv;charset=utf-8"}));
       const link=element("a");
       link.href=file;

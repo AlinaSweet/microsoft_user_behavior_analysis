@@ -261,6 +261,7 @@ def _slices(
     support = frame["train_item_users"]
     product = {
         "训练未见商品": support.eq(0),
+        "训练已见商品": support.gt(0),
         "长尾商品 · 1–2 位训练用户": support.between(1, 2),
         "腰部商品 · 3–19 位训练用户": support.between(3, 19),
         "热门商品 · 20 位以上训练用户": support.ge(20),
@@ -318,6 +319,7 @@ def _profile(
         "user_event_count_7d",
         "pair_cart_key_count_7d",
         "pair_fav_key_count_7d",
+        "user_category_count",
     ]
     for label, outcome in (
         ("week", y),
@@ -343,7 +345,7 @@ def _profile(
                     ],
                 ]
                 if mask.any()
-                else [name, 0, None, None, None]
+                else [name, 0, *([None] * len(featured))]
             )
             for name, mask in by_error.items()
         ]
@@ -364,6 +366,10 @@ def dashboard_views(
     Returns:
         Manifest of selectors and masked diagnostics with no event-level data.
     """
+    # Compute the breadth of the full history before filtering a category.
+    frame = frame.assign(
+        user_category_count=frame.groupby("user_id")["category_id"].transform("nunique")
+    )
     categories = sorted(frame["category_id"].value_counts().head(3).index.tolist())
     by_category = {str(value): frame["category_id"].eq(value) for value in categories}
     by_category["other"] = ~frame["category_id"].isin(categories)

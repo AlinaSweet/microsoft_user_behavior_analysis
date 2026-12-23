@@ -29,6 +29,18 @@ function linePlot(id,labels,series,percent=false){
  for(let i=0;i<5;i++){const value=max*i/4,y=sy(value);text+=`<line x1="55" y1="${y}" x2="525" y2="${y}" stroke="#e1e8ed"/><text x="48" y="${y+3}" text-anchor="end">${percent?pct(value):num(Math.round(value))}</text>`;}
  labels.forEach((l,i)=>{if(i%Math.max(1,Math.ceil(labels.length/7))===0||i===labels.length-1)text+=`<text x="${sx(i)}" y="245" text-anchor="middle">${esc(l)}</text>`;});
  series.forEach((s,j)=>{const points=s.values.map((v,i)=>v===null?null:`${sx(i)},${sy(v)}`).filter(Boolean).join(" ");text+=`<polyline points="${points}" fill="none" stroke="${s.color}" stroke-width="2"/><text x="${60+j*110}" y="20" style="fill:${s.color}">${esc(s.name)}</text>`;});
+ if(id==="daily"){
+  const pairs=labels.map((_,i)=>{const dt=new Date(current.filters.start+"T00:00:00Z");dt.setUTCDate(dt.getUTCDate()+i);
+    const row=current.daily_coverage.find(r=>r.day===dt.toISOString().slice(0,10));
+    return row?.users?row.buying_users/row.users:null;});
+  text+='<text x="545" y="20" text-anchor="end">购买占比</text>';
+  for(const ratio of [0,.5,1])text+=`<text x="528" y="${228-180*ratio}">${ratio*100}%</text>`;
+  let prior=null;
+  pairs.forEach((v,i)=>{if(v!==null){
+    if(prior!==null) text+=`<line x1="${sx(i-1)}" x2="${sx(i)}" y1="${225-180*prior}" y2="${225-180*v}" stroke="#a44024" stroke-dasharray="4 2"/>`;
+    text+=`<circle cx="${sx(i)}" cy="${225-180*v}" r="3" fill="#a44024"><title>${esc(labels[i])} 购买用户占比 ${pct(v)}</title></circle>`;
+  } prior=v;});
+ }
  $(id).innerHTML=svg(text,265);
 }
 /** 绘制7×24热力图。Args: id容器；values小时值；percent比例开关。空分母另色显示。 */
@@ -36,21 +48,29 @@ function heatmap(id,values,percent=false){
  const max=Math.max(...values.map(r=>r.value||0),1e-12);let body="";
  ["周一","周二","周三","周四","周五","周六","周日"].forEach((name,i)=>body+=`<text x="0" y="${45+i*25}">${name}</text>`);
  for(let h=0;h<24;h++)body+=`<text x="${51+h*20}" y="18" text-anchor="middle">${h}</text>`;
- for(let w=0;w<7;w++)for(let h=0;h<24;h++){const r=values.find(x=>x.weekday===w&&x.hour===h),v=r?r.value:null,t=v===null?0:Math.min(1,v/max),fill=v===null?"#edf1f3":`rgb(${245-25*t},${239-120*t},${229-178*t})`;body+=`<rect x="${42+h*20}" y="${28+w*25}" width="19" height="24" fill="${fill}"><title>${w+1} / ${h}时：${v===null?"不可用":percent?pct(v):Number(v).toFixed(2)}</title></rect>`;}
- body+=`<text x="42" y="229">浅色至深色：${percent?"购买用户覆盖率":"日均记录数"}，最大 ${percent?pct(max):num(Math.round(max))}；空白为无分母</text>`;
+ for(let w=0;w<7;w++)for(let h=0;h<24;h++){const r=values.find(x=>x.weekday===w&&x.hour===h),v=r?r.value:null,t=v===null?0:Math.min(1,v/max),fill=v===null?"#edf1f3":`rgb(${Math.round(90+134*t)},${Math.round(157-55*t)},${Math.round(204-162*t)})`;body+=`<rect x="${42+h*20}" y="${28+w*25}" width="19" height="24" fill="${fill}"><title>${w+1} / ${h}时：${v===null?"不可用":percent?pct(v):Number(v).toFixed(2)} ${esc(r?.detail||"")}</title></rect>`;}
+ body+=`<text x="42" y="229">蓝低橙高 · ${percent?"比例":$("heatMode").value==="count"?"记录总量":"日均记录数"} · 最大值 ${values.length?(percent?pct(Math.max(...values.map(r=>r.value||0))):num(Math.round(max))):"—"} · 灰色表示无样本</text>`;
  $(id).innerHTML=svg(body,245);
 }
 /** 按行为切换时段量，使用已返回的日期分母；购买覆盖保持独立口径。 */
 function renderHeat(){
  const b=$("heatBehavior").value,totals=new Map();
  current.heatmap.filter(r=>b==="all"||String(r.behavior_type)===b).forEach(r=>{const key=r.weekday+":"+r.hour;totals.set(key,(totals.get(key)||0)+r.records);});
- const rows=[...totals].map(([key,value])=>{const [weekday,hour]=key.split(":").map(Number);return {weekday,hour,value:value/(current.weekday_days[weekday]||1)};});
- heatmap("heat",rows);heatmap("hourRate",current.hour_coverage.map(r=>({...r,value:r.users?r.buying_users/r.users:null})),true);
+ const rows=[...totals].map(([key,value])=>{const [weekday,hour]=key.split(":").map(Number);return {weekday,hour,value:$("heatMode").value==="count"?value:value/(current.weekday_days[weekday]||1)};});
+ heatmap("heat",rows);
+ const strict=$("hourMode").value==="conversion";
+ const hourly=strict?current.funnel.by_hour.map(r=>({...r,value:r.views?r.buyers/r.views:null,detail:num(r.buyers)+" / "+num(r.views)+" 对"})):
+ current.hour_coverage.map(r=>({...r,value:r.users?r.buying_users/r.users:null,detail:num(r.buying_users)+" / "+num(r.users)+" 人"}));
+ heatmap("hourRate",hourly,true);
+ const peak=hourly.filter(r=>r.value!==null).sort((a,b)=>b.value-a.value)[0];
+ $("hourNote").textContent=(strict?"仅统计可随访满七天的首次浏览，购买须发生在之后的小时。":"分母为同一时段的活跃用户。")+
+ (peak?" 最高为周"+"一二三四五六日"[peak.weekday]+" "+peak.hour+" 时，"+pct(peak.value)+"（"+peak.detail+"）。":" 暂无完整记录。");
 }
 /** 渲染可下钻排名。Args: id容器；rows排序结果；key为类目或商品ID字段。 */
 function rankTable(id,rows,key){
  const itemColumn=key==="item_id";
- $(id).innerHTML="<table><thead><tr><th>"+(itemColumn?"商品":"类目")+"</th>"+(itemColumn?"<th>类目</th>":"")+"<th>记录数</th><th>浏览组合</th><th>购买覆盖</th></tr></thead><tbody>"+rows.map(r=>`<tr ${isStatic?"":"data-"+(itemColumn?"item":"category")+'="'+esc(r[key])+'"'}><td>${esc(r[key])}</td>${itemColumn?"<td>"+esc(r.category_id)+"</td>":""}<td>${num(r.records)}</td><td>${num(r.viewed_pairs)}</td><td>${pct(r.purchase_coverage)}</td></tr>`).join("")+"</tbody></table>";
+ const highest=Math.max(1,...rows.map(r=>r.records)),best=Math.max(.0000001,...rows.map(r=>r.purchase_coverage||0));
+ $(id).innerHTML="<table><thead><tr><th>"+(itemColumn?"商品":"类目")+"</th>"+(itemColumn?"<th>类目</th>":"")+"<th>记录数</th><th>浏览组合</th><th>购买覆盖</th></tr></thead><tbody>"+rows.map(r=>`<tr ${isStatic?"":"data-"+(itemColumn?"item":"category")+'="'+esc(r[key])+'"'}><td>${esc(r[key])}</td>${itemColumn?"<td>"+esc(r.category_id)+"</td>":""}<td class="rank-bar" style="--bar:${100*r.records/highest}%">${num(r.records)}</td><td>${num(r.viewed_pairs)}</td><td class="rank-rate" style="--bar:${100*(r.purchase_coverage||0)/best}%">${pct(r.purchase_coverage)}</td></tr>`).join("")+"</tbody></table>";
 }
 /** 在当前全局结果内切换记录量和购买覆盖排名，覆盖排名遵守支持量门槛。 */
 function renderRanks(){
@@ -59,12 +79,14 @@ function renderRanks(){
 }
 /** 用全量支持商品的中位阈值绘制四象限，展示最多1500个商品并保留ID下钻。 */
 function scatter(){
- const rows=current.item_quadrants;if(!rows.length){empty("quadrants");return;}
+ $("quadrantNote").textContent="";const rows=current.item_quadrants;if(!rows.length){empty("quadrants");return;}
  const max=Math.max(...rows.map(r=>Math.log10(1+r.pv_records))),sx=v=>50+470*Math.log10(1+v)/Math.max(max,1),sy=v=>235-200*v;
  const thresholds=current.quadrant_thresholds||{pv_records:0,purchase_coverage:0};
  let text=`<line x1="50" y1="235" x2="525" y2="235" stroke="#b8cbd6"/><line x1="50" y1="35" x2="50" y2="235" stroke="#b8cbd6"/><text x="50" y="18">购买覆盖（0–100%）</text><text x="240" y="265">浏览记录量（对数坐标）</text>`;
  text+=`<line x1="${sx(thresholds.pv_records)}" x2="${sx(thresholds.pv_records)}" y1="30" y2="235" stroke="#aabac5" stroke-dasharray="4"/><line x1="50" x2="525" y1="${sy(thresholds.purchase_coverage)}" y2="${sy(thresholds.purchase_coverage)}" stroke="#aabac5" stroke-dasharray="4"/>`;
- rows.forEach(r=>text+=`<circle ${isStatic?"":"data-item=\""+esc(r.item_id)+"\""} cx="${sx(r.pv_records)}" cy="${sy(r.purchase_coverage||0)}" r="3" fill="#c97e43" opacity=".45"><title>商品${esc(r.item_id)}：浏览${num(r.pv_records)}，浏览组合${num(r.viewed_pairs)}，购买覆盖${pct(r.purchase_coverage)}</title></circle>`);
+ const segment=r=>r.pv_records>thresholds.pv_records?(r.purchase_coverage>thresholds.purchase_coverage?"明星":"流量"):(r.purchase_coverage>thresholds.purchase_coverage?"潜力":"长尾");
+ $("quadrantNote").textContent="浏览量中位数 "+num(thresholds.pv_records)+"，购买覆盖中位数 "+pct(thresholds.purchase_coverage)+"。高于中位数计为高。图中"+["明星","流量","潜力","长尾"].map(name=>name+" "+num(rows.filter(r=>segment(r)===name).length)).join("，")+"。";
+ rows.forEach(r=>text+=`<circle ${isStatic?"":"data-item=\""+esc(r.item_id)+"\""} cx="${sx(r.pv_records)}" cy="${sy(r.purchase_coverage||0)}" r="3" fill="${r.purchase_coverage>thresholds.purchase_coverage?"#ce6929":"#2b7599"}" opacity=".56"><title>${segment(r)}商品${esc(r.item_id)}：浏览${num(r.pv_records)}，浏览组合${num(r.viewed_pairs)}，购买覆盖${pct(r.purchase_coverage)}</title></circle>`);
  $("quadrants").innerHTML=svg(text,280);
 }
 /** 按浏览量排序全部类目，分别累计浏览和购买贡献；无购买分母时保留不可用。 */
@@ -88,7 +110,13 @@ function renderForward(){
 function render(data){
  current=data;const m=data.overview;
  const cards=[["有效日志记录",num(m.records)],["不同四元组",num(m.four_tuple_keys)],["用户",num(m.users)],["人均行为记录",m.users?(m.records/m.users).toFixed(2):"—"],["人均购买记录（全部用户）",m.users?(m.buy_records/m.users).toFixed(2):"—"],["购买记录用户数",num(m.buying_users)],["商品",num(m.items)],["类目",num(m.categories)],["全体类目覆盖（分母"+num(options.source_categories||options.categories.length)+"）",pct(m.categories/(options.source_categories||options.categories.length))],["同期购买用户占比",pct(m.users?m.buying_users/m.users:null)],["人均交互商品组合",m.users?(data.total_pairs/m.users).toFixed(2):"—"],["活跃用户日平均观测小时桶",m.active_user_days?(m.observed_user_hours/m.active_user_days).toFixed(2):"—"]];
- $("cards").innerHTML=cards.map(([label,value])=>`<div class="card"><span>${label}</span><strong>${value}</strong></div>`).join("");
+ const f=data.funnel, base=f.stage_counts[0], future=data.forward;
+ cards.push(["时间跨度",num(1+(Date.parse(data.filters.end)-Date.parse(data.filters.start))/86400000)+" 天"],
+  ["浏览后同商品七天购买率",pct(base?f.pv_to_buy_strict/base:null)],
+  ["严格四步全链路通过率",pct(base?f.stage_counts[3]/base:null)],
+  ["七天自然正例 ∶ 负例",future.available&&future.rows?num(future.positives)+" ∶ "+num(future.rows-future.positives):"随访未满"]);
+ const anchors=["daily","transitions","activity","activityLog","purchases","dailyRate","itemRank","categoryRank","tail","dailyRate","preferences","heat","daily","hourRate","funnelRates","forwardNote"];
+ $("cards").innerHTML=cards.map(([label,value],i)=>`<a href="#${anchors[i]}" class="card"><span>${label}</span><strong>${value}</strong></a>`).join("");
  $("scope").textContent=`当前统计：${data.filters.start} 至 ${data.filters.end}；${cohorts[data.filters.cohort]}；类目 ${data.filters.category||"全部"}${data.filters.item?"；商品 "+data.filters.item:""}。分层先按日期窗口内全类目历史确定。`;
  $("drill").hidden=!data.filters.item;if(data.filters.item)$("drill").innerHTML=`商品 ${esc(data.filters.item)} 明细 <button id="clearItem" class="secondary">返回全部商品</button>`;
  bars("behavior",data.behaviors.map(r=>({...r,label:names[r.behavior_type]})),"label","records");
@@ -102,12 +130,21 @@ function render(data){
  activity.forEach(r=>{logChart+=`<circle cx="${50+470*Math.log10(r.records)/maxX}" cy="${230-190*r.users/maxY}" r="2" fill="#4384a1"><title>记录数${num(r.records)}：${num(r.users)}人</title></circle>`;});
  for(let i=0;i<=Math.floor(maxX);i++)logChart+=`<text x="${50+470*i/maxX}" y="250">${num(10**i)}</text>`;
  logChart+='<text x="50" y="20">用户数</text><text x="230" y="275">日志记录数（对数坐标）</text>';
+ const bins=[...data.user_distribution].filter(r=>r.users).sort((a,b)=>parseInt(a.bin)-parseInt(b.bin));
+ const centers=bins.map(r=>{const [a,b]=r.bin.split("-").map(parseFloat);
+ return [50+470*(Math.log10(a)+Math.min(maxX,Math.log10(b||10**maxX)))/(2*maxX),230-190*r.buying_users/r.users];});
+ logChart+='<text x="520" y="20" text-anchor="end">橙线 · 分组购买用户占比（右轴）</text>';
+ logChart+='<polyline points="'+centers.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="#cf6429" stroke-width="2"/>';
+ for(const [i,p] of centers.entries())logChart+=`<circle cx="${p[0]}" cy="${p[1]}" fill="#cf6429" r="4"><title>${bins[i].bin} 次，${pct(bins[i].buying_users/bins[i].users)}</title></circle>`;
+ for(const v of [0,.5,1])logChart+=`<text x="528" y="${232-190*v}">${v*100}%</text><text x="42" text-anchor="end" y="${232-190*v}">${num(Math.round(maxY*v))}</text>`;
  $("activityLog").innerHTML=svg(logChart,290);
+ const repeat=data.purchase_distribution.filter(r=>r.buy_records>=2).reduce((n,r)=>n+r.users,0);
+ $("repeatNote").textContent="有两条及以上购买记录的用户 "+num(repeat)+" 人，占全部用户 "+pct(m.users?repeat/m.users:null)+"。日志缺少订单号，无法据此确认独立订单数。";
  const buckets=new Map();data.purchase_distribution.forEach(r=>{const b=r.buy_records===0?"0":r.buy_records===1?"1":r.buy_records<5?"2-4":r.buy_records<10?"5-9":"10+";buckets.set(b,(buckets.get(b)||0)+r.users);});bars("purchases",[...buckets].map(([bin,users])=>({bin,users})),"bin","users");
  $("preferences").innerHTML="<table><tr><th>活跃层</th><th>类目</th><th>四元组数</th></tr>"+data.preferences.map(r=>`<tr><td>${esc(r.activity)}</td><td>${esc(r.category_id)}</td><td>${num(r.keys)}</td></tr>`).join("")+"</table>";
  const stages=["成熟浏览组合","后续跨小时加购","再跨小时收藏","再跨小时购买"];bars("funnel",data.funnel.stage_counts.map((count,i)=>({label:stages[i],count})),"label","count");
  const counts=data.funnel.stage_counts;
- $("funnelRates").innerHTML="<table><thead><tr><th>阶段</th><th>组合数</th><th>相邻分母</th><th>相邻通过率</th><th>首层分母</th><th>累计通过率</th></tr></thead><tbody>"+counts.map((count,i)=>`<tr><td>${stages[i]}</td><td>${num(count)}</td><td>${i?num(counts[i-1]):"—"}</td><td>${i?pct(counts[i-1]?count/counts[i-1]:null):"—"}</td><td>${num(counts[0])}</td><td>${pct(counts[0]?count/counts[0]:null)}</td></tr>`).join("")+"</tbody></table>";
+ $("funnelRates").innerHTML="<table><thead><tr><th>阶段</th><th>组合数</th><th>相邻分母</th><th>相邻通过率</th><th>本步流失率</th><th>首层分母</th><th>累计通过率</th></tr></thead><tbody>"+counts.map((count,i)=>`<tr><td>${stages[i]}</td><td>${num(count)}</td><td>${i?num(counts[i-1]):"—"}</td><td>${i?pct(counts[i-1]?count/counts[i-1]:null):"—"}</td><td>${i&&counts[i-1]?pct(1-count/counts[i-1]):"—"}</td><td>${num(counts[0])}</td><td>${pct(counts[0]?count/counts[0]:null)}</td></tr>`).join("")+"</tbody></table>";
  $("pathNote").textContent=`漏斗分母为具有完整7天随访的浏览组合。直接浏览后跨小时购买 ${num(data.funnel.pv_to_buy_strict)} 对；允许同小时的候选购买路径 ${num(data.funnel.pv_to_buy_same_hour_candidates)} 对。收藏不是购买的必经步骤。转移采用筛选记录中间隔不超过24小时的下一个观测活跃小时，多标签行和可能大于100%，不解释为退出概率。`;
  $("transitions").innerHTML="<table><tr><th>当前/下一小时</th>"+[1,3,2,4].map(i=>"<th>"+names[i]+"</th>").join("")+"</tr>"+[1,3,2,4].map(i=>"<tr><td>"+names[i]+"</td>"+[1,3,2,4].map(j=>"<td>"+pct(data.transitions.find(r=>r.current===i&&r.following===j)?.rate)+"</td>").join("")+"</tr>").join("")+"</table>";renderForward();
 }
@@ -121,7 +158,7 @@ async function apply(){
 $("controls").addEventListener("submit",event=>{event.preventDefault();$("item").value="";apply();});
 $("reset").addEventListener("click",()=>{if(isStatic){window.dashboardArchive.reset();apply();return;}$("start").value=options.start;$("end").value=options.end;$("cohort").value="all";$("category").value="";$("item").value="";apply();});
 $("forwardTarget").addEventListener("change",()=>current&&renderForward());
-$("heatBehavior").addEventListener("change",()=>current&&renderHeat());$("rankMetric").addEventListener("change",()=>current&&renderRanks());
+for(const id of ["heatMode","hourMode","heatBehavior"])$(id).addEventListener("change",()=>current&&renderHeat());$("rankMetric").addEventListener("change",()=>current&&renderRanks());
 document.addEventListener("click",event=>{if(isStatic)return;const category=event.target.closest("[data-category]"),item=event.target.closest("[data-item]");if(category){$("category").value=category.dataset.category;$("item").value="";apply();}if(item){$("item").value=item.dataset.item;apply();}if(event.target.id==="clearItem"){$("item").value="";apply();}});
 $("download").addEventListener("click",()=>{if(!current)return;if(isStatic){window.dashboardArchive.download(current,$("exportTable").value);return;}const p=new URLSearchParams(current.filters);p.set("table",$("exportTable").value);const a=document.createElement("a");a.href="/api/export?"+p;a.download="eda_"+$("exportTable").value+".csv";a.click();});
 (async()=>{try{options=isStatic?await window.dashboardArchive.init():await(await fetch("/api/options")).json();$("start").value=options.start;$("end").value=options.end;for(const id of ["start","end"]){$(id).min=options.start;$(id).max=options.end;}$("categories").innerHTML=options.categories.map(v=>`<option value="${esc(v)}"></option>`).join("");await apply();}catch(error){$("status").className="error";$("status").textContent=isStatic?"在线数据暂不可用："+error.message:"请通过本地看板服务打开此页面。";}})();

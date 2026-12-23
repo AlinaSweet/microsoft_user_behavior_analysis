@@ -40,227 +40,227 @@
     "all__all": {
       "rows": 1117324,
       "file": "views/all__all.json",
-      "sha256": "00942a4f929efef62f51aadf37b7ce762ea51c2898ca13d450cf879fd12eeceb"
+      "sha256": "8950803535c23739cc57c5eafae8127e7e71146087484cd2669372d9c82caf00"
     },
     "all__13230": {
       "rows": 31932,
       "file": "views/all__13230.json",
-      "sha256": "fc867be63f71473017ab46a3561a4da77cabfc3442940eb033b7401c52250eeb"
+      "sha256": "f3e186c3ad608d60d3f97add50dbe8726c57629d85ca1d3d8373a676873b6a9a"
     },
     "all__1863": {
       "rows": 37708,
       "file": "views/all__1863.json",
-      "sha256": "7f50e8a04ec99740867ae111cd7f2bda04c33dff907bd34b93873d2b845f6145"
+      "sha256": "240cc0a2b36b320eccee5f28cfb1bb5c85d109c5c76b05161eb9228e1c97e00e"
     },
     "all__5027": {
       "rows": 33154,
       "file": "views/all__5027.json",
-      "sha256": "78a6ea99cb0749c407564d88015ec288d1b5211ba1f436017684a73b0c02406e"
+      "sha256": "77e512f608f6db6c687ef2923d0e75da147bb1c523cd48e73c636719ade8668e"
     },
     "all__other": {
       "rows": 1014530,
       "file": "views/all__other.json",
-      "sha256": "bd5807d48545e584fcddc119a0b6b2b93747581dfc43777fffdbdc7c5ca00a67"
+      "sha256": "ea69ce9b3174a41687b5af3f704dd0f0da12d76b66ef392525f0b3018fef390d"
     },
     "high_value_proxy__all": {
       "rows": 815205,
       "file": "views/high_value_proxy__all.json",
-      "sha256": "3a700e4a0fbb7328cc82041a2e74bbb9948f1cf7a967fc807f70342a6f52a87a"
+      "sha256": "6bf79f804f5d947194b243076a11a0e1b9e4703a404c4403a03b47886913b3d4"
     },
     "high_value_proxy__13230": {
       "rows": 24381,
       "file": "views/high_value_proxy__13230.json",
-      "sha256": "e4bcd86b073ef4a1beb12b9ebb688e80d2404d4aa09f5b14825e1437c512fa3f"
+      "sha256": "c2ef1db8bf0946b075680f3a0d87e80b8303c94ee745d7e7cfbd5090919a0b29"
     },
     "high_value_proxy__1863": {
       "rows": 27695,
       "file": "views/high_value_proxy__1863.json",
-      "sha256": "224f41c235cdfca30beb29f875bee3e0c821d4afdea2d281923ca8c68372bea8"
+      "sha256": "e9aba0eb681025814a1a882ed54684afa169204b6ed668a16419e7ff6f6326d2"
     },
     "high_value_proxy__5027": {
       "rows": 24422,
       "file": "views/high_value_proxy__5027.json",
-      "sha256": "684cb338281207eb2361c25dc51c03fc8ba2e377c8c4dee8895cd6fe29e77a2b"
+      "sha256": "3067e553a06cfee987d850b7484372fefc5ffd82452e7551cefea5cc9a96d599"
     },
     "high_value_proxy__other": {
       "rows": 738707,
       "file": "views/high_value_proxy__other.json",
-      "sha256": "90ba99190f367c9fda33c2be7abac1f0c1e936e2a067fb850a313aa4f03fcbb2"
+      "sha256": "3ca66b2a2e0b1b8cb9f8df732c3ac74d0f9e1e27fed44c22ded8ee6f93790fc8"
     },
     "potential_proxy__all": {
       "rows": 290080,
       "file": "views/potential_proxy__all.json",
-      "sha256": "91e16c8c8a51d3f786f8da203606368c91265acbab30323dfe60576d52e8bc12"
+      "sha256": "ed9110e8e95a553539658915edf1b5a388502d6445c2e1850ccaf4cd78ae904e"
     },
     "potential_proxy__13230": {
       "rows": 7347,
       "file": "views/potential_proxy__13230.json",
-      "sha256": "ebab6e6a16e622b05c9ca044c009820b15dc815f65e7a2fc1c5494e3072ac5bb"
+      "sha256": "e1ff6289403f183a7acb6a7d53dc07dfecdaa72dc7d44faa771f1420beb7c7cc"
     },
     "potential_proxy__1863": {
       "rows": 9780,
       "file": "views/potential_proxy__1863.json",
-      "sha256": "16f6a2682eb7420b87f2c2a9af0aa1d587159d9cf1a2646d9922617b1752b49d"
+      "sha256": "ef700afa6f59ef7a13c6316b2500c3d3634a6dc195da4b630198014951030576"
     },
     "potential_proxy__5027": {
       "rows": 8511,
       "file": "views/potential_proxy__5027.json",
-      "sha256": "85b4e6859df639d508b2e7ec205d1f593bba6d51f3c2b18d7c3e4a0f85ce4be1"
+      "sha256": "297d044c7b4883fd3e21f285d433edfb070df5ef8b9a7194d222513c70eb62f2"
     },
     "potential_proxy__other": {
       "rows": 264442,
       "file": "views/potential_proxy__other.json",
-      "sha256": "348c6384d27427ae780d3aa96266081909015c46237c7e5582d6ee1e503296e4"
+      "sha256": "7973d7757c400b2d34a0dfdaa5b68d69c193cab3bcbe2c2f87f91bbb63271b99"
     },
     "at_risk_proxy__all": {
       "rows": 12039,
       "file": "views/at_risk_proxy__all.json",
-      "sha256": "9dd2cace964b006fc57867c0881edc8c79f71a2c26dee6f0129abea934d6ed68"
+      "sha256": "7594cd79f8a0c2f0fddc048e320c621b96b8cc692d918fc20aaf98b032f428b7"
     },
     "at_risk_proxy__13230": {
       "rows": 204,
       "file": "views/at_risk_proxy__13230.json",
-      "sha256": "7f25b6607fec0acae50985a563c05442768ce8415a5dfc012267448f7f356a6d"
+      "sha256": "002248896bdab838aefb0dd550565ccaebbe988a1b5a884993a7fde8d64aa252"
     },
     "at_risk_proxy__1863": {
       "rows": 233,
       "file": "views/at_risk_proxy__1863.json",
-      "sha256": "481a6e781f2e996b39391db15ab42d6723d9b379b7cb050f4f4365a22245aa44"
+      "sha256": "4af8a058a3f96216df31b42d963226821f20c09a5d80a9ad126bfbb8d6df75ac"
     },
     "at_risk_proxy__5027": {
       "rows": 221,
       "file": "views/at_risk_proxy__5027.json",
-      "sha256": "7ed892d8a03b7eda93c27b76b611a79119bc1d9eacc39061ad80812fd0880a17"
+      "sha256": "0088ff714400480d896f87269cd8df3afa26ccb65dc44247c35a7260852b66cc"
     },
     "at_risk_proxy__other": {
       "rows": 11381,
       "file": "views/at_risk_proxy__other.json",
-      "sha256": "00f0296110f01d1456a36b670aa22beee8a09d0d8fa32d1edc94344c289852c0"
+      "sha256": "b13b96d185fe5aa08f69392c24b4eaa4016d33b66f47dcb6bf216678e4c94c96"
     },
     "activity_1__all": {
       "rows": 58190,
       "file": "views/activity_1__all.json",
-      "sha256": "72a235eb29f41efa2adf6381efc3cb8a641fc51c075d13e62b0e980c9b502547"
+      "sha256": "b01138e600c18756601e4f84aeeae30f97f90f2cfd95338c598e2580e67d09f0"
     },
     "activity_1__13230": {
       "rows": 847,
       "file": "views/activity_1__13230.json",
-      "sha256": "8f38559348c788761aeb4f8e1bbec0346bd75dfe7a78d7a2abc38327039a8a7d"
+      "sha256": "f65490adc75b237a84dfa68544c3f064b31d6c1cbf213edf946fc9eab7fdac27"
     },
     "activity_1__1863": {
       "rows": 1099,
       "file": "views/activity_1__1863.json",
-      "sha256": "c7df404443e9a174b7a8e26329bdd907b4ca3eb016315175c52af2c6ce7f2416"
+      "sha256": "18c6ab42c6bf9fc083da78d682635cb32ee83a151aa1c8aa7fb7e8bd24222358"
     },
     "activity_1__5027": {
       "rows": 899,
       "file": "views/activity_1__5027.json",
-      "sha256": "b01e023dc750373717081c2062ad76629777d59ee96ec4250c7d3726951f4b67"
+      "sha256": "35686c74d0425284d818fe47cca103b7320bf4efa6ea74d74507af76b9298544"
     },
     "activity_1__other": {
       "rows": 55345,
       "file": "views/activity_1__other.json",
-      "sha256": "ab295cf60e92487e66029764af2f6404eadc3ef044fefc14547f3499475d7846"
+      "sha256": "115cd335e1fd53013e9c681c0cbba8e5a7e33e147827009744bb921e15b45028"
     },
     "activity_2__all": {
       "rows": 323998,
       "file": "views/activity_2__all.json",
-      "sha256": "aef3e6c757b2d189daaf8c023df0fef566eb91a086321afaf9aea2b1a72abcfc"
+      "sha256": "205a72fdada02ea80e81ed09bcb103425b278f5660a16fe4eed2d7114a8ff4cf"
     },
     "activity_2__13230": {
       "rows": 6570,
       "file": "views/activity_2__13230.json",
-      "sha256": "6171825db44a0ffffd3c699de7c0d7eca8a81231e1de7edd76114a25b99a8022"
+      "sha256": "9c7d1f077d6626feee7bf5d91f20e448276c921b6113e21ad87847246b117304"
     },
     "activity_2__1863": {
       "rows": 10051,
       "file": "views/activity_2__1863.json",
-      "sha256": "c5635fc702ac2621cb903c32fc23f75962162b1ce26d326a0311efbb93706acb"
+      "sha256": "54de61da55c2f2d1484fa0a5ccea1b279f10a8dc15b82e7d3c64c9b1333e4f9c"
     },
     "activity_2__5027": {
       "rows": 7445,
       "file": "views/activity_2__5027.json",
-      "sha256": "85e7a36d4383f942119615c4fb3cec5057f223342e3136c21257f1505f90863c"
+      "sha256": "91ad6af94c702299603f20a86ae62f5d455791f8e3eb62bafc2c6472b5105286"
     },
     "activity_2__other": {
       "rows": 299932,
       "file": "views/activity_2__other.json",
-      "sha256": "75ca2a99183ada0bec3c9ba4daa0cfb2f41adc91b078d7f527c4f2b8afacb0c2"
+      "sha256": "59a6ad62c639756f8c741f07c61cffb586b3434243440f9a171624968942d063"
     },
     "activity_3__all": {
       "rows": 731296,
       "file": "views/activity_3__all.json",
-      "sha256": "be79879a40a7c8b9ea79750a268c5f16d0a427eb950915e1f52909fd8d10b158"
+      "sha256": "f10428ba854b7c55f5e9c09dba81e8ca2d51a4d308802a61731dd37d1048d184"
     },
     "activity_3__13230": {
       "rows": 24480,
       "file": "views/activity_3__13230.json",
-      "sha256": "c38c5e7c90a3e6d6cbb66f51091a2a24e0bcb7d08c2426ce16d69742bf7176de"
+      "sha256": "ba5f3618be6ae35b8bb204d7d3d0cee3ce553f097b98ce7dd09360ba75984dd3"
     },
     "activity_3__1863": {
       "rows": 26496,
       "file": "views/activity_3__1863.json",
-      "sha256": "d059209cba2514e4ffebb3664b1009f7c53496f57e6818e20700b9676f9adea0"
+      "sha256": "07378991a87cf943ca4f5e227fa0fd017a9b5307ff5f0aad125ec7cbe3cb7234"
     },
     "activity_3__5027": {
       "rows": 24770,
       "file": "views/activity_3__5027.json",
-      "sha256": "918f992eecbb8e89858d2c5652fc8880e5554958a346d29165770786ebeb1849"
+      "sha256": "ddd06e17142477835bb9c1abf957215812500be22d7e6903e7d6e7bc9b576fb5"
     },
     "activity_3__other": {
       "rows": 655550,
       "file": "views/activity_3__other.json",
-      "sha256": "8d8c9d012e713c66baee8dc8b4f6ca79fcb0a9c15fdbdb8f7af39a7364959c28"
+      "sha256": "92a6e2556a75b222107ef7a794c6dee52f6b4efa49070e6da70b739f655a25b8"
     },
     "unseen__all": {
       "rows": 36901,
       "file": "views/unseen__all.json",
-      "sha256": "86692927033cb2a9752e307a0e621c76f8392512e1729285678bbb9871890588"
+      "sha256": "6504acc396eae64ee458bb7ac3fe0d8dace20456a2cda8e0c6462ee11673c590"
     },
     "unseen__13230": {
       "rows": 556,
       "file": "views/unseen__13230.json",
-      "sha256": "7ff57557460c75bfcfe69aec85ca59f45f860677a2b6bd5ade92ca33981eb27c"
+      "sha256": "7d3452344d89ff4d4aacf54f641ae6960123e691f9c90f6c8a9cdecdb13b79b0"
     },
     "unseen__1863": {
       "rows": 1203,
       "file": "views/unseen__1863.json",
-      "sha256": "e15fc13e7959e7798abfdf7a70cf846efdc6abdd0b844f24e3ae961666e69ab8"
+      "sha256": "4be3ca9b8bcbd4f035f90eeb0e74e35eabe48a78ce4d3ff1f8c9e588fb1aa94b"
     },
     "unseen__5027": {
       "rows": 732,
       "file": "views/unseen__5027.json",
-      "sha256": "2a63ece3d24e3356a5a98a36837537ad3b9005a527cb0eefb965db8232f3efd7"
+      "sha256": "1b17c5581555a76ca768e2a469a6ece7ba4ff61662837b95a0da6072c72dcf53"
     },
     "unseen__other": {
       "rows": 34410,
       "file": "views/unseen__other.json",
-      "sha256": "55115369ee3bfeb5641d7b19ed0e25b115f36a88de519223a01526d06957dea2"
+      "sha256": "8fb21d2459c044321d228bddf168e9987ef36399064bc4ef26517b793413308a"
     },
     "seen__all": {
       "rows": 1080423,
       "file": "views/seen__all.json",
-      "sha256": "373e4d640e8bad3c724d66843072de693d914310cf868ef1bf03947bda7a2df3"
+      "sha256": "f95ee82ddf43cf5c7312856d115056068585c72b87c53fac664f86e74e1034a8"
     },
     "seen__13230": {
       "rows": 31376,
       "file": "views/seen__13230.json",
-      "sha256": "e71b271c8834f8517d5291f96b93d5cd08a2e0681dbea1dcef5e10133f401df8"
+      "sha256": "a81885a9d9a94671ab79698bd07cf8d6edf8e6be3bc82a056decedeb76374c0a"
     },
     "seen__1863": {
       "rows": 36505,
       "file": "views/seen__1863.json",
-      "sha256": "79532cb0c40d565b99d745963771ae971572542b4cc1e164ab9dd5560a0d4303"
+      "sha256": "f1dbfa8b865f7124842941bcb779f78bde409dc0092714b4f6fd19efb99f10ad"
     },
     "seen__5027": {
       "rows": 32422,
       "file": "views/seen__5027.json",
-      "sha256": "d98fc87d1b6a1df7e931cf94dcb77f6c0cfeea2b2b4ede2a900f3132cebdda52"
+      "sha256": "fc90601301d59e007b48f5452b78fb94d43a5e480ec75156c18aee608adc25ea"
     },
     "seen__other": {
       "rows": 980120,
       "file": "views/seen__other.json",
-      "sha256": "a3504cd814482d7eeee285e87107ebdfdd506be8693c5cf08d936bfb91f2b5c2"
+      "sha256": "48d20378c1deaa66368b85276e6dd900ee558ed2e3fd26ac8aae547ce6d7f5c8"
     }
   },
   "segments": {
@@ -330,6 +330,13 @@
           "positives": 3213,
           "roc_auc": 0.7700466244617956,
           "recall": 0.07718643012760659
+        },
+        {
+          "label": "训练已见商品",
+          "rows": 309834,
+          "positives": 1962,
+          "roc_auc": 0.7711179090498814,
+          "recall": 0.09429153924566769
         },
         {
           "label": "长尾商品 · 1–2 位训练用户",
@@ -457,6 +464,13 @@
           "recall": 0.11048863990040461
         },
         {
+          "label": "训练已见商品",
+          "rows": 309834,
+          "positives": 1962,
+          "roc_auc": 0.8214343115414685,
+          "recall": 0.11518858307849134
+        },
+        {
           "label": "长尾商品 · 1–2 位训练用户",
           "rows": 184228,
           "positives": 1207,
@@ -580,6 +594,13 @@
           "positives": 3213,
           "roc_auc": 0.8482149369700988,
           "recall": 0.06691565515094927
+        },
+        {
+          "label": "训练已见商品",
+          "rows": 309834,
+          "positives": 1962,
+          "roc_auc": 0.8226939704597835,
+          "recall": 0.06422018348623854
         },
         {
           "label": "长尾商品 · 1–2 位训练用户",
@@ -707,6 +728,13 @@
           "recall": 0.09586056644880174
         },
         {
+          "label": "训练已见商品",
+          "rows": 309834,
+          "positives": 1962,
+          "roc_auc": 0.7810485389707742,
+          "recall": 0.11365953109072376
+        },
+        {
           "label": "长尾商品 · 1–2 位训练用户",
           "rows": 184228,
           "positives": 1207,
@@ -830,6 +858,13 @@
           "positives": 3213,
           "roc_auc": 0.7769086891212214,
           "recall": 0.08714596949891068
+        },
+        {
+          "label": "训练已见商品",
+          "rows": 309834,
+          "positives": 1962,
+          "roc_auc": 0.7765133063030232,
+          "recall": 0.11009174311926606
         },
         {
           "label": "长尾商品 · 1–2 位训练用户",
@@ -957,6 +992,13 @@
           "recall": 0.06567071272953626
         },
         {
+          "label": "训练已见商品",
+          "rows": 309834,
+          "positives": 1962,
+          "roc_auc": 0.7666226725834722,
+          "recall": 0.08664627930682976
+        },
+        {
           "label": "长尾商品 · 1–2 位训练用户",
           "rows": 184228,
           "positives": 1207,
@@ -1080,6 +1122,13 @@
           "positives": 3213,
           "roc_auc": 0.8494241073635178,
           "recall": 0.047619047619047616
+        },
+        {
+          "label": "训练已见商品",
+          "rows": 309834,
+          "positives": 1962,
+          "roc_auc": 0.821871687994354,
+          "recall": 0.04841997961264016
         },
         {
           "label": "长尾商品 · 1–2 位训练用户",

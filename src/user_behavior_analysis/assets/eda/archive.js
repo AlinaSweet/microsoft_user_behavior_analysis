@@ -22,10 +22,41 @@ window.dashboardArchive = (() => {
       select.append(option);
     });
     label.append(select);
-    document.getElementById("controls").prepend(label);
+    const form = document.getElementById("controls");
+    form.prepend(label);
+    const groups = Array.from(document.getElementById("cohort").options);
+    const dimensions = [
+      ["日期范围", f => f.start+" 至 "+f.end],
+      ["用户分层", f => groups.find(g=>g.value===f.cohort)?.textContent || f.cohort],
+      ["商品类目", f => f.category || "全部类目"]
+    ];
+    const fields = dimensions.map(([name, read], axis) => {
+      const box=document.createElement("label"), field=document.createElement("select");
+      box.textContent=name;
+      for(const value of new Set(manifest.views.map(v=>read(v.filters)))) {
+        field.add(new Option(value,value));
+      }
+      field.id="slice"+axis;
+      field.addEventListener("change",()=>{
+        const indices=manifest.views.map((v,i)=>i).filter(i=>read(manifest.views[i].filters)===field.value);
+        const score=i=>dimensions.reduce((n,[,key],j)=>n+Number(key(manifest.views[i].filters)===fields[j].value),0);
+        select.value=String(indices.sort((a,b)=>score(b)-score(a))[0]);
+        align();
+        form.requestSubmit();
+      });
+      box.append(field);
+      label.before(box);
+      return field;
+    });
+    function align(){
+      const selected=manifest.views[+select.value].filters;
+      fields.forEach((el,i)=>{ el.value=dimensions[i][1](selected); });
+    }
+    select.addEventListener("change",()=>{align();form.requestSubmit();});
+    align();
     const note = document.createElement("p");
     note.className = "note";
-    note.textContent = `GitHub 在线版 · ${manifest.views.length}个全量计算视图。可切换图表、排名、关联目标并下载统计表。任意日期、人群、类目组合及商品下钻请使用本地版；在线版不重新查询原始记录。`;
+    note.textContent = `GitHub 在线版 · ${manifest.views.length}个全量计算视图。选择任一条件会匹配最接近的已计算组合，其余条件同步显示实际范围。任意交叉筛选和单品查询请使用本地服务。`;
     document.querySelector("header").append(note);
     document.getElementById("controls").querySelector("button").textContent = "加载视图";
     document.querySelector("footer").textContent = "本页来自已保存的完整数据聚合结果，未抽样。切换视图时全部核心模块同时更新；不支持的筛选和下钻未开放。";
@@ -64,6 +95,8 @@ window.dashboardArchive = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   /** 恢复全周期全部用户视图。 */
-  function reset() { document.getElementById("savedView").value = "0"; }
+  function reset() { const select=document.getElementById("savedView");
+    select.value = "0";
+    for (let i=0; i<3; i++) document.getElementById("slice"+i).selectedIndex=0; }
   return {init, load, download, reset};
 })();

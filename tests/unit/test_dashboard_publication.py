@@ -56,6 +56,40 @@ class DashboardPublicationTests(unittest.TestCase):
         """Persist fixture metadata after one deliberate corruption."""
         (self.root / MANIFEST).write_text(json.dumps(self.manifest), encoding="utf-8")
 
+    def _attach_hours(self, buyers: int) -> None:
+        """Register a synthetic first-view cohort with one same-hour purchase.
+
+        Args:
+            buyers: Strictly later purchase count to compare with existing totals.
+        """
+        self.payload["funnel"] = {
+            "stage_counts": [3, 1, 0, 0],
+            "pv_to_buy_strict": 1,
+            "pv_to_buy_same_hour_candidates": 2,
+        }
+        self.source.write_text(json.dumps(self.payload), encoding="utf-8")
+        digest = hashlib.sha256(self.source.read_bytes()).hexdigest()
+        self.manifest["views"][0]["sha256"] = digest
+        row = {"weekday": 1, "hour": 9, "views": 3, "buyers": buyers, "inclusive": 2}
+        body = json.dumps({digest: [row]}).encode()
+        self.manifest["hourly_sha256"] = hashlib.sha256(body).hexdigest()
+        (self.root / MANIFEST).with_name("hourly.json").write_bytes(body)
+        self._save_manifest()
+
+    def test_strict_and_same_hour_counts_are_distinct(self) -> None:
+        """Keep the actual denominator and both timing conventions in the output."""
+        self._attach_hours(1)
+        build_site(self.root)
+        saved = self.root / "_site/data/view_00.json"
+        row = json.loads(saved.read_text(encoding="utf-8"))["funnel"]["by_hour"][0]
+        self.assertEqual((row["views"], row["buyers"], row["inclusive"]), (3, 1, 2))
+
+    def test_invalid_hourly_totals_are_rejected(self) -> None:
+        """Refuse a correctly hashed view whose hourly counts are inconsistent."""
+        self._attach_hours(2)
+        with self.assertRaisesRegex(ValueError, "Hourly conversion counts"):
+            build_site(self.root)
+
     def test_build_needs_no_private_data(self) -> None:
         """Build relative assets and saved aggregates without Parquet or SQLite."""
         # Arrange / Act
