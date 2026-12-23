@@ -2,6 +2,8 @@
 
 ## 从干净的 Git 克隆开始
 
+已解压带 Git 历史的完整交付包时，可在 `microsoft_user_behavior_analysis` 中直接创建环境，跳过克隆命令。GitHub 的 Download ZIP 只包含文件快照，支持离线看板和四窗回测。完整重建和 Git 历史核验需要 Git 克隆。
+
 安装 Git 和 64 位 Python 3.12。Linux、macOS 和 Windows 在 GitHub Actions 中执行同一验证入口，覆盖依赖、代码规范、传统和序列模型的小数据训练、SHAP 加和、在线看板构建和 Excel 字典导出。这套验证只需仓库里的文件。
 
 macOS 上先用 Homebrew 执行 `brew install libomp` 以安装 OpenMP 运行库。序列模型在 CPU 上训练，锁定的 PyTorch wheel 支持 Apple 芯片的 macOS 14 及以上、x86-64 或 ARM64 的 Linux（glibc 2.28 及以上）和 x64 Windows。Windows 与 Linux 使用 CPU 版 XGBoost。 [PyTorch 安装说明](https://pytorch.org/get-started/locally/)

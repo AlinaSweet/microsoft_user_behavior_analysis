@@ -1,6 +1,6 @@
 # 项目任务与验收台账
 
-依据用户提供的[原始大纲](requirements/project_brief.pdf)，共17项。第四阶段随 v1.0.0 交付。
+依据用户提供的[原始大纲](requirements/project_brief.pdf)，共 17 项。四阶段在 v1.0.0 首次交付，1.0.1 更新看板、特征表、总报告与简报。
 已确认的数据缺失使用代理口径，逐项边界见[第二阶段验收表](../outputs/reports/stage2/requirements_matrix.md)。
 
 | 编号 | 任务 | 当前状态 | 当前证据 |
@@ -10,7 +10,7 @@
 | s1_03 | 全量加载、清洗与质量分析 | 现有数据规模完成；亿级压力验证待执行 | [清洗规则](cleaning_rules.md)、[重复值政策](duplicate_policy.md) |
 | s1_04 | 压缩、Parquet与基础中间表 | 完成 | [预处理规则](preprocessing_rules.md)、[原始测量](../outputs/reports/stage1_step4/README.md) |
 | s2_01 | SQLite与SQL基础分析 | 完成 | [方法](sqlite_analysis.md)、[11项结果](../outputs/reports/stage2_step1_20261024/README.md) |
-| s2_02 | 全维度特征体系 | 完成 | [特征体系](feature_system.md)、445源定义、四截点预拼接层 |
+| s2_02 | 全维度特征体系 | 完成 | [特征体系](feature_system.md)、[445 项定义与 16 个输入](../outputs/reports/stage2/feature_dictionary.xlsx)、四截点预拼接层 |
 | s2_03 | 特征预处理与有效性验证 | 已完成，含冻结特征跨截点和分用户群稳定性 | [分组筛选](feature_validation.md)、[编码与稀疏预嵌入](stage2_preprocessing.md)、[全量重放](../outputs/reports/stage2/audit.json)、[稳定性专项](../outputs/reports/stage2_stability_v1/README.md) |
 | s2_04 | 多维度探索性分析 | 核心完成；在线入口与展示细项已补齐 | [联动看板](eda_dashboard1.md)、[图表和洞察](../outputs/reports/stage2/README.md) |
 | s3_01 | 样本与数据划分 | 已完成并复核。7 天对级样本、时间回测、7:2:1 分组分层、不平衡策略与概率校准已实测 | [方法](stage3_sampling.md) · [3.1 复核](../outputs/reports/stage3_traditional_v1/stage31_review.json) · [滚动排序与校准](../outputs/reports/stage3_ranking_review_v1/README.md) · [数据清单](../data/catalog/stage3_samples_v1.json) |
@@ -19,9 +19,9 @@
 | s3_04 | 融合与解释 | 已完成，用户隔离的 Stacking、系数、SHAP 和分组错误诊断 | [方法](stage3_advanced.md) · [融合与解释报告](../outputs/reports/stage3_ensemble_v1/README.md) |
 | s3_05 | 业务模拟 | 已完成，等预算历史回放、用户分流、周期与收益敏感性 | [方法](stage3_business.md) · [业务报告](../outputs/reports/stage3_business_v1/README.md) · [模型看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/) |
 | s4_01 | 工程化封装 | 完成，含真实数据重放和已安装 wheel 测试 | [API](stage4/purchase_api.md) · [示例](../examples/purchase_workflow.py) · [机器核验](../outputs/reports/stage4_v1/api_replay.json) |
-| s4_02 | 总报告与汇报材料 | 完成，管理与技术两套 PPT 均附逐页备注和 PDF | [报告](stage4/project_report.md) · [管理汇报](stage4/project_briefing.pptx) · [技术分享](stage4/technical_talk.pptx) |
+| s4_02 | 总报告与汇报材料 | 完成，按原模板更新简报，保留两套含备注的演示及 PDF | [简报](stage4/project_brief.docx) · [报告](stage4/project_report.pdf) · [管理汇报](stage4/project_briefing.pptx) · [技术分享](stage4/technical_talk.pptx) |
 | s4_03 | 复盘总结 | 完成，问题处理、剩余边界与优先级逐项登记 | [全流程复盘](stage4/retrospective.md) |
-| s4_04 | 提交与展示 | v1.0.0 版本交付及公开异步演示 | [版本与路线](stage4/release.md) · [项目展示](https://alinasweet.github.io/microsoft_user_behavior_analysis/delivery/) |
+| s4_04 | 提交与展示 | 首次发布及公开演示完成，1.0.1 增加离线版 | [版本与路线](stage4/release.md) · [项目展示](https://alinasweet.github.io/microsoft_user_behavior_analysis/delivery/) |
 
 本次复核按 17 项任务和[双看板九个模块](dashboard_acceptance.md)核对。报告与演示入口见[项目总报告](stage4/project_report.pdf)和[一页简报](stage4/project_brief.pdf)。
 

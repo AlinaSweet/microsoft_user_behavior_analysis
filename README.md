@@ -4,6 +4,8 @@
 
 [一页简报](docs/stage4/project_brief.pdf) · [可编辑简报](docs/stage4/project_brief.docx) · [八页总报告](docs/stage4/project_report.pdf) · [特征表](outputs/reports/stage2/feature_dictionary.xlsx) · [双看板验收](docs/dashboard_acceptance.md) · [17 项任务台账](docs/project_roadmap.md)
 
+[浏览行为看板](https://alinasweet.github.io/microsoft_user_behavior_analysis/) · [比较模型](https://alinasweet.github.io/microsoft_user_behavior_analysis/model/) · [演示材料](https://alinasweet.github.io/microsoft_user_behavior_analysis/delivery/) · [版本记录](docs/stage4/release.md)
+
 ## 从哪开始
 
 | 目的 | 入口 | 需要原始日志 |
