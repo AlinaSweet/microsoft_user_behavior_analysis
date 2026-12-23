@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from tests.loopback import require_loopback
 from user_behavior_analysis.api.cli import main
 from user_behavior_analysis.common.constants import PROJECT_ROOT
 from user_behavior_analysis.common.utils import sha256_file
@@ -22,6 +23,7 @@ class PreprocessingPipelineTests(unittest.TestCase):
 
     def test_preprocess_command_conserves_all_three_dimensions(self) -> None:
         """Verify the public workflow with groups spanning multiple input files."""
+        require_loopback()
         # Arrange
         scratch = PROJECT_ROOT / ".cache/tests"
         scratch.mkdir(parents=True, exist_ok=True)

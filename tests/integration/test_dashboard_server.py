@@ -12,6 +12,7 @@ from urllib.request import urlopen
 
 import pandas as pd
 
+from tests.loopback import require_loopback
 from user_behavior_analysis.api.dashboard_server import create_dashboard_server
 from user_behavior_analysis.common.constants import PROJECT_ROOT
 
@@ -21,6 +22,7 @@ class DashboardServerTests(unittest.TestCase):
 
     def setUp(self) -> None:
         """Start a loopback-only server using private two-row weighted events."""
+        require_loopback()
         self.resources = ExitStack()
         self.addCleanup(self.resources.close)
         cache = PROJECT_ROOT / ".cache/tests"

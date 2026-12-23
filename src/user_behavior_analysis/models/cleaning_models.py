@@ -168,6 +168,7 @@ class CleaningReport(TypedDict):
     partitions: list[PartitionEvidence]
     files: list[FileEvidence]
     resource_plan: ResourcePlan
+    validation_backend: str
     memory: MemoryEvidence
     wall_seconds: float
     provenance_status: str

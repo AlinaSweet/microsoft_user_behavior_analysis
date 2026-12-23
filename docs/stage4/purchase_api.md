@@ -8,11 +8,11 @@
 
 ```text
 python -m pip install --no-deps -r requirements-api.txt
-python -m pip install --no-deps --no-build-isolation .
+python -m pip install --no-deps .
 python examples/purchase_workflow.py
 ```
 
-最后一行使用自动生成的四周合成数据，演示导入、训练、保存、重新加载和预测。它仅验证使用方式。若需分发 wheel，在根目录运行 `python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist .`，接收方在相同的锁定环境中安装该 wheel 即可。核验命令 `python scripts/verify_purchase_package.py` 会在临时目录安装并测试真实发行包。[完整示例](../../examples/purchase_workflow.py)
+最后一行使用自动生成的四周合成数据，演示导入、训练、保存、重新加载和预测。它仅验证使用方式。若需分发 wheel，在根目录运行 `python -m pip wheel --no-deps --wheel-dir dist .`，接收方在相同的锁定环境中安装该 wheel 即可。核验命令 `python scripts/verify_purchase_package.py` 会在临时目录安装并测试真实发行包。[完整示例](../../examples/purchase_workflow.py)
 
 ## 接入真实事件
 

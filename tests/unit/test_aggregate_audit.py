@@ -6,6 +6,7 @@ import dask.dataframe as dd
 import pandas as pd
 from distributed import Client
 
+from tests.loopback import require_loopback
 from user_behavior_analysis.common.constants import PROJECT_ROOT
 from user_behavior_analysis.service.aggregate_audit import _compare_table
 from user_behavior_analysis.service.aggregate_audit import _expected_table
@@ -32,6 +33,7 @@ class AggregateComparisonTests(unittest.TestCase):
 
     def test_daily_slicing_detects_an_extra_persisted_date(self) -> None:
         """Detect an extra day even when it has no source events."""
+        require_loopback()
         # Arrange
         timestamp = pd.to_datetime(["2025-11-18 00"]).astype("datetime64[ms]")
         frame = dd.from_pandas(

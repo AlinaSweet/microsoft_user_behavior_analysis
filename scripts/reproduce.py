@@ -319,12 +319,18 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("verify", help="Check a clean clone without the original CSV")
     commands.add_parser("pages", help="Rebuild the published dashboard with Python")
+    replay = commands.add_parser(
+        "decisions", help="Refit and check four XGBoost windows"
+    )
+    replay.add_argument("--csv", required=True, type=Path)
     full = commands.add_parser("full", help="Reconstruct from the registered raw CSV")
     full.add_argument("--csv", required=True, type=Path)
     full.add_argument("--destination", required=True, type=Path)
     args = parser.parse_args()
     if args.command == "verify":
         _verify()
+    elif args.command == "decisions":
+        _python(ROOT, "scripts/replay_decisions.py", "--csv", str(args.csv.resolve()))
     elif args.command == "pages":
         _python(ROOT, "scripts/build_dashboard_site.py")
     else:

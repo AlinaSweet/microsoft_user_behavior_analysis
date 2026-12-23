@@ -1,5 +1,5 @@
 # Direct dependencies for full checkout reproduction.
--r requirements-api.in
+-r requirements-decisions.in
 dask[dataframe,distributed]>=2025.1
 psutil>=5.8
 PyYAML>=6
@@ -9,5 +9,3 @@ openpyxl>=3.1,<4
 lightgbm>=4.7,<5
 optuna>=5.1,<6
 torch>=2.15,<2.16
-xgboost>=3.4,<4; platform_system == "Darwin"
-xgboost-cpu>=3.4,<4; platform_system != "Darwin"

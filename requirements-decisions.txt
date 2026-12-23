@@ -1,0 +1,3 @@
+-r requirements-api.txt
+xgboost==3.4.1; platform_system == "Darwin"
+xgboost-cpu==3.4.1; platform_system != "Darwin"

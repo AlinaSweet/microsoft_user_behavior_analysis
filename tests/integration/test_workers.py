@@ -10,6 +10,7 @@ from pathlib import Path
 
 import yaml
 
+from tests.loopback import require_loopback
 from user_behavior_analysis.api.cli import main
 from user_behavior_analysis.common.constants import PROJECT_ROOT
 from user_behavior_analysis.config import load_config
@@ -23,6 +24,7 @@ class WorkerIntegrationTests(unittest.TestCase):
 
     def setUp(self) -> None:
         """Create synthetic CSV input and a bounded single-worker configuration."""
+        require_loopback()
         scratch = PROJECT_ROOT / ".cache/tests"
         scratch.mkdir(parents=True, exist_ok=True)
         self._resources = ExitStack()

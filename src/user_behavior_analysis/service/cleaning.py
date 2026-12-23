@@ -4,11 +4,13 @@ import csv
 import hashlib
 import json
 import logging
+import os
 import sqlite3
 import subprocess
 import time
 import uuid
 from collections import deque
+from contextlib import nullcontext
 from dataclasses import asdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -195,7 +197,10 @@ def _validate_partitions(
     """
     evidence: list[PartitionEvidence] = []
     first_record = 1
-    with start_client(context.config, context.plan) as client:
+    serial = os.environ.get("UBA_SERIAL_CLEANING") == "1"
+    with (
+        nullcontext(None) if serial else start_client(context.config, context.plan)
+    ) as client:
         monitor.sample(client)
         pending: deque[Future] = deque()
         with pd.read_csv(
@@ -218,6 +223,11 @@ def _validate_partitions(
                     context.request.policy,
                 )
                 first_record += len(frame)
+                if client is None:
+                    evidence.append(normalize_partition(frame, request))
+                    monitor.sample()
+                    LOGGER.info("Validated %s records in process", first_record - 1)
+                    continue
                 frame_future = client.scatter(frame, hash=False)
                 pending.append(
                     client.submit(
@@ -228,7 +238,7 @@ def _validate_partitions(
                 if len(pending) >= context.plan["n_workers"]:
                     evidence.append(_wait_partition(pending, client, monitor))
                     LOGGER.info("Validated %s source records", first_record - 1)
-        while pending:
+        while pending and client is not None:
             evidence.append(_wait_partition(pending, client, monitor))
     if monitor.evidence()["worker_restart_count"]:
         raise RuntimeError("A worker restarted; this run cannot pass resource checks")
@@ -326,6 +336,9 @@ def _finish(
         "partitions": parts,
         "files": files,
         "resource_plan": context.plan,
+        "validation_backend": (
+            "serial" if os.environ.get("UBA_SERIAL_CLEANING") == "1" else "dask"
+        ),
         "memory": monitor.evidence(),
         "wall_seconds": round(time.perf_counter() - context.started, 4),
         "provenance_status": source_declaration_status(context.source_hash),

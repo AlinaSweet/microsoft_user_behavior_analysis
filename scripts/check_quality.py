@@ -51,6 +51,8 @@ def _fingerprint(sources: list[Path]) -> str:
         invalidates the cached result even when Python files are unchanged.
     """
     digest = hashlib.sha256()
+    for switch in ("UBA_PORTABLE_TESTS", "CI", "UBA_SERIAL_CLEANING"):
+        digest.update(f"{switch}={os.environ.get(switch)}".encode())
     configuration = [
         PROJECT_ROOT / name
         for name in (
@@ -61,6 +63,8 @@ def _fingerprint(sources: list[Path]) -> str:
             "requirements.in",
             "requirements-api.in",
             "requirements-api.txt",
+            "requirements-decisions.in",
+            "requirements-decisions.txt",
             "requirements-dev.in",
             "AGENTS.md",
             "scripts/check_quality.sh",

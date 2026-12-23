@@ -11,6 +11,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+from tests.loopback import require_loopback
 from user_behavior_analysis.api.cli import main
 from user_behavior_analysis.common.constants import PROJECT_ROOT
 from user_behavior_analysis.config import load_config
@@ -24,6 +25,7 @@ class CleaningPipelineTests(unittest.TestCase):
 
     def setUp(self) -> None:
         """Create a tiny source whose duplicate key spans parsing partitions."""
+        require_loopback()
         scratch = PROJECT_ROOT / ".cache/tests"
         scratch.mkdir(parents=True, exist_ok=True)
         self._resources = ExitStack()
