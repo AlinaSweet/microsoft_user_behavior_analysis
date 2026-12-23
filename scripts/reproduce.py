@@ -299,8 +299,13 @@ def _verify() -> None:
     _python(ROOT, "-m", "pip", "check")
     _python(ROOT, "scripts/check_quality.py", "--force")
     _python(ROOT, "scripts/verify_purchase_package.py")
-    _python(ROOT, "scripts/build_dashboard_site.py")
-    with tempfile.TemporaryDirectory(prefix="feature-dictionary-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="delivery-check-") as temporary:
+        _python(
+            ROOT,
+            "scripts/build_offline.py",
+            "--output",
+            str(Path(temporary) / "dashboards.zip"),
+        )
         _python(
             ROOT,
             "scripts/export_feature_dictionary.py",

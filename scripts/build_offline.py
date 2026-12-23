@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import posixpath
+import re
 import tempfile
 from pathlib import Path
 from zipfile import ZIP_DEFLATED
@@ -49,9 +51,34 @@ def _local_html(path: Path) -> str:
         The same HTML with explicit file paths instead of route directories.
     """
     content = path.read_text(encoding="utf-8")
-    for route in ("../", "../delivery/", "./model/", "./delivery/"):
+    for route in ("../", "../model/", "../delivery/", "./model/", "./delivery/"):
         content = content.replace(f'href="{route}"', f'href="{route}index.html"')
     return content.replace("GitHub 在线版", "离线版")
+
+
+def _verify_links(staged: Path) -> None:
+    """Check that internal navigation and attachments resolve to local files.
+
+    Args:
+        staged: Newly created dashboard archive.
+
+    Raises:
+        ValueError: A page, asset or a link destination is missing.
+    """
+    entries = {"index.html", "delivery/index.html", "model/index.html"}
+    with ZipFile(staged) as archive:
+        names = set(archive.namelist())
+        if not entries.issubset(names):
+            raise ValueError("Incomplete dashboard archive")
+        for page in sorted(entries):
+            html = archive.read(page).decode("utf-8")
+            for link in re.findall(r'(?:href|src)="([^"]+)"', html):
+                if link.startswith(("https://", "http://", "#", "mailto:")):
+                    continue
+                target = link.split("#", 1)[0]
+                joined = posixpath.join(posixpath.dirname(page), target)
+                if target.endswith("/") or posixpath.normpath(joined) not in names:
+                    raise ValueError(f"Missing offline link in {page}: {target}")
 
 
 def offline(output: Path) -> None:
@@ -90,6 +117,7 @@ def offline(output: Path) -> None:
                     archive.writestr(name, _local_html(file))
                 else:
                     archive.write(file, name)
+        _verify_links(staged)
         with staged.open("rb") as packed, output.open("xb") as target:
             target.write(packed.read())
 
