@@ -1,6 +1,6 @@
 # 按阶段查找文件
 
-当前分支包含 608 个版本文件。每个文件只列一次。查找导入关系和上游证据请使用[文件与依赖清单](file_inventory.csv)。[任务台账](project_roadmap.md)说明完成情况和适用边界。
+当前分支包含 609 个版本文件。每个文件只列一次。查找导入关系和上游证据请使用[文件与依赖清单](file_inventory.csv)。[任务台账](project_roadmap.md)说明完成情况和适用边界。
 
 | 阶段 | 任务 | 文件数 |
 | --- | --- | ---: |
@@ -10,7 +10,7 @@
 | 第一阶段 | [1.4 数据预处理与中间表构建](#s1_04) | 20 |
 | 第二阶段 | [2.1 SQLite数据库搭建与SQL基础分析](#s2_01) | 37 |
 | 第二阶段 | [2.2 全维度特征体系构建](#s2_02) | 56 |
-| 第二阶段 | [2.3 特征预处理与有效性验证](#s2_03) | 88 |
+| 第二阶段 | [2.3 特征预处理与有效性验证](#s2_03) | 89 |
 | 第二阶段 | [2.4 多维度探索性数据分析](#s2_04) | 95 |
 | 阶段验收 | [前三阶段综合验收与结果导航](#acceptance) | 16 |
 | 第三阶段 | [3.1 样本构建与数据集划分](#s3_01) | 31 |
@@ -389,6 +389,7 @@
 | [src/user_behavior_analysis/service/validation_preprocessing.py](../src/user_behavior_analysis/service/validation_preprocessing.py) | 执行训练拟合的填充、稀疏类别编码和数值缩放。 |
 | [src/user_behavior_analysis/service/validation_reporting.py](../src/user_behavior_analysis/service/validation_reporting.py) | 根据保存证据生成对级标签、筛选和LR验收报告。 |
 | [src/user_behavior_analysis/service/validation_selection.py](../src/user_behavior_analysis/service/validation_selection.py) | 仅用训练样本进行画像、方差、相关性与互信息筛选。 |
+| [tests/unit/test_feature_export.py](../tests/unit/test_feature_export.py) | 检查特征模板、筛选结果与正式输入的逐列映射。 |
 | [tests/unit/test_pair_targets.py](../tests/unit/test_pair_targets.py) | 验证同商品未来标签、成熟窗口与三键连接。 |
 | [tests/unit/test_target_encoding.py](../tests/unit/test_target_encoding.py) | 验证用户折外编码、未知回退与冻结稀疏投影。 |
 | [tests/unit/test_validation_contracts.py](../tests/unit/test_validation_contracts.py) | 验证时间边界、穷尽分组与业务保护。 |
