@@ -19,12 +19,16 @@ def training_profiles(
     """Calculate exact full-training moments and training-only approximate medians.
 
     Args:
-        connection: View train containing only the declared training cutoff.
+        connection: Dedicated connection with the training view. It stays in
+            single-threaded, order-preserving mode for feature selection.
         definitions: All registered scalar definitions.
 
     Returns:
         Per-field missingness, finite counts, variance and imputation statistics.
     """
+    # Parallel merges can change approximate medians even with sorted samples.
+    connection.execute("SET threads = 1")
+    connection.execute("SET preserve_insertion_order = true")
     output = []
     for start in range(0, len(definitions), 32):
         group = definitions[start : start + 32]

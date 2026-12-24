@@ -57,6 +57,23 @@ class ValidationPreprocessingTests(unittest.TestCase):
         # Assert
         np.testing.assert_array_equal(result, [[0, 0], [0, 1]])
 
+    def test_imputation_uses_one_ordered_scan(self) -> None:
+        """Prevent order-dependent merges of the training quantile sketches."""
+        # Arrange
+        with duckdb.connect() as connection:
+            connection.execute("SET threads = 2")
+            connection.execute("SET preserve_insertion_order = false")
+            connection.execute("CREATE VIEW train AS SELECT i AS x FROM range(99) t(i)")
+            # Act
+            profiles = training_profiles(connection, [{"name": "x", "dtype": "int64"}])
+            mode = connection.execute(
+                "SELECT current_setting('threads'), "
+                + "current_setting('preserve_insertion_order')"
+            ).fetchone()
+        # Assert
+        self.assertEqual(mode, (1, True))
+        self.assertEqual(profiles[0]["median"], 49)
+
     def test_training_moments_account_for_imputed_rows(self) -> None:
         """Use complete training rows for the imputed numeric distribution."""
         # Arrange
